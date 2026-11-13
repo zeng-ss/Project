@@ -61,7 +61,7 @@ namespace CasualGame
 
         private static void Play(int soundId, bool isBgm)
         {
-            DRSound drSound = GameRoot.Config?.GetTable<DRSound>()?.GetDataRow(soundId);
+            DRSound drSound = GameRoot.Config?.GetTable<DRSound>()?.GetDataById(soundId);
             if (drSound == null)
             {
                 Debug.LogWarning($"[PlaySoundManager] 找不到音效配置: {soundId}");

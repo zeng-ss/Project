@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using CasualGame;
 using Newtonsoft.Json;
 
@@ -56,6 +55,7 @@ namespace Custom.Activity
             {
                 Utility.Bitwise.SetBit(ref _data.popBit, 1 << i, false);
             }
+
             Save();
         }
 
@@ -117,8 +117,9 @@ namespace Custom.Activity
         {
             if (_activityInfo == null)
             {
-                _activityInfo = ActivityManager.Instance.tableActivityInfo.GetDataRow(Data.activityId);
+                _activityInfo = ActivityManager.Instance.tableActivityInfo.GetDataById(Data.activityId);
             }
+
             return _activityInfo;
         }
 
@@ -286,16 +287,21 @@ namespace Custom.Activity
             {
                 Data.popBit &= ~(1 << flag); // 重置指定标记
             }
+
             Save();
         }
 
 
         public bool IsNewFunction { get; protected set; } = false; //是否为新功能
+
         public virtual void FinishNewFunc()
         {
             IsNewFunction = false;
         }
-        public virtual void HandleNewFunc() { }
+
+        public virtual void HandleNewFunc()
+        {
+        }
 
         public bool IsPopupToday
         {

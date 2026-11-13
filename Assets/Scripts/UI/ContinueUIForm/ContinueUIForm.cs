@@ -4,6 +4,7 @@
 //------------------------------------------------------------
 
 using DG.Tweening;
+using Framework;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -36,7 +37,7 @@ namespace CasualGame.CoffeeAway
             m_CloseBtn.onClick.RemoveAllListeners();
             m_UseCoinBtn.onClick.AddListener(OnClick_UseCoin);
             m_CloseBtn.onClick.AddListener(OnClick_Close);
-            coinCount = GameConfigMgr.Instance.GetInt(Constant.Config.ContinueCost, 400);
+            coinCount = GameRoot.Config.GetGlobalInt(Constant.Config.ContinueCost, 400);
             m_CoinCountText.text = coinCount.ToString();
             onContinue = MParams.GetDelegage("OnContinue");
         }

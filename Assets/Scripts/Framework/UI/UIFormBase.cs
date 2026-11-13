@@ -14,7 +14,7 @@ namespace Framework
         protected virtual void Awake()
         {
             var closeBtn = transform.Find("CloseBtn")?.GetComponent<Button>();
-            if (closeBtn != null) closeBtn.onClick.AddListener(() => UIMgr.Instance.ClosePanel(this));
+            if (closeBtn != null) closeBtn.onClick.AddListener(() => UIMgr.Instance.CloseUIForm(this));
         }
 
         public virtual void Show()

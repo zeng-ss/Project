@@ -1,6 +1,4 @@
 using System;
-using CasualGame;
-using Tutorial;
 
 namespace Custom.Activity
 {

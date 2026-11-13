@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -11,13 +9,12 @@ namespace CasualGame
     {
         private const float _toggleTime = 5;
         private float _toggle = _toggleTime;
-        private Dictionary<int, AsyncPrefabObjectPool> _asyncPrefabObjectPoolDictionary = new Dictionary<int, AsyncPrefabObjectPool>();
+
+        private readonly Dictionary<int, AsyncPrefabObjectPool> _asyncPrefabObjectPoolDictionary = new();
 
         public async void PrewarmAsync(int assetId, int count, CancellationToken cancellationToken = default)
         {
-            AsyncPrefabObjectPool asyncPrefabObjectPool = null;
-
-            if (!_asyncPrefabObjectPoolDictionary.TryGetValue(assetId, out asyncPrefabObjectPool))
+            if (!_asyncPrefabObjectPoolDictionary.TryGetValue(assetId, out var asyncPrefabObjectPool))
             {
                 asyncPrefabObjectPool = new AsyncPrefabObjectPool(assetId);
                 _asyncPrefabObjectPoolDictionary[assetId] = asyncPrefabObjectPool;
@@ -28,9 +25,7 @@ namespace CasualGame
 
         public async UniTask<T> Spawn<T>(int assetId, CancellationToken cancellationToken) where T : BaseUnitObject
         {
-            AsyncPrefabObjectPool asyncPrefabObjectPool = null;
-
-            if (!_asyncPrefabObjectPoolDictionary.TryGetValue(assetId, out asyncPrefabObjectPool))
+            if (!_asyncPrefabObjectPoolDictionary.TryGetValue(assetId, out var asyncPrefabObjectPool))
             {
                 asyncPrefabObjectPool = new AsyncPrefabObjectPool(assetId);
                 _asyncPrefabObjectPoolDictionary[assetId] = asyncPrefabObjectPool;
@@ -84,5 +79,4 @@ namespace CasualGame
             }
         }
     }
-
 }

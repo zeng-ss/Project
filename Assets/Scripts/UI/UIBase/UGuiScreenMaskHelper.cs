@@ -11,14 +11,14 @@ namespace CasualGame
 
         public static void OnDepthChanged(IShowMaskInterface showMaskInterface)
         {
-            if (!showMaskInterface.ShowMask)
+            if (!showMaskInterface.ShowMask || _instance == null)
                 return;
             _instance.AddInterface(showMaskInterface);
         }
 
         public static void CloseUI(IShowMaskInterface showMaskInterface)
         {
-            if (!showMaskInterface.ShowMask)
+            if (!showMaskInterface.ShowMask || _instance == null)
                 return;
             _instance.RemoveInterface(showMaskInterface);
         }

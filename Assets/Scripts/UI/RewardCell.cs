@@ -1,33 +1,29 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.Serialization;
 
 namespace CasualGame
 {
     public class RewardCell : AttachPoolPrefabBase
     {
-        [SerializeField] private Image m_Icon;
-        [SerializeField] private TextMeshProUGUI m_Count;
+        [FormerlySerializedAs("m_Icon")] [SerializeField]
+        private Image mIcon;
+
+        [FormerlySerializedAs("m_Count")] [SerializeField]
+        private TextMeshProUGUI mCount;
 
         public void SetData(ItemData data, AtlasLoader atlasLoader)
         {
-            if (m_Icon == null)
-            {
-                m_Icon = GetComponent<Image>();
-            }
-            if (m_Count == null)
-            {
-                m_Count = GetComponentInChildren<TextMeshProUGUI>();
-            }
-            m_Count.text = data.StyleNum();
+            mCount.text = data.StyleNum();
             if (data.id == (int)ItemType.Coin)
             {
-                m_Icon.rectTransform.sizeDelta = new Vector2(270, 150);
-                atlasLoader.LoadSprite(m_Icon, data.GetSpritePath(1));
+                mIcon.rectTransform.sizeDelta = new Vector2(270, 150);
+                atlasLoader.LoadSprite(mIcon, data.GetSpritePath(1));
             }
             else
             {
-                atlasLoader.LoadSprite(m_Icon, data.GetSpritePath());
+                atlasLoader.LoadSprite(mIcon, data.GetSpritePath());
             }
         }
     }

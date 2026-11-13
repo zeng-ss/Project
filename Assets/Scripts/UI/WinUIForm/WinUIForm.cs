@@ -49,19 +49,19 @@ namespace CasualGame.CoffeeAway
             _mIsRewarding = false;
             ResetUI();
 
-            //_mRewardCount = MParams.GetAnyParams<List<ItemData>>("rewards")[0].num;
-            _mRewardCount = GameConfigMgr.Instance.GetInt("CoinPerLevel");
+            _mRewardCount = GameRoot.Config.GetGlobalInt("CoinPerLevel");
 
             claimBtn.onClick.RemoveAllListeners();
             lookAdBtn.onClick.RemoveAllListeners();
             claimBtn.onClick.AddListener(() => GetReward(_mRewardCount));
             lookAdBtn.onClick.AddListener(() => GetReward(_mRewardCount * 3));
-            List<ItemData> rewards = MParams.GetAnyParams<List<ItemData>>("rewards");
+            ItemData reward = new ItemData((int)ItemType.Coin, _mRewardCount);
             _mLevel = ProxyManager.UserProxy.GameLevel;
-            for (int i = 0; i < rewards.Count; i++)
+            rewardCells[0].SetData(reward, new AtlasLoader());
+            /*for (int i = 0; i < rewards.Count; i++)
             {
                 rewardCells[i].SetData(rewards[i], new AtlasLoader());
-            }
+            }*/
 
             RefreshUI();
             _tweens.Add(DOVirtual.DelayedCall(StartAniDelay, StartAni));
@@ -91,6 +91,7 @@ namespace CasualGame.CoffeeAway
             {
                 seq.AppendInterval(ShowDuration);
             }
+
             seq.AppendCallback(() =>
             {
                 lookAdBtn.gameObject.SetActive(_mLevel > 3);
@@ -121,6 +122,7 @@ namespace CasualGame.CoffeeAway
                 progressObj.gameObject.SetActive(false);
                 return;
             }
+
             verticalLayoutGroup.spacing = 120;
             verticalLayoutGroup.padding = new RectOffset(0, 0, 0, 0);
             progressObj.gameObject.SetActive(true);
@@ -191,9 +193,10 @@ namespace CasualGame.CoffeeAway
             _mIsRewarding = true;
 
             ProxyManager.UserProxy.AddItem((int)ItemType.Coin, rewardCount);
-            EffectManager.PlayFlyEffectToTarget(
-                new ItemData((int)ItemType.Coin, rewardCount),
-                rewardCells[0].transform.position,
+            Custom.Activity.ActivityManager.GetActivity<Custom.Activity.PiggyBankActivity>()?.AddCoin(rewardCount);
+            // 用 PlayFlyEffect：拿得到货币格就飞过去，拿不到自动退化为向上飘，不会飞到 (0,0,0)
+            EffectManager.PlayFlyEffect(
+                new ItemData((int)ItemType.Coin, rewardCount), rewardCells[0].transform.position,
                 EffectManager.GetFlyEndPosition((int)ItemType.Coin),
                 async () =>
                 {

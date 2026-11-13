@@ -11,7 +11,6 @@ namespace CasualGame
     /// 由 Framework.BasePanel 派生，保留原 UIFormLogic 的生命周期方法名，
     /// 让各界面脚本的 override 不需要改动。
     /// </summary>
-    [RequireComponent(typeof(UIConfigMono))]
     public abstract class UGuiForm : UIFormBase, IShowMaskInterface
     {
         private readonly List<IUGUIChild> _uguiChildren = new List<IUGUIChild>();
@@ -19,7 +18,6 @@ namespace CasualGame
 
         protected Canvas MCachedCanvas;
         protected CanvasGroup MCanvasGroup;
-        protected UIConfigMono MConfig;
         protected UGUIParams MParams;
         protected Transform Panel;
         protected readonly AtlasLoader AtlasLoader = new AtlasLoader();
@@ -76,14 +74,6 @@ namespace CasualGame
             base.Awake();
 
             Panel = transform.Find("Panel");
-            MConfig = GetComponent<UIConfigMono>();
-            if (MConfig == null)
-            {
-                Debug.LogError($"[UGuiForm] {gameObject.name} 未挂载 UIConfigMono");
-                return;
-            }
-
-            MConfig.Init();
 
             MCachedCanvas = gameObject.GetOrAddComponent<Canvas>();
             MCachedCanvas.overrideSorting = true;
@@ -97,7 +87,7 @@ namespace CasualGame
 
             gameObject.GetOrAddComponent<GraphicRaycaster>();
 
-            GameRoot.Config?.GetTable<DRUIForm>()?.GetDataRow((int)UIType);
+            GameRoot.Config?.GetTable<DRUIForm>()?.GetDataById((int)UIType);
 
             GetComponentsInChildren(true, _uguiChildren);
             foreach (IUGUIChild child in _uguiChildren)
@@ -179,6 +169,10 @@ namespace CasualGame
             }
 
             OnOpenCallback();
+
+            // 货币栏 / 屏幕遮罩跟随界面层级
+            UGuiScreenMaskHelper.OnDepthChanged(this);
+            CasualCurrencyGroup.OnDepthChanged(this);
         }
 
         public override void Hide()
@@ -205,6 +199,10 @@ namespace CasualGame
             CancellationTokenSource = null;
 
             UIAnimationFinish = false;
+
+            UGuiScreenMaskHelper.CloseUI(this);
+            CasualCurrencyGroup.CloseUI(this);
+
             base.Hide();
         }
 
@@ -229,77 +227,5 @@ namespace CasualGame
             UIMgr.Instance.OpenUIForm(formType);
         }
 
-        #region UIConfigMono 绑定
-
-        public T GetRef<T>(string key) where T : Object
-        {
-            if (MConfig == null)
-            {
-                Debug.LogError($"[{gameObject.name}] UIConfigMono 为空，取不到 {key}");
-                return null;
-            }
-
-            var bind = MConfig.GetBindEntityByTag(key);
-            if (bind == null)
-            {
-                Debug.LogError($"[{gameObject.name}] 找不到绑定 key: {key}");
-                return null;
-            }
-
-            if (typeof(T) == typeof(GameObject)) return bind.obj as T;
-            if (typeof(T) == typeof(Transform)) return bind.obj.transform as T;
-
-            return bind.obj.GetComponent<T>();
-        }
-
-        public void RegisterObjectEvent(string key, GameObject obj)
-        {
-            if (obj.tag == "Unclick") return;
-
-            var btn = obj.GetComponent<Button>();
-            if (btn != null)
-            {
-                btn.gameObject.GetOrAddComponent<UIButtonScale>();
-                btn.onClick.AddListener(() =>
-                {
-                    MParams?.OnClickCallback?.Invoke(key);
-                    gameObject.SendMessage($"OnClick_{key}", SendMessageOptions.DontRequireReceiver);
-                    Debug.Log($"按钮 {gameObject.name}.{key} 被点击");
-                });
-                return;
-            }
-
-            var toggle = obj.GetComponent<Toggle>();
-            if (toggle != null)
-            {
-                toggle.onValueChanged.AddListener(isOn =>
-                {
-                    gameObject.SendMessage($"OnToggle_{key}", isOn, SendMessageOptions.DontRequireReceiver);
-                });
-                return;
-            }
-
-            var slider = obj.GetComponent<Slider>();
-            if (slider != null)
-            {
-                slider.onValueChanged.AddListener(percent =>
-                {
-                    gameObject.SendMessage($"OnSlider_{key}", percent, SendMessageOptions.DontRequireReceiver);
-                });
-                return;
-            }
-
-            var img = obj.GetComponent<Image>();
-            if (img != null && img.raycastTarget)
-            {
-                UGUIEventListener.Get(obj).onClick = go =>
-                {
-                    MParams?.OnClickCallback?.Invoke(key);
-                    gameObject.SendMessage($"OnClick_{key}", go, SendMessageOptions.DontRequireReceiver);
-                };
-            }
-        }
-
-        #endregion
     }
 }

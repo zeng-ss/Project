@@ -23,14 +23,6 @@ namespace CasualGame
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.LoadingDialog, uguiParams);
         }
 
-        public static void ShowNetworkErrorDialog(Action retryCB = null, Action failCB = null)
-        {
-            UGUIParams uguiParams = UGUIParams.Create();
-            uguiParams.AddValue("retryCB", retryCB);
-            uguiParams.AddValue("failCB", failCB);
-            Framework.UIMgr.Instance.OpenUIForm(UIFormType.NetWorkErrorDialog, uguiParams);
-        }
-
         public static void CloseLoading()
         {
             Framework.UIMgr.Instance.CloseUIForm(UIFormType.LoadingDialog);

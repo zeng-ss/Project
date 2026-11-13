@@ -11,10 +11,6 @@ namespace Framework
         public object UserData;
     }
 
-    /// <summary>
-    /// UIMgr 的「界面流程」部分：按 UIFormType 打开 / 关闭 / 互斥排队。
-    /// 配置来自 tbuiform.json（DRUIForm），资源走 Addressables（地址由资源ID表查得）。
-    /// </summary>
     public partial class UIMgr
     {
         private readonly Dictionary<int, UIFormBase> _forms = new();
@@ -23,7 +19,7 @@ namespace Framework
         public void OpenUIForm(UIFormType formType, object userData = null, bool enqueue = true)
             => OpenUIForm((int)formType, userData, enqueue);
 
-        /// <summary>按界面ID打开。已打开则忽略；互斥且当前有互斥界面时入队。</summary>
+        /// <summary>按界面ID打开。已创建过则直接复用；互斥且当前有互斥界面时入队。</summary>
         private void OpenUIForm(int formId, object userData = null, bool enqueue = true)
         {
             if (!_initialized)
@@ -32,9 +28,18 @@ namespace Framework
                 return;
             }
 
-            if (_forms.ContainsKey(formId)) return;
+            // 已经创建过（可能是隐藏状态）：直接复用，不重复加载
+            if (_forms.TryGetValue(formId, out UIFormBase exist) && exist != null)
+            {
+                exist.transform.SetAsLastSibling();
+                ApplyDepth(exist, GetGroupNameOf(formId));
 
-            DRUIForm drUIForm = GameRoot.Config?.GetTable<DRUIForm>()?.GetDataRow(formId);
+                if (exist is UGuiForm existForm) existForm.SetParams(userData);
+                exist.Show();
+                return;
+            }
+
+            DRUIForm drUIForm = GameRoot.Config?.GetTable<DRUIForm>()?.GetDataById(formId);
             if (drUIForm == null)
             {
                 Debug.LogError($"[UIMgr] 配置表里找不到界面 {formId}");
@@ -53,50 +58,69 @@ namespace Framework
                 return;
             }
 
-            string address = ((UIFormType)formId).ToString();
+            string address = ResourceIdentificationTool.Instance.GetAssetPathById(formId);
             if (string.IsNullOrEmpty(address))
             {
                 Debug.LogError($"[UIMgr] 资源ID表里找不到界面 {formId} 的资源路径");
                 return;
             }
 
+            string groupName = drUIForm.UIGroupName;
+            RectTransform groupRoot = GetGroupRoot(groupName);
+
             GameRoot.Res.LoadAssetAsync<GameObject>(address, prefab =>
             {
                 if (prefab == null) return;
                 if (_forms.ContainsKey(formId)) return;
 
-                var obj = Object.Instantiate(prefab, _panelRoot.transform, false);
+                var obj = Object.Instantiate(prefab, groupRoot, false);
                 obj.name = prefab.name;
+                obj.transform.SetAsLastSibling();
 
                 var panel = obj.GetComponent<UIFormBase>();
                 if (panel == null)
                 {
-                    Debug.LogError($"[UIMgr] 预制体 {address} 上没有挂 BasePanel 派生脚本");
+                    Debug.LogError($"[UIMgr] 预制体 {address} 上没有挂 UIFormBase 派生脚本");
                     Object.Destroy(obj);
                     return;
                 }
 
                 _forms[formId] = panel;
-                obj.transform.SetAsLastSibling();
+
+                // 先设好层级再显示：即使面板 OnOpen 出错，层级也是对的
+                ApplyDepth(panel, groupName);
 
                 if (panel is UGuiForm guiForm) guiForm.SetParams(userData);
                 panel.Show();
             });
         }
 
+        /// <summary>按「分组基础排序 + 组内顺序」设置界面所在 Canvas 的 sortingOrder。</summary>
+        private void ApplyDepth(UIFormBase panel, string groupName)
+        {
+            if (panel == null) return;
+
+            var canvas = panel.GetComponent<Canvas>();
+            if (canvas == null) canvas = panel.gameObject.AddComponent<Canvas>();
+
+            int order = GetGroupOrder(groupName) + Mathf.Min(panel.transform.GetSiblingIndex(), 90);
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = order;
+            Debug.Log($"[UIMgr] {panel.name} 分组={groupName} sortingOrder={order}");
+        }
+
+        private string GetGroupNameOf(int formId)
+        {
+            DRUIForm drUIForm = GameRoot.Config?.GetTable<DRUIForm>()?.GetDataById(formId);
+            return drUIForm != null ? drUIForm.UIGroupName : "Default";
+        }
+
         public void CloseUIForm(UIFormType formType) => CloseUIForm((int)formType);
 
         private void CloseUIForm(int formId)
         {
-            if (!_forms.Remove(formId, out UIFormBase panel)) return;
-
-            if (panel != null)
-            {
-                panel.Hide();
-                Object.Destroy(panel.gameObject);
-            }
-
-            GameRoot.Res.ReleaseAsset(((UIFormType)formId).ToString());
+            if (!_forms.TryGetValue(formId, out UIFormBase panel)) return;
+            panel.Hide();
             OpenNextQueued();
         }
 
@@ -106,7 +130,7 @@ namespace Framework
 
             foreach (var pair in _forms)
             {
-                if (pair.Value != panel) continue;
+                if (!ReferenceEquals(pair.Value, panel)) continue;
                 CloseUIForm(pair.Key);
                 return;
             }
@@ -120,7 +144,9 @@ namespace Framework
 
         public T GetUIForm<T>(UIFormType formType) where T : UIFormBase => GetUIForm((int)formType) as T;
 
-        public bool HasUIForm(int formId) => _forms.ContainsKey(formId);
+        /// <summary>界面是否正在显示（隐藏的不算）。</summary>
+        public bool HasUIForm(int formId)
+            => _forms.TryGetValue(formId, out UIFormBase panel) && panel != null && panel.gameObject.activeSelf;
 
         public bool HasUIForm(UIFormType formType) => HasUIForm((int)formType);
 
@@ -130,43 +156,38 @@ namespace Framework
         /// <summary>关闭所有弹窗组界面。</summary>
         public void CloseDialogUI()
         {
-            ConfigTable<DRUIForm> table = GameRoot.Config?.GetTable<DRUIForm>();
-            if (table == null) return;
-
-            var ids = new List<int>();
-            foreach (int formId in _forms.Keys)
+            foreach (int formId in new List<int>(GetVisibleFormIds("Dialog")))
             {
-                DRUIForm drUIForm = table.GetDataRow(formId);
-                if (drUIForm != null && drUIForm.UIGroupName == "Dialog") ids.Add(formId);
+                CloseUIForm(formId);
             }
-
-            foreach (int formId in ids) CloseUIForm(formId);
         }
 
         /// <summary>正在显示的弹窗数量（Dialog 分组）。</summary>
-        public int CurrentPopUpCount() => CountByGroup("Dialog");
+        public int CurrentPopUpCount() => GetVisibleFormIds("Dialog").Count;
 
         /// <summary>正在显示的默认组界面数量。</summary>
-        public int CurrentDefaultUpCount() => CountByGroup("Default");
+        public int CurrentDefaultUpCount() => GetVisibleFormIds("Default").Count;
 
-        private int CountByGroup(string groupName)
+        private List<int> GetVisibleFormIds(string groupName)
         {
+            var result = new List<int>();
             ConfigTable<DRUIForm> table = GameRoot.Config?.GetTable<DRUIForm>();
-            if (table == null) return 0;
+            if (table == null) return result;
 
-            int count = 0;
-            foreach (int formId in _forms.Keys)
+            foreach (var pair in _forms)
             {
-                DRUIForm drUIForm = table.GetDataRow(formId);
-                if (drUIForm != null && drUIForm.UIGroupName == groupName) count++;
+                if (pair.Value == null || !pair.Value.gameObject.activeSelf) continue;
+
+                DRUIForm drUIForm = table.GetDataById(pair.Key);
+                if (drUIForm != null && drUIForm.UIGroupName == groupName) result.Add(pair.Key);
             }
 
-            return count;
+            return result;
         }
 
         /// <summary>
         /// 从 Resources 直接打开一个界面（不经过配置表和 Addressables）。
-        /// 仅用于启动页这类不在配置表里的界面。
+        /// 仅用于启动页这类不在配置表里的界面，挂在 Loading 分组下。
         /// </summary>
         public T OpenUIInResources<T>(string resourcesPath) where T : UIFormBase
         {
@@ -183,7 +204,7 @@ namespace Framework
                 return null;
             }
 
-            var obj = Object.Instantiate(prefab, _panelRoot.transform, false);
+            var obj = Object.Instantiate(prefab, GetGroupRoot("Loading"), false);
             obj.name = prefab.name;
             obj.transform.SetAsLastSibling();
 
@@ -196,6 +217,14 @@ namespace Framework
             }
 
             panel.Show();
+
+            var canvas = obj.GetComponent<Canvas>();
+            if (canvas != null)
+            {
+                canvas.overrideSorting = true;
+                canvas.sortingOrder = GetGroupOrder("Loading") + Mathf.Min(obj.transform.GetSiblingIndex(), 90);
+            }
+
             return panel;
         }
 
@@ -205,9 +234,11 @@ namespace Framework
             ConfigTable<DRUIForm> table = GameRoot.Config?.GetTable<DRUIForm>();
             if (table == null) return false;
 
-            foreach (int formId in _forms.Keys)
+            foreach (var pair in _forms)
             {
-                DRUIForm drUIForm = table.GetDataRow(formId);
+                if (pair.Value == null || !pair.Value.gameObject.activeSelf) continue;
+
+                DRUIForm drUIForm = table.GetDataById(pair.Key);
                 if (drUIForm != null && drUIForm.Mutex) return true;
             }
 
@@ -224,18 +255,18 @@ namespace Framework
             OpenUIForm(request.FormId, request.UserData, false);
         }
 
-        public void CloseAllForms()
+        /// <summary>关闭所有界面。destroy=false 只隐藏，true 销毁实例。</summary>
+        private void CloseAllForms(bool destroy = false)
         {
-            var ids = new List<int>(_forms.Keys);
-            foreach (int formId in ids)
+            foreach (var pair in new List<KeyValuePair<int, UIFormBase>>(_forms))
             {
-                if (_forms.TryGetValue(formId, out UIFormBase panel) && panel != null)
-                {
-                    Object.Destroy(panel.gameObject);
-                }
+                if (pair.Value == null) continue;
 
-                _forms.Remove(formId);
+                if (destroy) Object.Destroy(pair.Value.gameObject);
+                else pair.Value.Hide();
             }
+
+            if (destroy) _forms.Clear();
 
             _queue.Clear();
         }

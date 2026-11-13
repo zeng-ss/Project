@@ -8,8 +8,7 @@ namespace CasualGame.CoffeeAway
 {
     public static class CoffeeAwayHelper
     {
-        public static async UniTask<LevelData> LoadLevel(int level,
-            Action<LevelData> onSuccess = null,
+        public static async UniTask<LevelData> LoadLevel(int level, Action<LevelData> onSuccess = null,
             Action onFailure = null)
         {
             string path = LevelData.GetLevelAssetPath(level);
@@ -20,7 +19,8 @@ namespace CasualGame.CoffeeAway
                 return null;
             }
 
-            var textAssets = await Framework.GameRoot.Res.LoadAsset<TextAsset>(path, new CancellationTokenSource().Token);
+            var textAssets =
+                await Framework.GameRoot.Res.LoadAsset<TextAsset>(path, new CancellationTokenSource().Token);
             var data = LevelData.FromJson(textAssets.text);
             onSuccess?.Invoke(data);
             return data;

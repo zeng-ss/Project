@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System;
 
@@ -9,53 +7,37 @@ namespace CasualGame
     public static class ItemUtils
     {
         /// <summary>
-        /// 获取Item的数量文本（一般展示于物品下方）
+        /// 获取Item的数量文本
         /// </summary>
         public static string GetNumByStyle(DRItem item, int num)
         {
             if (item == null) return num.ToString();
 
             ItemShowStyle style = item.GetItemShowStyle();
-            if (style == ItemShowStyle.Add)
+            return style switch
             {
-                return string.Format("x{0}", num);
-            }
-            else if (style == ItemShowStyle.Mult)
-            {
-                return string.Format("x{0}", num);
-            }
-            else if (style == ItemShowStyle.Time)
-            {
-                return GetDurationTxt(num);
-            }
-            else if (style == ItemShowStyle.Empty)
-            {
-                return num.ToString();
-            }
-            return "";
+                ItemShowStyle.Add or ItemShowStyle.Mult => $"x{num}",
+                ItemShowStyle.Time => GetDurationTxt(num),
+                ItemShowStyle.Empty => num.ToString(),
+                _ => ""
+            };
         }
 
         public static string GetMultNumByStyle(DRItem item, int num)
         {
             ItemShowStyle style = item.GetItemShowStyle();
-            if (style == ItemShowStyle.Time)
+            return style switch
             {
-                return GetDurationTxt(num);
-            }
-            else if (style == ItemShowStyle.Add)
-            {
-                return string.Format("x{0}", num);
-            }
-            else
-            {
-                return string.Format("x{0}", num);
-            }
+                ItemShowStyle.Time => GetDurationTxt(num),
+                ItemShowStyle.Add => $"x{num}",
+                _ => $"x{num}"
+            };
         }
 
         /// <summary>
         /// 获取时间长度
         /// </summary>
-        public static string GetDurationTxt(int num)
+        private static string GetDurationTxt(int num)
         {
             var durationMin = num / 60;
             int hour = durationMin / 60;
@@ -66,15 +48,11 @@ namespace CasualGame
                 {
                     return $"{hour}h{min}m";
                 }
-                else
-                {
-                    return $"{hour}h";
-                }
+
+                return $"{hour}h";
             }
-            else
-            {
-                return $"{min}m";
-            }
+
+            return $"{min}m";
         }
 
         public static List<ItemData> GetItems(string rewardStr, bool removeRepeat = false)
@@ -98,46 +76,36 @@ namespace CasualGame
                     retList.Add(item);
                 }
 
-                if (removeRepeat)
-                {
-                    return GetItemsByFilter(retList);
-                }
-                else
-                {
-                    return retList;
-                }
+                return removeRepeat ? GetItemsByFilter(retList) : retList;
             }
             catch (Exception ex)
             {
-
                 Log.Error("解析异常 ex:{0}   reward:{1}", ex.Message, rewardStr);
 
                 return retList;
             }
-
         }
 
         /// <summary>
         /// 过滤重复奖励
         /// </summary>
         /// <param name="items"></param>
-        /// <returns></returns>
-        public static List<ItemData> GetItemsByFilter(List<ItemData> items)
+        private static List<ItemData> GetItemsByFilter(List<ItemData> items)
         {
             Dictionary<int, ItemData> allItems = new Dictionary<int, ItemData>();
             foreach (var item in items)
             {
-                if (!allItems.ContainsKey(item.id))
+                if (!allItems.TryGetValue(item.id, out var itemData))
                 {
                     allItems.Add(item.id, item);
                 }
                 else
                 {
-                    allItems[item.id].num += item.num;
+                    itemData.num += item.num;
                 }
             }
+
             return allItems.Values.ToList();
         }
     }
-
 }

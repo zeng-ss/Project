@@ -36,24 +36,6 @@
     "mutex": false
   },
   {
-    "id": 10096,
-    "name": "ScoreGuideDialog",
-    "directoryName": "None",
-    "uIGroupName": "Loading",
-    "allowMultiInstance": false,
-    "pauseCoveredUIForm": false,
-    "mutex": false
-  },
-  {
-    "id": 10097,
-    "name": "NetWorkErrorDialog",
-    "directoryName": "None",
-    "uIGroupName": "Dialog",
-    "allowMultiInstance": false,
-    "pauseCoveredUIForm": false,
-    "mutex": false
-  },
-  {
     "id": 10098,
     "name": "TransitionForm",
     "directoryName": "None",
@@ -65,24 +47,6 @@
   {
     "id": 10099,
     "name": "LoadingDialog",
-    "directoryName": "None",
-    "uIGroupName": "Loading",
-    "allowMultiInstance": false,
-    "pauseCoveredUIForm": false,
-    "mutex": false
-  },
-  {
-    "id": 10999,
-    "name": "GuideUI",
-    "directoryName": "None",
-    "uIGroupName": "Loading",
-    "allowMultiInstance": false,
-    "pauseCoveredUIForm": false,
-    "mutex": false
-  },
-  {
-    "id": 11006,
-    "name": "GameplayTutorialForm",
     "directoryName": "None",
     "uIGroupName": "Loading",
     "allowMultiInstance": false,
@@ -160,5 +124,14 @@
     "allowMultiInstance": false,
     "pauseCoveredUIForm": false,
     "mutex": false
+  },
+  {
+    "id": 11104,
+    "name": "PiggyBankForm",
+    "directoryName": "None",
+    "uIGroupName": "Dialog",
+    "allowMultiInstance": false,
+    "pauseCoveredUIForm": false,
+    "mutex": true
   }
 ]

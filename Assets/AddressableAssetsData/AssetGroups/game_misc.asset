@@ -195,6 +195,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 154b22c13f62c284e865f6bc72daa14b
+    m_Address: icon_lock
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 158c500bbcafd364fb5807e41827fba0
     m_Address: ExpandableHolder
     m_ReadOnly: 0
@@ -610,6 +615,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4918c9fedd36b5f49884366063be38a6
+    m_Address: piggy_banner
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4a51f74aeac79c04b89d50892e624b09
     m_Address: Cup_Smile_Blue
     m_ReadOnly: 0
@@ -760,6 +770,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d3b186d96afb9240bfb503db0b7bc6b
+    m_Address: activity_circle
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5d3de48970d404a4287df90d6a15816b
     m_Address: Vault Glass
     m_ReadOnly: 0
@@ -885,13 +900,28 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c8a3473198d0e64f84d16a8e5956fc0
+    m_Address: piggy_coin
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6caad9317677545ffae047a0ae9c9286
     m_Address: BalooPaaji2-ExtraBold SDF-62-62-62
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d67583e7d5e7bd4781d93ffb7a63a51
+    m_Address: ActivityButton
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6da834e3ebd474905b3e1f1b46486ad0
     m_Address: BalooPaaji2-ExtraBold SDF-169-15-0
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6dc3afc4d4b48324a81acf2e55327cce
+    m_Address: icon_medal
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1065,6 +1095,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 842062047c9432d42ae1d6d098823558
+    m_Address: icon_calendar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 85415042088ef254a89f3077a74b7e7e
     m_Address: Entrances
     m_ReadOnly: 0
@@ -1092,6 +1127,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 876b0ede768ae5843a31c268b4dfd55b
     m_Address: Vault_Turn Knob
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8899eb6b13d91af47860119305871954
+    m_Address: icon_close
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1690,6 +1730,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ca71f6cacd9ccce4ebedfb18b156b708
+    m_Address: icon_piggy
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ca7cb932c61a9451a82120163ca838fe
     m_Address: Launch-ExtraBold SDF
     m_ReadOnly: 0
@@ -2015,6 +2060,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4040d98ef2755642a26db2ee8c03b6f
+    m_Address: piggy_card
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f51923896ef1b1b40b0963345141f027
     m_Address: icon_coffee
     m_ReadOnly: 0
@@ -2022,6 +2072,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f57303c145d39a141bd4c6fd1a576557
     m_Address: DrinkCover_Idle
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5d34a122ee1e4e43906890411392511
+    m_Address: activity_rect
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

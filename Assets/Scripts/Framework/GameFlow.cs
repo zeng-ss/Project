@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using CasualGame;
 using Custom.Activity;
-using Tutorial;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -66,14 +65,13 @@ namespace Framework
             PlaySoundManager.Instance.Init();
             PlaySoundManager.Instance.PlayBgm();
             DateTimeHelper.Login();
-            TutorialManager.Instance.InitTutorial();
             TopcoverForm.InitForm();
 
             CurrentSceneName = Constant.Scene.Home;
 
             // 6. 按进度决定进主界面还是直接进对局
             int level = ProxyManager.UserProxy.GameLevel;
-            bool straightToGame = level >= GameConfigMgr.Instance.GetInt("EntraceHomeLevel", 12)
+            bool straightToGame = level >= GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12)
                                   && !EnergyManager.CanUseEnergy(1);
 
             UIMgr.Instance.OpenUIForm(straightToGame ? UIFormType.UIGameForm : UIFormType.UIMainForm);
@@ -81,14 +79,11 @@ namespace Framework
             IsBooting = false;
         }
 
-        /// <summary>预载配置表、资源 ID 表、预热池与玩家数据。</summary>
+        /// 预载配置表、资源 ID 表、预热池与玩家数据
         private IEnumerator PreloadRoutine()
         {
-            // 配置表（LuBan JSON）
+            // 配置表
             GameRoot.Config.LoadAll();
-
-            // 全局数值配置
-            GameConfigMgr.Instance.Load();
 
             // 资源 ID 表：音效、界面等都靠它把 id 映射成资源路径
             bool done = false;
@@ -111,7 +106,7 @@ namespace Framework
             done = false;
             GameRoot.Res.LoadAssetAsync<PrewarmPoolData>("Assets/Game/Configs/PrewarmPoolData.asset", asset =>
             {
-                if (asset != null) PrewarmPoolHandler.Instance.InitPrewarmPool(asset);
+                PrewarmPoolHandler.Instance.InitPrewarmPool(asset);
                 done = true;
             });
             while (!done) yield return null;

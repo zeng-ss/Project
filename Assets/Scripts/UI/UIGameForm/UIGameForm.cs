@@ -35,7 +35,7 @@ namespace CasualGame.CoffeeAway
             for (int i = 0; i < propBtns.Count; i++)
             {
                 var propBtn = m_Pool.Spawn<PropBtn>(0, m_PropContainer);
-                propBtn.Init(this, propBtns[i], AtlasLoader);
+                propBtn.Init(propBtns[i], AtlasLoader);
                 propBtn.transform.name = $"PropBtn_{(int)propBtns[i]}";
                 m_PropBtns.Add(propBtn);
             }
@@ -80,7 +80,8 @@ namespace CasualGame.CoffeeAway
         {
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             // 挽留 UI
-            if (CoffeeAwayGame.Instance.IsBackShouldReduceEnergy && ProxyManager.UserProxy.GameLevel >= GameConfigMgr.Instance.GetInt("EntraceHomeLevel", 12))
+            if (CoffeeAwayGame.Instance.IsBackShouldReduceEnergy && ProxyManager.UserProxy.GameLevel >=
+                Framework.GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12))
             {
                 UGUIParams uiParams = UGUIParams.Create();
                 uiParams.AddValue("is_back_home", false);

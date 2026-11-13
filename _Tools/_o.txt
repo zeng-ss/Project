@@ -1,0 +1,2 @@
+Framework.UIMgr.Instance.OpenUIForm(CasualGame.UIFormType.PiggyBankForm);
+return "opened";

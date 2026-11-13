@@ -6,6 +6,8 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using CasualGame.CoffeeAway;
+using Framework;
+
 namespace CasualGame
 {
     public class GetLifeDialog : ScaleDialog
@@ -25,7 +27,7 @@ namespace CasualGame
             m_ADBtn.onClick.RemoveAllListeners();
             m_CloseBtn.onClick.AddListener(Close);
             m_CoinBtn.onClick.AddListener(OnClickCoinBtn);
-            m_Price = GameConfigMgr.Instance.GetInt("OneHeartCost", 80);
+            m_Price = GameRoot.Config.GetGlobalInt("OneHeartCost", 80);
             m_PriceText.text = m_Price.ToString();
         }
 

@@ -96,11 +96,15 @@ public static class EffectManager
 
     private static Vector2 WorldToUIPosition(Vector3 worldPos, RectTransform uiParent)
     {
-        Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(Framework.UIMgr.Instance.UICamera, worldPos);
+        // ScreenSpaceOverlay 下 canvas.worldCamera 为 null，必须传 null；
+        // 用 UICamera（回退到 Camera.main）会把 UI 坐标按 3D 相机再投影一次，算出来的点完全错位
+        Camera uiCamera = Framework.UIMgr.Instance.MainCanvas != null
+            ? Framework.UIMgr.Instance.MainCanvas.worldCamera
+            : null;
 
-        Vector2 localPos;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            uiParent, screenPos, Framework.UIMgr.Instance.UICamera, out localPos);
+        Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(uiCamera, worldPos);
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(uiParent, screenPos, uiCamera, out Vector2 localPos);
 
         return localPos;
     }
@@ -134,6 +138,20 @@ public static class EffectManager
 
         Vector2 uiStartPos = WorldToUIPosition(flyParams.StartPosition, loadingGroup);
         Vector2 uiEndPos = WorldToUIPosition(flyParams.EndPosition, loadingGroup);
+
+        // 兜底：目标点若落在可视矩形外（例如货币栏尚未创建），夹回矩形内，避免金币飞出屏幕
+        Rect loadingRect = loadingGroup.rect;
+        if (loadingRect.width > 0f && loadingRect.height > 0f)
+        {
+            Vector2 clamped = new Vector2(
+                Mathf.Clamp(uiEndPos.x, loadingRect.xMin, loadingRect.xMax),
+                Mathf.Clamp(uiEndPos.y, loadingRect.yMin, loadingRect.yMax));
+            if (clamped != uiEndPos)
+            {
+                Debug.LogWarning($"[EffectManager] 目标点 {uiEndPos} 在可视区外，已夹到 {clamped}");
+                uiEndPos = clamped;
+            }
+        }
 
         int validEffectCount = 0; // 记录有效的特效数量
 
@@ -301,20 +319,20 @@ public static class EffectManager
     private static IEffectTarget GetEffectTarget(int itemId)
     {
         CasualCurrencyGroup casualCurrencyGroup = CasualCurrencyGroup.GetCasualCurrencyGroup();
+        if (casualCurrencyGroup == null) return null;
+
         CurrencyCell currencyCell = casualCurrencyGroup.GetCurrencyCell(itemId);
         if (currencyCell != null)
         {
             return currencyCell;
         }
-        else
-        {
-            UIMainForm uIMainForm = Framework.UIMgr.Instance.GetUIForm<UIMainForm>(UIFormType.UIMainForm);
-            if (uIMainForm != null)
-            {
 
-            }
-            return null;
+        UIMainForm uIMainForm = Framework.UIMgr.Instance.GetUIForm<UIMainForm>(UIFormType.UIMainForm);
+        if (uIMainForm != null)
+        {
+
         }
+        return null;
     }
 
     public static void PlayFlyEffectToTarget(ItemData itemData, Vector3 startPos, Vector3 endPos, Action onFirstCompleted = null, Action onAllCompleted = null, float size = 90f, bool isPlaySound = true)
@@ -331,7 +349,13 @@ public static class EffectManager
     public static Vector3 GetFlyEndPosition(int itemId)
     {
         var cell = GetEffectTarget(itemId);
-        return cell == null ? Vector3.zero : cell.GetTransform().position;
+        if (cell == null || cell.GetTransform() == null)
+        {
+            Debug.LogWarning($"[EffectManager] 找不到物品 {itemId} 的飞行目标（货币栏未创建或该货币格为空），改走向上飘的兜底动画");
+            return Vector3.zero;
+        }
+
+        return cell.GetTransform().position;
     }
 
     public static void PlayCurrencySound(int id)

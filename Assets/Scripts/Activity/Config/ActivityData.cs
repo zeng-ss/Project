@@ -14,7 +14,7 @@ namespace Custom.Activity
 
         public ActivityData(int activityId)
         {
-            this.isEnabled = false;
+            isEnabled = false;
             this.activityId = activityId;
         }
 

@@ -9,25 +9,17 @@ using Object = UnityEngine.Object;
 
 namespace Framework
 {
-    /// <summary>
-    /// 基于 Addressables 的资源管理器（本地加载模式，暂不接热更新）。
-    /// 资源地址 = 资源路径（Assets/...），由 Addressables 分组里的 Address 决定。
-    /// </summary>
     public class ResMgr
     {
         private readonly Dictionary<string, AsyncOperationHandle> _handles = new();
         private readonly Dictionary<string, Object> _cache = new();
 
-        /// <summary>资源 → 地址，UnloadAsset(asset) 时反查用。</summary>
+        /// 资源 → 地址，UnloadAsset(asset) 时反查用
         private readonly Dictionary<Object, string> _assetToAddress = new();
 
         #region 异步加载（UniTask）
 
-        /// <summary>
-        /// 把「资源路径」归一化成 Addressables 地址：Address 现在用文件名（不含扩展名）。
-        /// 例：Assets/Game/Prefabs/UIMainForm/UIMainForm#10001.prefab → UIMainForm#10001
-        /// 已经是纯名字（不含 /）时原样返回。
-        /// </summary>
+        /// Assets/Game/Prefabs/UIMainForm/UIMainForm#10001.prefab → UIMainForm#10001
         private static string Normalize(string address)
         {
             if (string.IsNullOrEmpty(address)) return address;
@@ -76,7 +68,6 @@ namespace Framework
             return result;
         }
 
-        /// <summary>按资源ID加载（ID → 路径 由 ResourceIdentificationTool 提供）。</summary>
         public UniTask<T> LoadAssetById<T>(int assetId, CancellationToken cancellationToken = default)
             where T : Object
         {
@@ -84,8 +75,7 @@ namespace Framework
             return LoadAsset<T>(address, cancellationToken);
         }
 
-        /// <summary>加载并实例化预制体。</summary>
-        public async UniTask<T> LoadAndInstance<T>(string address, Transform parent = null,
+        private async UniTask<T> LoadAndInstance<T>(string address, Transform parent = null,
             CancellationToken cancellationToken = default) where T : Component
         {
             GameObject prefab = await LoadAsset<GameObject>(address, cancellationToken);
@@ -104,23 +94,9 @@ namespace Framework
             return LoadAndInstance<T>(address, parent, cancellationToken);
         }
 
-        /// <summary>回调版加载（给不方便 await 的地方用）。</summary>
         public void LoadAssetAsync<T>(string address, Action<T> onComplete) where T : Object
         {
             LoadAsset<T>(address).ContinueWith(onComplete).Forget();
-        }
-
-        /// <summary>回调版加载并实例化。</summary>
-        public void LoadAndInstantiateAsync(string address, Transform parent = null,
-            Action<GameObject> onComplete = null)
-        {
-            LoadAndInstance<Transform>(address, parent).ContinueWith(t =>
-                onComplete?.Invoke(t == null ? null : t.gameObject)).Forget();
-        }
-
-        public void LoadSpriteAsync(string address, Action<Sprite> onComplete)
-        {
-            LoadAsset<Sprite>(address).ContinueWith(onComplete).Forget();
         }
 
         #endregion

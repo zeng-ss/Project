@@ -17,7 +17,12 @@ namespace CasualGame
     {
         private static int CasualAssetId = 12005;
         private static CasualCurrencyGroup m_casualCurrencyGroup;
-        public static CasualCurrencyGroup GetCasualCurrencyGroup() => m_casualCurrencyGroup;
+        public static CasualCurrencyGroup GetCasualCurrencyGroup()
+        {
+            // Unity 的 == 能识别「已销毁」，这里显式判断并清空
+            if (m_casualCurrencyGroup == null) m_casualCurrencyGroup = null;
+            return m_casualCurrencyGroup;
+        }
 
         public static async void OnDepthChanged(IShowMaskInterface showMaskInterface)
         {
@@ -26,14 +31,14 @@ namespace CasualGame
                 m_casualCurrencyGroup = await PrefabPool.Instance.Spawn<CasualCurrencyGroup>(CasualAssetId, new CancellationTokenSource().Token);
                 m_casualCurrencyGroup?.InitialCurrency(Framework.UIMgr.Instance.MainCanvas.transform, new List<ItemType> { ItemType.Energy, ItemType.Coin });
             }
-            if (!showMaskInterface.ShowCurrency)
+            if (!showMaskInterface.ShowCurrency || m_casualCurrencyGroup == null)
                 return;
             m_casualCurrencyGroup.AddInterface(showMaskInterface);
         }
 
         public static void CloseUI(IShowMaskInterface showMaskInterface)
         {
-            if (!showMaskInterface.ShowCurrency)
+            if (!showMaskInterface.ShowCurrency || m_casualCurrencyGroup == null)
                 return;
             m_casualCurrencyGroup.RemoveInterface(showMaskInterface);
         }
@@ -46,6 +51,8 @@ namespace CasualGame
 
         private void OnDestroy()
         {
+            // 对象销毁后静态引用会变成「假 null」，必须清掉，否则下次取到的是已销毁的对象
+            if (m_casualCurrencyGroup == this) m_casualCurrencyGroup = null;
             _atlasLoader.Dispose();
         }
 
@@ -63,6 +70,7 @@ namespace CasualGame
         public override void OnDeSpawn(PrefabPool ppm)
         {
             base.OnDeSpawn(ppm);
+            if (m_casualCurrencyGroup == this) m_casualCurrencyGroup = null;
             foreach (var item in m_CurrencyCellMap)
             {
                 item.Value.ClearData();

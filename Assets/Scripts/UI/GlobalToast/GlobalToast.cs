@@ -10,7 +10,7 @@ namespace CasualGame
     public class GlobalToast : UGuiForm
     {
         #region SerializeField
-        private TMPro.TextMeshProUGUI m_Toast => GetRef<TMPro.TextMeshProUGUI>("Toast");
+        [SerializeField] private TMPro.TextMeshProUGUI m_Toast;
         #endregion
 
         protected override void OnOpen(object userData)

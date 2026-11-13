@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: PrewarmPoolData
   m_EditorClassIdentifier: 
   PrewarmPoolDataItems:
-  - ResourceIdentificationType: 102
-    Count: 1
   - ResourceIdentificationType: 12005
     Count: 1
   - ResourceIdentificationType: 31005

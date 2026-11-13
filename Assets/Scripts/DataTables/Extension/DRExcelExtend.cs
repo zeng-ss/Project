@@ -7,7 +7,7 @@ namespace CasualGame
 {
     public enum ItemShowStyle
     {
-        Add = 1,  // +100
+        Add = 1, // +100
         Mult = 2, // x100
         Time = 3, // 2h3min
         Empty = 4,
@@ -18,8 +18,7 @@ namespace CasualGame
         public static bool IsTableEmpty(string str)
         {
             if (string.IsNullOrEmpty(str)) return true;
-            if (str == "-1" || str == "-1.0") return true;
-            return false;
+            return str is "-1" or "-1.0";
         }
 
         public static ItemShowStyle GetItemShowStyle(this DRItem item)

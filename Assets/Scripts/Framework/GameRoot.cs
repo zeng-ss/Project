@@ -6,7 +6,6 @@ namespace Framework
 {
     /// <summary>
     /// 游戏组合根：初始化资源、UI、场景、音频等管理器。
-    /// 场景里挂一个 GameRoot 即可启动新框架（替代原 GameEntry + Procedure）。
     /// </summary>
     public class GameRoot : UnitySingleTonMono<GameRoot>
     {
@@ -30,7 +29,7 @@ namespace Framework
             Sound = new SoundManager(transform);
             Config = new ConfigMgr();
 
-            UIMgr.Instance.Init(transform);
+            UIMgr.Instance.Init();
 
             Debug.Log("[GameRoot] 框架初始化完成。");
         }

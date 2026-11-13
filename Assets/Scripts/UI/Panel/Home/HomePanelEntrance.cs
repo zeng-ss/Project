@@ -13,13 +13,27 @@ namespace CasualGame
 {
     public class HomePanelEntrance : AttachPoolPrefabBase, IEffectTarget
     {
-        [FormerlySerializedAs("_button")] [SerializeField] protected Button button;
-        [FormerlySerializedAs("_activityName")] [SerializeField] protected TextMeshProUGUI activityName;
-        [FormerlySerializedAs("_activityIcon")] [SerializeField] protected Image activityIcon;
-        [FormerlySerializedAs("_activitySpine")] [SerializeField] private SkeletonGraphic activitySpine;
-        [FormerlySerializedAs("_redPoint")] [SerializeField] private Image redPoint;
-        [FormerlySerializedAs("_uiMaterials")] [SerializeField] private Material[] uiMaterials;
-        [FormerlySerializedAs("_lockIcon")] [SerializeField] private Image lockIcon;
+        [FormerlySerializedAs("_button")] [SerializeField]
+        protected Button button;
+
+        [FormerlySerializedAs("_activityName")] [SerializeField]
+        protected TextMeshProUGUI activityName;
+
+        [FormerlySerializedAs("_activityIcon")] [SerializeField]
+        protected Image activityIcon;
+
+        [FormerlySerializedAs("_activitySpine")] [SerializeField]
+        private SkeletonGraphic activitySpine;
+
+        [FormerlySerializedAs("_redPoint")] [SerializeField]
+        private Image redPoint;
+
+        [FormerlySerializedAs("_uiMaterials")] [SerializeField]
+        private Material[] uiMaterials;
+
+        [FormerlySerializedAs("_lockIcon")] [SerializeField]
+        private Image lockIcon;
+
         protected IHomeActivity Activity;
         protected ActivityType ActivityType;
         protected float LastParticlePlayTime = -1f;
@@ -169,7 +183,8 @@ namespace CasualGame
 
             UpdateBtnRedPointEventArgs redArgs = args as UpdateBtnRedPointEventArgs;
             ActivityType mine = (Activity as IActivity).ActivityType;
-            if (redArgs != null && redArgs.activityType != Custom.Activity.ActivityType.None && redArgs.activityType != mine)
+            if (redArgs != null && redArgs.activityType != Custom.Activity.ActivityType.None &&
+                redArgs.activityType != mine)
                 return;
 
             redPoint.gameObject.SetActive(Activity.RedPointCount() > 0 && RealUnlcok);

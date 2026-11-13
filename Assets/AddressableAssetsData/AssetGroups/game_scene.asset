@@ -15,7 +15,7 @@ MonoBehaviour:
   m_GroupName: game_scene
   m_GUID: 25b11e2891663e149a6b5c51e6924677
   m_SerializeEntries:
-  - m_GUID: c009d5fc9ca7a4bc19a4a3c10e9c449d
+  - m_GUID: 048d51989b960894a8c7ae583596b551
     m_Address: MyGame
     m_ReadOnly: 0
     m_SerializedLabels: []

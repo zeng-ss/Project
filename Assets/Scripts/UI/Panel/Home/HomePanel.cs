@@ -1,9 +1,5 @@
-using System;
-using System.Collections.Generic;
 using Custom.Activity;
-using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CasualGame
 {

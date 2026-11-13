@@ -1,28 +1,29 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
 using CasualGame;
+using UnityEngine;
 
 namespace Framework
 {
     /// <summary>
     /// 配置表管理器：启动时把全部表读进内存，业务代码按 Id 查询。
-    /// 表数据由 LuBan 从 Excel 生成到 Assets/StreamingAssets/*.json。
-    /// 新增一张表的步骤：
-    ///   1. 在 LubanConfig/MiniTemplate/Datas 里加 Excel，跑 gen.bat
-    ///   2. 在 DataTables 下加对应的 DRxxx POCO 类
-    ///   3. 在下面 LoadAll 里加一行 Register
     /// </summary>
     public class ConfigMgr
     {
-        private readonly Dictionary<Type, object> _tables = new();
+        private readonly Dictionary<Type, object> _tables = new(); // 特定配置表
+        private readonly Dictionary<string, string> _values = new(); // 全局数值配置
 
         private bool _loaded;
+
+        #region 特定配置表
 
         public void LoadAll()
         {
             if (_loaded) return;
-            _loaded = true;
 
+            LoadGlobalConfig();
             Register<DRActivityInfo>("tbactivityinfo", r => r.Id);
             Register<DRDialogGuide>("tbdialogguide", r => r.Id);
             Register<DRFingerGuide>("tbfingerguide", r => r.Id);
@@ -31,6 +32,8 @@ namespace Framework
             Register<DRItemIAP>("tbitemiap", r => r.Id);
             Register<DRSound>("tbsound", r => r.Id);
             Register<DRUIForm>("tbuiform", r => r.Id);
+            Register<DRPiggyBank>("tbpiggybank", r => r.Id);
+            _loaded = true;
         }
 
         /// <summary>取一张表，未加载返回 null。</summary>
@@ -44,7 +47,65 @@ namespace Framework
             List<T> rows = JsonMgr.Instance.LoadData<List<T>>(fileName);
             var table = new ConfigTable<T>(rows, idSelector);
             _tables[typeof(T)] = table;
-            UnityEngine.Debug.Log($"[ConfigMgr] {fileName}: {table.Count} 行");
+            Debug.Log($"[ConfigMgr] {fileName}: {table.Count} 行");
         }
+
+        #endregion
+
+        #region 全局数值配置
+
+        private void LoadGlobalConfig()
+        {
+            _values.Clear();
+
+            string path = Path.Combine(Application.streamingAssetsPath, "Configs", "GlobalConfig.csv");
+            if (!File.Exists(path))
+            {
+                Debug.LogError($"[GameConfig] 配置文件不存在: {path}");
+                return;
+            }
+
+            foreach (string line in File.ReadAllLines(path))
+            {
+                if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith("#")) continue;
+
+                string[] parts = line.Trim().Trim('|').Split('|');
+                if (parts.Length < 3) continue;
+
+                // Luban 导出的值列带 ,,,,, 填充（如 40,,,,,），必须去掉尾部逗号，否则 int.TryParse 失败
+                _values[parts[1].Trim()] = parts[2].Trim().TrimEnd(',');
+            }
+
+            Debug.Log($"[GameConfig] {_values.Count} 项");
+        }
+
+        public string GetGlobalString(string key, string defaultValue = "")
+        {
+            return _values.GetValueOrDefault(key, defaultValue);
+        }
+
+        public int GetGlobalInt(string key, int defaultValue = 0)
+        {
+            return _values.TryGetValue(key, out string value) && int.TryParse(value, out int result)
+                ? result
+                : defaultValue;
+        }
+
+        public float GetGlobalFloat(string key, float defaultValue = 0f)
+        {
+            return _values.TryGetValue(key, out string value) &&
+                   float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float result)
+                ? result
+                : defaultValue;
+        }
+
+        public bool GetGlobalBool(string key, bool defaultValue = false)
+        {
+            return _values.TryGetValue(key, out string value) && bool.TryParse(value, out bool result)
+                ? result
+                : defaultValue;
+        }
+
+        #endregion
     }
 }

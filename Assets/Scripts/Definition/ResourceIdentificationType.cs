@@ -1,7 +1,5 @@
 ﻿public enum ResourceIdentificationType
 {
-    HomePanel101 = 101,
-    Home102 = 102,
     bgmgame1001 = 1001,
     bgmhome1002 = 1002,
     Settlement2013 = 2013,
@@ -35,12 +33,8 @@
     UIGameForm10002 = 10002,
     TopcoverForm10003 = 10003,
     GlobalToast10009 = 10009,
-    ScoreGuideDialog10096 = 10096,
-    NetWorkErrorDialog10097 = 10097,
     TransitionForm10098 = 10098,
     LoadingDialog10099 = 10099,
-    GuideUI10999 = 10999,
-    GameplayTutorialForm11006 = 11006,
     GetItemForm11007 = 11007,
     NewItemDialog11008 = 11008,
     WinUIForm11009 = 11009,
@@ -48,6 +42,7 @@
     SettingDialog11101 = 11101,
     ContinueUIForm11102 = 11102,
     ExitConfirmDialog11103 = 11103,
+    PiggyBankForm11104 = 11104,
     CasualCurrency12005 = 12005,
     GetLifeDialog12008 = 12008,
     EffectPool31005 = 31005,

@@ -1,0 +1,172 @@
+var sb = new System.Text.StringBuilder();
+string dir = "Assets/Resources/Activity";
+foreach (var f in new string[] { "piggy_card.png", "piggy_banner.png", "piggy_coin.png", "icon_close.png" })
+{
+    var imp = UnityEditor.AssetImporter.GetAtPath(dir + "/" + f) as UnityEditor.TextureImporter;
+    if (imp == null) continue;
+    imp.textureType = UnityEditor.TextureImporterType.Sprite;
+    imp.spriteImportMode = UnityEditor.SpriteImportMode.Single;
+    imp.spritePixelsPerUnit = 100;
+    imp.alphaIsTransparency = true;
+    imp.mipmapEnabled = false;
+    imp.SaveAndReimport();
+}
+UnityEditor.AssetDatabase.Refresh();
+
+UnityEngine.Sprite S(string n) => UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(dir + "/" + n);
+
+var cardSp = S("piggy_card.png");
+var bannerSp = S("piggy_banner.png");
+var coinSp = S("piggy_coin.png");
+var closeSp = S("icon_close.png");
+var pigSp = S("icon_piggy.png");
+var plateSp = S("activity_rect.png");
+var circleSp = S("activity_circle.png");
+
+if (cardSp == null || bannerSp == null || coinSp == null || closeSp == null || pigSp == null || plateSp == null)
+{
+    return "缺少精灵，请先确认 png 已导入为 Sprite";
+}
+
+var root = new UnityEngine.GameObject("PiggyBankForm", typeof(UnityEngine.RectTransform));
+var rootRect = root.GetComponent<UnityEngine.RectTransform>();
+rootRect.sizeDelta = new UnityEngine.Vector2(1080f, 1920f);
+
+var dim = new UnityEngine.GameObject("Dim", typeof(UnityEngine.RectTransform));
+var dimRect = dim.GetComponent<UnityEngine.RectTransform>();
+dimRect.SetParent(rootRect, false);
+dimRect.anchorMin = UnityEngine.Vector2.zero; dimRect.anchorMax = UnityEngine.Vector2.one;
+dimRect.offsetMin = UnityEngine.Vector2.zero; dimRect.offsetMax = UnityEngine.Vector2.zero;
+var dimImg = dim.AddComponent<UnityEngine.UI.Image>();
+dimImg.color = new UnityEngine.Color(0f, 0f, 0f, 0.62f);
+
+var card = new UnityEngine.GameObject("Card", typeof(UnityEngine.RectTransform));
+var cardRect = card.GetComponent<UnityEngine.RectTransform>();
+cardRect.SetParent(rootRect, false);
+cardRect.anchorMin = new UnityEngine.Vector2(0.5f, 0.5f);
+cardRect.anchorMax = new UnityEngine.Vector2(0.5f, 0.5f);
+cardRect.sizeDelta = new UnityEngine.Vector2(720f, 1000f);
+cardRect.anchoredPosition = UnityEngine.Vector2.zero;
+var cardImg = card.AddComponent<UnityEngine.UI.Image>();
+cardImg.sprite = cardSp;
+
+UnityEngine.RectTransform Make(string name, UnityEngine.Vector2 size, UnityEngine.Vector2 pos, UnityEngine.Transform parent)
+{
+    var go = new UnityEngine.GameObject(name, typeof(UnityEngine.RectTransform));
+    var rt = go.GetComponent<UnityEngine.RectTransform>();
+    rt.SetParent(parent, false);
+    rt.anchorMin = new UnityEngine.Vector2(0.5f, 0.5f);
+    rt.anchorMax = new UnityEngine.Vector2(0.5f, 0.5f);
+    rt.sizeDelta = size;
+    rt.anchoredPosition = pos;
+    return rt;
+}
+
+UnityEngine.UI.Image AddImg(UnityEngine.RectTransform rt, UnityEngine.Sprite sp, UnityEngine.Color col)
+{
+    var img = rt.gameObject.AddComponent<UnityEngine.UI.Image>();
+    img.sprite = sp;
+    img.color = col;
+    img.raycastTarget = false;
+    return img;
+}
+
+TMPro.TextMeshProUGUI AddTxt(UnityEngine.RectTransform rt, string txt, float size, UnityEngine.Color col)
+{
+    var t = rt.gameObject.AddComponent<TMPro.TextMeshProUGUI>();
+    t.text = txt;
+    t.fontSize = size;
+    t.alignment = TMPro.TextAlignmentOptions.Center;
+    t.color = col;
+    t.raycastTarget = false;
+    return t;
+}
+
+var banner = Make("Banner", new UnityEngine.Vector2(620f, 150f), new UnityEngine.Vector2(0f, 418f), cardRect);
+AddImg(banner, bannerSp, UnityEngine.Color.white);
+
+var title = Make("TitleTxt", new UnityEngine.Vector2(520f, 90f), new UnityEngine.Vector2(0f, 418f), cardRect);
+var titleTxt = AddTxt(title, "Piggy Bank", 54f, UnityEngine.Color.white);
+
+var close = Make("CloseBtn", new UnityEngine.Vector2(92f, 92f), new UnityEngine.Vector2(312f, 460f), cardRect);
+var closeImg = AddImg(close, closeSp, UnityEngine.Color.white);
+closeImg.raycastTarget = true;
+var closeBtn = close.gameObject.AddComponent<UnityEngine.UI.Button>();
+closeBtn.transition = UnityEngine.UI.Selectable.Transition.None;
+
+var illu = Make("Illustration", new UnityEngine.Vector2(400f, 400f), new UnityEngine.Vector2(0f, 170f), cardRect);
+var pig = Make("PigImg", new UnityEngine.Vector2(360f, 360f), UnityEngine.Vector2.zero, illu);
+var pigImg = AddImg(pig, pigSp, UnityEngine.Color.white);
+pigImg.preserveAspect = true;
+
+var fx = Make("CoinFx", new UnityEngine.Vector2(520f, 320f), new UnityEngine.Vector2(0f, 250f), cardRect);
+float[] xs = { -200f, -105f, 0f, 105f, 200f };
+float[] ys = { 40f, 90f, 120f, 80f, 30f };
+float[] sc = { 0.75f, 0.9f, 1f, 0.85f, 0.7f };
+for (int i = 0; i < xs.Length; i++)
+{
+    var c = Make("Coin" + i, new UnityEngine.Vector2(96f, 96f), new UnityEngine.Vector2(xs[i], ys[i]), fx);
+    AddImg(c, coinSp, UnityEngine.Color.white);
+    c.localScale = new UnityEngine.Vector3(sc[i], sc[i], 1f);
+}
+
+var barBg = Make("ProgressBg", new UnityEngine.Vector2(560f, 56f), new UnityEngine.Vector2(0f, -66f), cardRect);
+var bgImg = AddImg(barBg, plateSp, new UnityEngine.Color(0.22f, 0.12f, 0.06f, 0.85f));
+bgImg.type = UnityEngine.UI.Image.Type.Sliced;
+
+var fill = Make("ProgressFill", new UnityEngine.Vector2(548f, 44f), new UnityEngine.Vector2(0f, -66f), cardRect);
+var fillImg = AddImg(fill, null, new UnityEngine.Color(0.36f, 0.78f, 0.16f, 1f));
+fillImg.type = UnityEngine.UI.Image.Type.Filled;
+fillImg.fillMethod = UnityEngine.UI.Image.FillMethod.Horizontal;
+fillImg.fillOrigin = 0;
+fillImg.fillAmount = 0.35f;
+
+var prog = Make("ProgressTxt", new UnityEngine.Vector2(560f, 56f), new UnityEngine.Vector2(0f, -66f), cardRect);
+var progTxt = AddTxt(prog, "180/4000", 34f, UnityEngine.Color.white);
+
+UnityEngine.RectTransform MakeOffer(string name, float x)
+{
+    var rt = Make(name, new UnityEngine.Vector2(250f, 96f), new UnityEngine.Vector2(x, -196f), cardRect);
+    var img = rt.gameObject.AddComponent<UnityEngine.UI.Image>();
+    img.sprite = plateSp;
+    img.type = UnityEngine.UI.Image.Type.Sliced;
+    img.color = new UnityEngine.Color(1f, 0.67f, 0.18f, 1f);
+    var btn = rt.gameObject.AddComponent<UnityEngine.UI.Button>();
+    btn.transition = UnityEngine.UI.Selectable.Transition.None;
+
+    var icon = Make("CoinIcon", new UnityEngine.Vector2(52f, 52f), new UnityEngine.Vector2(-78f, 0f), rt);
+    AddImg(icon, circleSp, new UnityEngine.Color(1f, 0.85f, 0.4f, 1f));
+
+    var t = Make("NumTxt", new UnityEngine.Vector2(170f, 60f), new UnityEngine.Vector2(18f, 0f), rt);
+    AddTxt(t, "3000", 38f, UnityEngine.Color.white);
+    return rt;
+}
+
+var offer1 = MakeOffer("Offer1", -140f);
+var offer2 = MakeOffer("Offer2", 140f);
+
+var desc = Make("DescTxt", new UnityEngine.Vector2(640f, 130f), new UnityEngine.Vector2(0f, -330f), cardRect);
+var descTxt = AddTxt(desc, "Grab the Coin Bank at a great price\nto get these coins immediately!", 30f, new UnityEngine.Color(1f, 0.96f, 0.88f, 1f));
+
+var form = root.AddComponent<CasualGame.PiggyBankForm>();
+var so = new UnityEditor.SerializedObject(form);
+so.FindProperty("mCloseBtn").objectReferenceValue = closeBtn;
+so.FindProperty("mProgressFill").objectReferenceValue = fillImg;
+so.FindProperty("mProgressTxt").objectReferenceValue = progTxt;
+so.FindProperty("mDescTxt").objectReferenceValue = descTxt;
+so.FindProperty("mIllustration").objectReferenceValue = illu;
+so.FindProperty("mCoinFx").objectReferenceValue = fx;
+so.FindProperty("mOffer1").objectReferenceValue = offer1.GetComponent<UnityEngine.UI.Button>();
+so.FindProperty("mOffer1Txt").objectReferenceValue = offer1.Find("NumTxt").GetComponent<TMPro.TextMeshProUGUI>();
+so.FindProperty("mOffer2").objectReferenceValue = offer2.GetComponent<UnityEngine.UI.Button>();
+so.FindProperty("mOffer2Txt").objectReferenceValue = offer2.Find("NumTxt").GetComponent<TMPro.TextMeshProUGUI>();
+so.ApplyModifiedPropertiesWithoutUndo();
+
+string path = "Assets/Game/Prefabs/PiggyBankForm/PiggyBankForm#11104.prefab";
+System.IO.Directory.CreateDirectory("Assets/Game/Prefabs/PiggyBankForm");
+var saved = UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, path);
+UnityEngine.Object.DestroyImmediate(root);
+UnityEditor.AssetDatabase.SaveAssets();
+UnityEditor.AssetDatabase.Refresh();
+sb.AppendLine("prefab saved = " + (saved != null) + " -> " + path);
+return sb.ToString();

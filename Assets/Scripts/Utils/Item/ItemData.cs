@@ -1,7 +1,4 @@
 ﻿using System;
-using UnityEngine;
-using Cysharp.Threading.Tasks;
-using System.Threading;
 
 namespace CasualGame
 {
@@ -11,45 +8,40 @@ namespace CasualGame
         public int id;
         public int num;
 
-        public ItemData(int _id)
+        public ItemData(int id)
         {
-            id = _id;
+            this.id = id;
             num = 1;
+            DrItem();
         }
 
-        public ItemData(int _id, int _num)
+        public ItemData(int id, int num)
         {
-            id = _id;
-            num = _num;
+            this.id = id;
+            this.num = num;
+            DrItem();
         }
 
-        [NonSerialized] private DRItem _drItem = null;
+        [NonSerialized] private DRItem _drItem;
 
-        public DRItem DRItem()
+        private void DrItem()
         {
-            if (_drItem == null)
-            {
-                _drItem = ProxyManager.UserProxy.ItemTables.GetDataRow(id);
-            }
+            _drItem ??= ProxyManager.UserProxy.ItemTables.GetDataById(id);
 
-            if (_drItem == null)
-            {
-                Log.Error(" cant find dr item id={0}", id);
-                id = 1;
-                _drItem = ProxyManager.UserProxy.ItemTables.GetDataRow(id);
-            }
-
-            return _drItem;
+            if (_drItem != null) return;
+            Log.Error(" cant find dr item id={0}", id);
+            id = 1;
+            _drItem = ProxyManager.UserProxy.ItemTables.GetDataById(id);
         }
 
         public string StyleNum()
         {
-            return ItemUtils.GetNumByStyle(DRItem(), num);
+            return ItemUtils.GetNumByStyle(_drItem, num);
         }
 
         public string MultStyleNum()
         {
-            return ItemUtils.GetMultNumByStyle(DRItem(), num);
+            return ItemUtils.GetMultNumByStyle(_drItem, num);
         }
 
         public string GetSpritePath(int index = 0)
@@ -60,7 +52,7 @@ namespace CasualGame
 
         public string GetIconName(int index = 0)
         {
-            string[] iconNames = DRItem().Icons.Split(",");
+            string[] iconNames = _drItem.Icons.Split(",");
             return iconNames[index];
         }
     }

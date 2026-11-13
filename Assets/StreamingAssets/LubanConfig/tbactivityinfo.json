@@ -6,5 +6,29 @@
     "duration": -1,
     "interval": -1,
     "spinePath": "-1"
+  },
+  {
+    "id": 102,
+    "unlockLv": 10,
+    "conditionType": 0,
+    "duration": 168,
+    "interval": 24,
+    "spinePath": "-1"
+  },
+  {
+    "id": 103,
+    "unlockLv": 20,
+    "conditionType": 0,
+    "duration": 48,
+    "interval": 24,
+    "spinePath": "-1"
+  },
+  {
+    "id": 104,
+    "unlockLv": 10,
+    "conditionType": 1,
+    "duration": -1,
+    "interval": -1,
+    "spinePath": "-1"
   }
 ]

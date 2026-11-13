@@ -5,11 +5,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using Cysharp.Threading.Tasks;
-using Tutorial;
-using UnityEngine;
-using Custom.Activity;
 
 public enum VipType
 {
@@ -320,16 +315,6 @@ namespace CasualGame
                 userModel.bit = value;
                 Save();
             }
-        }
-
-        public bool IsGameBitwise(eGameBitwise bit)
-        {
-            return Utility.Bitwise.IsBit(userModel.bit, 1 << (int)bit);
-        }
-        public void SetGameBitwise(eGameBitwise bit, bool value)
-        {
-            Utility.Bitwise.SetBit(ref userModel.bit, 1 << (int)bit, value);
-            Save();
         }
 
         #endregion

@@ -4,6 +4,7 @@
 //------------------------------------------------------------
 
 using UnityEngine;
+using Custom.Activity;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Serialization;
@@ -12,14 +13,24 @@ namespace CasualGame
 {
     public class UIMainForm : UGuiForm
     {
-        [FormerlySerializedAs("m_GameBtn")] [SerializeField] private Button mGameBtn;
-        [FormerlySerializedAs("m_GameBtnText")] [SerializeField] private TextMeshProUGUI mGameBtnText;
-        [FormerlySerializedAs("m_Coin")] [SerializeField] private CurrencyCell mCoin;
-        [FormerlySerializedAs("m_Energy")] [SerializeField] private CurrencyCell mEnergy;
+        [FormerlySerializedAs("m_GameBtn")] [SerializeField]
+        private Button mGameBtn;
+
+        [FormerlySerializedAs("m_GameBtnText")] [SerializeField]
+        private TextMeshProUGUI mGameBtnText;
+
+        [FormerlySerializedAs("m_Coin")] [SerializeField]
+        private CurrencyCell mCoin;
+
+        [FormerlySerializedAs("m_Energy")] [SerializeField]
+        private CurrencyCell mEnergy;
+
+        [FormerlySerializedAs("m_ActivityBar")] [SerializeField] private HomeActivityBar mActivityBar;
 
         protected override void OnOpen(object userData)
         {
             base.OnOpen(userData);
+            mActivityBar?.Build(ActivityManager.Instance.GetShowEntryActivities());
             mCoin.SetData((int)ItemType.Coin, new AtlasLoader());
             mEnergy.SetData((int)ItemType.Energy, new AtlasLoader());
             mCoin.Spawn();

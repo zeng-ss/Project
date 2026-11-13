@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Framework;
 
 namespace CasualGame.CoffeeAway
 {
@@ -37,19 +38,19 @@ namespace CasualGame.CoffeeAway
             switch (curItemType)
             {
                 case ItemType.Undo:
-                    itemCount = GameConfigMgr.Instance.GetInt(Constant.Config.PropCost11, 100);
+                    itemCount = GameRoot.Config.GetGlobalInt(Constant.Config.PropCost11, 100);
                     _itemCount.text = itemCount.ToString();
                     break;
                 case ItemType.Shuffle:
-                    itemCount = GameConfigMgr.Instance.GetInt(Constant.Config.PropCost12, 100);
+                    itemCount = GameRoot.Config.GetGlobalInt(Constant.Config.PropCost12, 100);
                     _itemCount.text = itemCount.ToString();
                     break;
                 case ItemType.ExpandRoad:
-                    itemCount = GameConfigMgr.Instance.GetInt(Constant.Config.PropCost13, 100);
+                    itemCount = GameRoot.Config.GetGlobalInt(Constant.Config.PropCost13, 100);
                     _itemCount.text = itemCount.ToString();
                     break;
                 case ItemType.EliminateColor:
-                    itemCount = GameConfigMgr.Instance.GetInt(Constant.Config.PropCost14, 100);
+                    itemCount = GameRoot.Config.GetGlobalInt(Constant.Config.PropCost14, 100);
                     _itemCount.text = itemCount.ToString();
                     break;
             }

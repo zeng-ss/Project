@@ -1,4 +1,5 @@
 using System;
+using Framework;
 using UnityEngine;
 
 namespace CasualGame
@@ -82,7 +83,7 @@ namespace CasualGame
             }
 
             int curLevel = ProxyManager.UserProxy.GameLevel;
-            if (curLevel <= GameConfigMgr.Instance.GetInt("EntraceHomeLevel", 12))
+            if (curLevel <= GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12))
             {
                 return;
             }

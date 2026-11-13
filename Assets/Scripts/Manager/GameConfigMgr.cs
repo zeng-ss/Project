@@ -31,7 +31,8 @@ namespace CasualGame
                 string[] parts = line.Trim().Trim('|').Split('|');
                 if (parts.Length < 3) continue;
 
-                _values[parts[1].Trim()] = parts[2].Trim();
+                // Luban 导出的值列会带 ,,,,, 填充（如 40,,,,,），必须去掉尾部逗号
+                _values[parts[1].Trim()] = parts[2].Trim().TrimEnd(',');
             }
 
             Debug.Log($"[GameConfig] {_values.Count} 项");

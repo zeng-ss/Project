@@ -14,11 +14,9 @@ namespace CasualGame.CoffeeAway
     {
         [SerializeField] private AttachParentPrefabPool attachParentPrefabPool;
         [SerializeField] private RectTransform m_SettingBtnParent, m_BottomParent;
-        private List<SettingBtn> btns = new List<SettingBtn>();
-        public Button closeBtn;
-        public Button debugBtn;
-        public TextMeshProUGUI version;
-        public Button homeBtn;
+        private List<SettingBtn> btns = new();
+        [SerializeField] private Button closeBtn, debugBtn, homeBtn;
+        [SerializeField] private TextMeshProUGUI version;
         //public Button restartBtn;
 
         protected override void OnOpen(object userData)
@@ -45,7 +43,7 @@ namespace CasualGame.CoffeeAway
             homeBtn.onClick.RemoveAllListeners();
             homeBtn.onClick.AddListener(OnClick_HomeBtn);
 
-            bool shouldShowHomeBtn = ProxyManager.UserProxy.GameLevel >= GameConfigMgr.Instance.GetInt("EntraceHomeLevel", 12);
+            bool shouldShowHomeBtn = ProxyManager.UserProxy.GameLevel >= Framework.GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12);
             homeBtn.gameObject.SetActive(shouldShowHomeBtn);
 
             // restartBtn.onClick.RemoveAllListeners();
@@ -139,12 +137,12 @@ namespace CasualGame.CoffeeAway
 
         public void OnBtnPolicy()
         {
-            Application.OpenURL(GameConfigMgr.Instance.GetString(Constant.Config.URL_Privacy_Policy));
+            Application.OpenURL(Framework.GameRoot.Config.GetGlobalString(Constant.Config.URL_Privacy_Policy));
         }
 
         public void OnBtnTerm()
         {
-            Application.OpenURL(GameConfigMgr.Instance.GetString(Constant.Config.URL_User_Agreement));
+            Application.OpenURL(Framework.GameRoot.Config.GetGlobalString(Constant.Config.URL_User_Agreement));
         }
     }
 }

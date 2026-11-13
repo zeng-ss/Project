@@ -1,0 +1,30 @@
+string p = "Assets/Game/Prefabs/PiggyBankForm/PiggyBankForm#11104.prefab";
+var root = UnityEditor.PrefabUtility.LoadPrefabContents(p);
+var card = root.transform.Find("Card");
+var sb = new System.Text.StringBuilder();
+
+// 1) 标题压到最上层
+var title = card.Find("TitleTxt");
+if (title != null) title.SetAsLastSibling();
+
+// 2) 金币整体下移，别压横幅
+var fx = card.Find("CoinFx");
+if (fx != null)
+{
+    var rt = (RectTransform)fx;
+    rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, 186f);
+    foreach (Transform c in rt)
+    {
+        var cr = (RectTransform)c;
+        cr.anchoredPosition = new Vector2(cr.anchoredPosition.x, cr.anchoredPosition.y - 30f);
+    }
+}
+
+// 3) 关闭按钮保持在最上
+var close = card.Find("CloseBtn");
+if (close != null) close.SetAsLastSibling();
+
+UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, p);
+UnityEditor.PrefabUtility.UnloadPrefabContents(root);
+UnityEditor.AssetDatabase.SaveAssets();
+return "fixed: 标题置顶 / 金币下移 / 关闭置顶";

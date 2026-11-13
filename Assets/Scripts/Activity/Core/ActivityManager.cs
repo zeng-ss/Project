@@ -9,6 +9,7 @@ namespace Custom.Activity
     public class ActivityManager : MonoBehaviour
     {
         private static ActivityManager _instance;
+
         public static ActivityManager Instance
         {
             get
@@ -19,10 +20,12 @@ namespace Custom.Activity
                     _instance = go.AddComponent<ActivityManager>();
                     DontDestroyOnLoad(go);
                 }
+
                 return _instance;
             }
         }
-        private Dictionary<Type, IActivity> _activities;
+
+        private Dictionary<Type, IActivity> _activities = new();
         private float _updatePerSecond = 0;
         public Framework.ConfigTable<DRActivityInfo> tableActivityInfo;
         public bool isInited = false;
@@ -57,7 +60,7 @@ namespace Custom.Activity
                     }
                     catch (Exception e)
                     {
-                        UnityEngine.Debug.LogError($"更新活动 {activity.ActivityType} 失败: {e.Message}");
+                        Debug.LogError($"更新活动 {activity.ActivityType} 失败: {e.Message}");
                     }
                 }
             }
@@ -68,15 +71,16 @@ namespace Custom.Activity
         /// </summary>
         public void Initialize()
         {
-            _activities = new Dictionary<Type, IActivity>();
             tableActivityInfo = Framework.GameRoot.Config.GetTable<DRActivityInfo>();
             RegisterActivity(new HomePanelActivity());
+            RegisterActivity(new PiggyBankActivity());
 
 #if UNITY_EDITOR
             var checkActivityTypes = System.Reflection.Assembly.GetExecutingAssembly()
-                                .GetTypes()
-                                .Where(t => t.IsClass && !t.IsAbstract && typeof(IActivity).IsAssignableFrom(t) && t != typeof(IActivity))
-                                .ToList();
+                .GetTypes()
+                .Where(t => t.IsClass && !t.IsAbstract && typeof(IActivity).IsAssignableFrom(t) &&
+                            t != typeof(IActivity))
+                .ToList();
 
             foreach (var activityType in checkActivityTypes)
             {
@@ -84,7 +88,7 @@ namespace Custom.Activity
                 Type type = checkActivity.GetType();
                 if (!_activities.ContainsKey(type))
                 {
-                    UnityEngine.Debug.LogError($"==> lyly 活动类型 {type} 未注册");
+                    Debug.LogError($"==> lyly 活动类型 {type} 未注册");
                 }
             }
 #endif
@@ -96,7 +100,7 @@ namespace Custom.Activity
         /// <summary>
         /// 初始化
         /// </summary>
-        public void InitializeActivities()
+        private void InitializeActivities()
         {
             foreach (var activity in _activities.Values)
             {
@@ -107,7 +111,7 @@ namespace Custom.Activity
                 }
                 catch (Exception e)
                 {
-                    UnityEngine.Debug.LogError($"初始化活动 {activity.ActivityType} 失败: {e.Message}");
+                    Debug.LogError($"初始化活动 {activity.ActivityType} 失败: {e.Message}");
                 }
             }
         }
@@ -156,6 +160,7 @@ namespace Custom.Activity
             {
                 return activity as T;
             }
+
             UnityEngine.Debug.LogError($"获取活动 {typeof(T)} 失败");
             return null;
         }
@@ -172,6 +177,7 @@ namespace Custom.Activity
                     return item.Value;
                 }
             }
+
             UnityEngine.Debug.LogError($"获取活动 {activityType} 失败");
             return null;
         }
@@ -185,6 +191,7 @@ namespace Custom.Activity
             {
                 activity.CheckActivity(reason);
             }
+
             EventManager.NotifyEvent(Constant.Event.UpdateBtnActive);
         }
 
@@ -197,11 +204,13 @@ namespace Custom.Activity
             List<IHomeActivity> activities = new List<IHomeActivity>();
             foreach (var activity in _activities.Values)
             {
-                if (activity is IHomeActivity homeActivity && homeActivity.ShowEntry && homeActivity.ActivityPos != ActivityPos.None)
+                if (activity is IHomeActivity homeActivity && homeActivity.ShowEntry &&
+                    homeActivity.ActivityPos != ActivityPos.None)
                 {
                     activities.Add(homeActivity);
                 }
             }
+
             return activities;
         }
 
@@ -228,6 +237,7 @@ namespace Custom.Activity
                     hasNewFunc = true;
                 }
             }
+
             return hasNewFunc;
         }
 
