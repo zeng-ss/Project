@@ -26,7 +26,7 @@ namespace Framework
         public int Count => _rows.Count;
 
         /// <summary>按 Id 取一行，不存在返回 null。</summary>
-        public T GetDataRow(int id) => _map.TryGetValue(id, out T row) ? row : null;
+        public T GetDataRow(int id) => _map.GetValueOrDefault(id);
 
         /// <summary>是否存在指定 Id 的行。</summary>
         public bool HasDataRow(int id) => _map.ContainsKey(id);

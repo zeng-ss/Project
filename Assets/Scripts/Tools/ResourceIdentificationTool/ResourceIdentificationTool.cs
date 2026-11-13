@@ -15,8 +15,7 @@ public partial class ResourceIdentificationTool : Singleton<ResourceIdentificati
         public string AssetPath;
     }
 
-    private Dictionary<int, ResourceIdentificationInfo> _resourceIdentificationInfoMaps =
-        new Dictionary<int, ResourceIdentificationInfo>();
+    private readonly Dictionary<int, ResourceIdentificationInfo> _resourceIdentificationInfoMaps = new();
 
     private Action _initSuccessEvent;
 
@@ -53,11 +52,8 @@ public partial class ResourceIdentificationTool : Singleton<ResourceIdentificati
         {
             return $"Assets/{resourceIdentificationInfo.AssetPath}";
         }
-        else
-        {
-            Debug.LogError($"预制体不存在: {resourceIdentificationTypeId}");
-        }
 
+        Debug.LogError($"预制体不存在: {resourceIdentificationTypeId}");
         return String.Empty;
     }
 }
@@ -65,8 +61,7 @@ public partial class ResourceIdentificationTool : Singleton<ResourceIdentificati
 #if UNITY_EDITOR
 public partial class ResourceIdentificationTool
 {
-    private static Dictionary<int, ResourceIdentificationInfo> _resourceIdentificationInfoMaps_Static =
-        new Dictionary<int, ResourceIdentificationInfo>();
+    private static Dictionary<int, ResourceIdentificationInfo> _resourceIdentificationInfoMapsStatic = new();
 
     private static ResourceIdentificationToolSetting Setting =>
         ResourceIdentificationToolSetting.LoadSettingData<ResourceIdentificationToolSetting>();
@@ -91,7 +86,7 @@ public partial class ResourceIdentificationTool
             assetsFile.AddRange(directoryInfo.GetFiles($"*{sharpTag}*", SearchOption.AllDirectories).ToList());
         }
 
-        _resourceIdentificationInfoMaps_Static.Clear();
+        _resourceIdentificationInfoMapsStatic.Clear();
 
         // 遍历所有资源并检查名称中是否包含"#"符号
         foreach (FileInfo prefabfile in assetsFile)
@@ -104,7 +99,7 @@ public partial class ResourceIdentificationTool
             int assetID = int.Parse(GetNumbersFromString(fileName));
             string assetPath = GetPathInAsset(prefabfile.FullName);
 
-            if (_resourceIdentificationInfoMaps_Static.ContainsKey(assetID))
+            if (_resourceIdentificationInfoMapsStatic.ContainsKey(assetID))
             {
                 Debug.LogError(
                     $"ResourceIdentificationTool日志:assetID:{assetID}, assetPath:{assetPath}, 存在相同ID，请重新设置资源ID",
@@ -118,12 +113,12 @@ public partial class ResourceIdentificationTool
                 AssetPath = assetPath.Replace("Assets/", ""),
             };
 
-            _resourceIdentificationInfoMaps_Static[resourceIdentificationInfo.AssetID] = resourceIdentificationInfo;
+            _resourceIdentificationInfoMapsStatic[resourceIdentificationInfo.AssetID] = resourceIdentificationInfo;
         }
 
         // 按键升序排序
-        _resourceIdentificationInfoMaps_Static =
-            _resourceIdentificationInfoMaps_Static.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
+        _resourceIdentificationInfoMapsStatic =
+            _resourceIdentificationInfoMapsStatic.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
 
         InitFile();
         InitResourceIdentificationType();
@@ -142,9 +137,9 @@ public partial class ResourceIdentificationTool
         using (BinaryWriter writer = new BinaryWriter(fileStream))
         {
             // 写入资源数量
-            writer.Write(_resourceIdentificationInfoMaps_Static.Count);
+            writer.Write(_resourceIdentificationInfoMapsStatic.Count);
 
-            foreach (var resourceIdentificationInfoMap in _resourceIdentificationInfoMaps_Static)
+            foreach (var resourceIdentificationInfoMap in _resourceIdentificationInfoMapsStatic)
             {
                 ResourceIdentificationInfo resourceIdentificationInfo = resourceIdentificationInfoMap.Value;
                 // 写入AssetID
@@ -162,7 +157,7 @@ public partial class ResourceIdentificationTool
         string assetTag = "Assets/";
 
         int index = 0;
-        foreach (var resourceIdentificationInfoMap in _resourceIdentificationInfoMaps_Static)
+        foreach (var resourceIdentificationInfoMap in _resourceIdentificationInfoMapsStatic)
         {
             ResourceIdentificationInfo resourceIdentificationInfo = resourceIdentificationInfoMap.Value;
 
@@ -175,7 +170,7 @@ public partial class ResourceIdentificationTool
                 $"    {assetName + resourceIdentificationInfo.AssetID} = {resourceIdentificationInfo.AssetID},";
 
             index++;
-            if (index < _resourceIdentificationInfoMaps_Static.Count)
+            if (index < _resourceIdentificationInfoMapsStatic.Count)
             {
                 enumType += "\n";
             }

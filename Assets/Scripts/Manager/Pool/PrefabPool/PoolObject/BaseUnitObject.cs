@@ -35,23 +35,5 @@ namespace CasualGame
                 return int.Parse(splits[1]);
             return 0;
         }
-
-#if UNITY_EDITOR
-        [ContextMenu("获取一个没用过的资源ID")]
-        public void GetNotSameAssetID()
-        {
-            string numberString = ResourceIdentificationTool.GetNumbersFromString(name);
-
-            int startIndex = 20000;
-            if (int.TryParse(numberString, out int result))
-            {
-                startIndex = result;
-            }
-
-            int assetID = ResourceIdentificationTool.GetNotSameAssetIDByRange(startIndex);
-
-            name = name.Replace(numberString, assetID.ToString());
-        }
-#endif
     }
 }

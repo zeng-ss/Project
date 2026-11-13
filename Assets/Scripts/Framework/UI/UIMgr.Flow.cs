@@ -53,7 +53,7 @@ namespace Framework
                 return;
             }
 
-            string address = ResourceIdentificationTool.Instance.GetAssetPathById(formId);
+            string address = ((UIFormType)formId).ToString();
             if (string.IsNullOrEmpty(address))
             {
                 Debug.LogError($"[UIMgr] 资源ID表里找不到界面 {formId} 的资源路径");
@@ -96,7 +96,7 @@ namespace Framework
                 Object.Destroy(panel.gameObject);
             }
 
-            GameRoot.Res.ReleaseAsset(ResourceIdentificationTool.Instance.GetAssetPathById(formId));
+            GameRoot.Res.ReleaseAsset(((UIFormType)formId).ToString());
             OpenNextQueued();
         }
 

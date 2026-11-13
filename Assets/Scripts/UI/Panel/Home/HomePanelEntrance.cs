@@ -4,31 +4,30 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Spine;
-using System.Threading.Tasks;
 using System.Threading;
 using DG.Tweening;
 using Cysharp.Threading.Tasks;
+using UnityEngine.Serialization;
 
 namespace CasualGame
 {
     public class HomePanelEntrance : AttachPoolPrefabBase, IEffectTarget
     {
-        [SerializeField] protected Button _button;
-        [SerializeField] protected TextMeshProUGUI _activityName;
-        [SerializeField] protected Image _activityIcon;
-        [SerializeField] private SkeletonGraphic _activitySpine;
-        [SerializeField] private Image _redPoint;
-        [SerializeField] private Material[] _uiMaterials;
-        [SerializeField] private Image _lockIcon;
-        protected IHomeActivity _activity;
-        protected ActivityType _activityType;
-        protected float lastParticlePlayTime = -1f;
-        public ActivityType ActivityType => _activityType;
-        public Image Icon => _activityIcon;
+        [FormerlySerializedAs("_button")] [SerializeField] protected Button button;
+        [FormerlySerializedAs("_activityName")] [SerializeField] protected TextMeshProUGUI activityName;
+        [FormerlySerializedAs("_activityIcon")] [SerializeField] protected Image activityIcon;
+        [FormerlySerializedAs("_activitySpine")] [SerializeField] private SkeletonGraphic activitySpine;
+        [FormerlySerializedAs("_redPoint")] [SerializeField] private Image redPoint;
+        [FormerlySerializedAs("_uiMaterials")] [SerializeField] private Material[] uiMaterials;
+        [FormerlySerializedAs("_lockIcon")] [SerializeField] private Image lockIcon;
+        protected IHomeActivity Activity;
+        protected ActivityType ActivityType;
+        protected float LastParticlePlayTime = -1f;
+        public Image Icon => activityIcon;
         private SkeletonDataAsset _skeletonDataAsset;
-        protected CancellationTokenSource _cancellationTokenSource;
-        protected virtual bool RealUnlcok => _activity.ShowEntry && (_activity as IActivity).IsActivated;
-        private const string SPINE_PATH = "Assets/Game/Spines/Screw_Icon";
+        protected CancellationTokenSource CancellationTokenSource;
+        protected virtual bool RealUnlcok => Activity.ShowEntry && (Activity as IActivity).IsActivated;
+        private const string SpinePath = "Assets/Game/Spines/Screw_Icon";
 
         protected virtual void Awake()
         {
@@ -44,26 +43,26 @@ namespace CasualGame
 
         public void SetActivity(IHomeActivity activity)
         {
-            _activity = activity;
-            _activity.OnSpawnEntrance(this);
-            _activityType = (activity as IActivity).ActivityType;
-            gameObject.name = _activityType.ToString();
+            Activity = activity;
+            Activity.OnSpawnEntrance(this);
+            ActivityType = (activity as IActivity).ActivityType;
+            gameObject.name = ActivityType.ToString();
             ControlGameObjectActive(true);
         }
 
         public override void Spawn()
         {
-            _button.onClick.AddListener(OnClick);
-            _cancellationTokenSource = new CancellationTokenSource();
+            button.onClick.AddListener(OnClick);
+            CancellationTokenSource = new CancellationTokenSource();
         }
 
         public override void DeSpawn()
         {
-            if (_cancellationTokenSource != null)
+            if (CancellationTokenSource != null)
             {
-                _cancellationTokenSource.Cancel();
-                _cancellationTokenSource.Dispose();
-                _cancellationTokenSource = null;
+                CancellationTokenSource.Cancel();
+                CancellationTokenSource.Dispose();
+                CancellationTokenSource = null;
             }
 
             if (_skeletonDataAsset != null)
@@ -72,8 +71,8 @@ namespace CasualGame
                 _skeletonDataAsset = null;
             }
 
-            _button.onClick.RemoveListener(OnClick);
-            _activity.OnDespawnEntrance(this);
+            button.onClick.RemoveListener(OnClick);
+            Activity.OnDespawnEntrance(this);
         }
 
         protected virtual void OnClick()
@@ -81,20 +80,20 @@ namespace CasualGame
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
 
             if (RealUnlcok)
-                _activity.ClickActivityUI();
+                Activity.ClickActivityUI();
             else
             {
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast,
                     UGUIParams.Create().AddValue("Toast",
-                        LocalizationMgr.Instance.GetString("655", _activity.ActivityInfo.UnlockLv)));
+                        LocalizationMgr.Instance.GetString("655", Activity.ActivityInfo.UnlockLv)));
             }
         }
 
         public void RefreshTime()
         {
-            if (_activity == null || !_activity.ShouldRefreshTime()) return;
+            if (Activity == null || !Activity.ShouldRefreshTime()) return;
 
-            IActivity iActivity = _activity as IActivity;
+            IActivity iActivity = Activity as IActivity;
             if (iActivity == null) return;
 
             RefreshActivityName();
@@ -102,28 +101,28 @@ namespace CasualGame
 
         protected virtual void RefreshActivityName()
         {
-            if (!_activity.ShowEntry) return;
+            if (!Activity.ShowEntry) return;
 
-            if ((_activity as IActivity).IsActivated)
+            if ((Activity as IActivity).IsActivated)
             {
-                int key = _activity.GetTextKey();
+                int key = Activity.GetTextKey();
                 if (key > 0)
                 {
-                    _activityName.text = LocalizationMgr.Instance.GetString(key.ToString()).Replace("\n", "").ToUpper();
+                    activityName.text = LocalizationMgr.Instance.GetString(key.ToString()).Replace("\n", "").ToUpper();
                 }
                 else
                 {
-                    _activityName.text = _activity.GetEntranceName();
+                    activityName.text = Activity.GetEntranceName();
                 }
             }
-            else if (_activity.ActivityInfo.ConditionType == (int)ActivityConditionType.ByTime &&
-                     _activity.ActivityInfo.IsLevelCondition(ProxyManager.UserProxy.GameLevel))
+            else if (Activity.ActivityInfo.ConditionType == (int)ActivityConditionType.ByTime &&
+                     Activity.ActivityInfo.IsLevelCondition(ProxyManager.UserProxy.GameLevel))
             {
-                _activityName.text = _activity.GetEntranceName();
+                activityName.text = Activity.GetEntranceName();
             }
             else
             {
-                _activityName.text = $"Lv.{_activity.ActivityInfo.UnlockLv}";
+                activityName.text = $"Lv.{Activity.ActivityInfo.UnlockLv}";
             }
         }
 
@@ -131,54 +130,54 @@ namespace CasualGame
         {
             RefreshActivityName();
 
-            DRActivityInfo info = _activity.ActivityInfo;
+            DRActivityInfo info = Activity.ActivityInfo;
             string spinePath = !string.IsNullOrEmpty(info.SpinePath) && info.SpinePath != "-1"
-                ? SPINE_PATH + "_" + info.SpinePath
+                ? SpinePath + "_" + info.SpinePath
                 : null;
             if (spinePath != null)
             {
-                _activitySpine.gameObject.SetActive(false);
+                activitySpine.gameObject.SetActive(false);
                 _skeletonDataAsset =
                     await Framework.GameRoot.Res.LoadAsset<SkeletonDataAsset>(spinePath + "/Icon.asset",
-                        _cancellationTokenSource.Token);
-                _activitySpine.skeletonDataAsset = _skeletonDataAsset;
+                        CancellationTokenSource.Token);
+                activitySpine.skeletonDataAsset = _skeletonDataAsset;
 
-                _activitySpine.gameObject.SetActive(true);
+                activitySpine.gameObject.SetActive(true);
 
-                _activitySpine.Initialize(true);
+                activitySpine.Initialize(true);
 
                 SetGray(!RealUnlcok);
 
-                _activitySpine.AnimationState.ClearTracks();
-                _activitySpine.Skeleton.SetToSetupPose();
-                TrackEntry entry = _activitySpine.AnimationState.SetAnimation(0, "Idle", true);
+                activitySpine.AnimationState.ClearTracks();
+                activitySpine.Skeleton.SetToSetupPose();
+                TrackEntry entry = activitySpine.AnimationState.SetAnimation(0, "Idle", true);
                 entry.TrackTime = Random.Range(0f, entry.Animation.Duration);
             }
 
-            _lockIcon.gameObject.SetActive(!RealUnlcok);
+            lockIcon.gameObject.SetActive(!RealUnlcok);
         }
 
         private void SetGray(bool isGray)
         {
-            _activitySpine.material = isGray ? _uiMaterials[1] : _uiMaterials[0];
+            activitySpine.material = isGray ? uiMaterials[1] : uiMaterials[0];
         }
 
         private void OnUpdateBtnRedPoint(CustomEventArgs args)
         {
-            if (_activity == null || _redPoint == null)
+            if (Activity == null || redPoint == null)
                 return;
 
             UpdateBtnRedPointEventArgs redArgs = args as UpdateBtnRedPointEventArgs;
-            ActivityType mine = (_activity as IActivity).ActivityType;
-            if (redArgs != null && redArgs.activityType != ActivityType.None && redArgs.activityType != mine)
+            ActivityType mine = (Activity as IActivity).ActivityType;
+            if (redArgs != null && redArgs.activityType != Custom.Activity.ActivityType.None && redArgs.activityType != mine)
                 return;
 
-            _redPoint.gameObject.SetActive(_activity.RedPointCount() > 0 && RealUnlcok);
+            redPoint.gameObject.SetActive(Activity.RedPointCount() > 0 && RealUnlcok);
         }
 
         private void OnUpdateBtnActive(CustomEventArgs args)
         {
-            ControlGameObjectActive(_activity.ShowEntry);
+            ControlGameObjectActive(Activity.ShowEntry);
         }
 
         private void ControlGameObjectActive(bool active)
@@ -194,18 +193,18 @@ namespace CasualGame
 
         public virtual void PlayParticle()
         {
-            if (Time.time - lastParticlePlayTime < 0.1f)
+            if (Time.time - LastParticlePlayTime < 0.1f)
             {
                 return;
             }
 
-            _activitySpine.transform.localScale = Vector3.one;
-            _activitySpine.transform.DOKill();
-            _activitySpine.transform.DOScale(1.2f, 0.1f).OnComplete(() =>
+            activitySpine.transform.localScale = Vector3.one;
+            activitySpine.transform.DOKill();
+            activitySpine.transform.DOScale(1.2f, 0.1f).OnComplete(() =>
             {
-                _activitySpine.transform.DOScale(1f, 0.1f);
+                activitySpine.transform.DOScale(1f, 0.1f);
             });
-            lastParticlePlayTime = Time.time;
+            LastParticlePlayTime = Time.time;
         }
     }
 }

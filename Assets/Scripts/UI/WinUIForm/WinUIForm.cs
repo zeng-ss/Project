@@ -10,6 +10,7 @@ using TMPro;
 using System.Collections.Generic;
 using DG.Tweening;
 using Cysharp.Threading.Tasks;
+using Framework;
 using Spine.Unity;
 
 namespace CasualGame.CoffeeAway
@@ -28,15 +29,15 @@ namespace CasualGame.CoffeeAway
         [SerializeField] private SkeletonGraphic skeletonGraphic;
 
         // "动画参数"
-        const float titleTargetY = 403f; // 标题的移动位置
-        const float showDuration = 0.3f; // 每个 UI 显示时长
-        const float startAniDelay = 1.5f; // 开始播放动画延迟
-        const float progressBarMaxWidth = 361f; // 进度条最大长度
-        private readonly List<Tween> tweens = new(); // 保存所有 tween 方便统一管理和销毁
+        private const float TitleTargetY = 403f; // 标题的移动位置
+        private const float ShowDuration = 0.3f; // 每个 UI 显示时长
+        private const float StartAniDelay = 1.5f; // 开始播放动画延迟
+        private const float ProgressBarMaxWidth = 361f; // 进度条最大长度
+        private readonly List<Tween> _tweens = new(); // 保存所有 tween 方便统一管理和销毁
 
-        private int m_RewardCount;
-        private bool m_IsRewarding;
-        private int m_Level;
+        private int _mRewardCount;
+        private bool _mIsRewarding;
+        private int _mLevel;
 
         #endregion
 
@@ -45,24 +46,25 @@ namespace CasualGame.CoffeeAway
             base.OnOpen(userData);
             PlaySoundManager.Instance.PlaySound(Constant.Audio.Settlement);
 
-            m_IsRewarding = false;
+            _mIsRewarding = false;
             ResetUI();
 
-            m_RewardCount = MParams.GetAnyParams<List<ItemData>>("rewards")[0].num;
+            //_mRewardCount = MParams.GetAnyParams<List<ItemData>>("rewards")[0].num;
+            _mRewardCount = GameConfigMgr.Instance.GetInt("CoinPerLevel");
 
             claimBtn.onClick.RemoveAllListeners();
             lookAdBtn.onClick.RemoveAllListeners();
-            claimBtn.onClick.AddListener(() => GetReward(m_RewardCount));
-            lookAdBtn.onClick.AddListener(() => GetReward(m_RewardCount * 3));
+            claimBtn.onClick.AddListener(() => GetReward(_mRewardCount));
+            lookAdBtn.onClick.AddListener(() => GetReward(_mRewardCount * 3));
             List<ItemData> rewards = MParams.GetAnyParams<List<ItemData>>("rewards");
-            m_Level = ProxyManager.UserProxy.GameLevel;
+            _mLevel = ProxyManager.UserProxy.GameLevel;
             for (int i = 0; i < rewards.Count; i++)
             {
                 rewardCells[i].SetData(rewards[i], new AtlasLoader());
             }
 
             RefreshUI();
-            tweens.Add(DOVirtual.DelayedCall(startAniDelay, StartAni));
+            _tweens.Add(DOVirtual.DelayedCall(StartAniDelay, StartAni));
             EventManager.NotifyEvent(Constant.Event.LanguageChangeSuccess, null);
         }
 
@@ -70,39 +72,39 @@ namespace CasualGame.CoffeeAway
         {
             lookAdBtn.gameObject.GetComponent<global::UGUIAutoShake>().enabled = false;
             Sequence seq = DOTween.Sequence();
-            tweens.Add(seq);
+            _tweens.Add(seq);
 
-            seq.Append(titleObj.DOAnchorPosY(titleTargetY, showDuration).SetEase(Ease.Linear));
-            seq.InsertCallback(showDuration, () =>
+            seq.Append(titleObj.DOAnchorPosY(TitleTargetY, ShowDuration).SetEase(Ease.Linear));
+            seq.InsertCallback(ShowDuration, () =>
             {
                 fireworkParticle.GetComponent<CanvasGroup>().DOFade(0, 1f);
                 winParticle.GetComponent<CanvasGroup>().DOFade(0, 1f);
             });
             if (progressObj.gameObject.activeSelf)
             {
-                seq.AppendInterval(showDuration);
-                seq.Join(progressObj.GetComponent<CanvasGroup>().DOFade(1f, showDuration));
-                seq.Join(progressObj.DOScale(1f, showDuration).SetEase(Ease.OutBack));
-                seq.AppendInterval(showDuration * 2.5f);
+                seq.AppendInterval(ShowDuration);
+                seq.Join(progressObj.GetComponent<CanvasGroup>().DOFade(1f, ShowDuration));
+                seq.Join(progressObj.DOScale(1f, ShowDuration).SetEase(Ease.OutBack));
+                seq.AppendInterval(ShowDuration * 2.5f);
             }
             else
             {
-                seq.AppendInterval(showDuration);
+                seq.AppendInterval(ShowDuration);
             }
             seq.AppendCallback(() =>
             {
-                lookAdBtn.gameObject.SetActive(m_Level > 3);
+                lookAdBtn.gameObject.SetActive(_mLevel > 3);
                 claimBtn.gameObject.SetActive(true);
                 rewardsParticle.gameObject.SetActive(true);
             });
 
             foreach (var rewardCell in rewardCells)
             {
-                seq.Join(rewardCell.transform.DOScale(1f, showDuration).SetEase(Ease.OutBack));
+                seq.Join(rewardCell.transform.DOScale(1f, ShowDuration).SetEase(Ease.OutBack));
             }
 
-            seq.Join(claimBtn.transform.DOScale(1f, showDuration).SetEase(Ease.OutBack));
-            seq.Join(lookAdBtn.transform.DOScale(1f, showDuration).SetEase(Ease.OutBack)).OnComplete(() =>
+            seq.Join(claimBtn.transform.DOScale(1f, ShowDuration).SetEase(Ease.OutBack));
+            seq.Join(lookAdBtn.transform.DOScale(1f, ShowDuration).SetEase(Ease.OutBack)).OnComplete(() =>
             {
                 lookAdBtn.gameObject.GetComponent<global::UGUIAutoShake>().enabled = true;
             });
@@ -134,14 +136,14 @@ namespace CasualGame.CoffeeAway
 
             // 计算比例
             float progressRatio = segmentLength > 0 ? Mathf.Clamp01((float)progressCount / segmentLength) : 1f;
-            float targetWidth = progressRatio * progressBarMaxWidth;
+            float targetWidth = progressRatio * ProgressBarMaxWidth;
 
             // 重置进度条为上一个进度
             progressBar.sizeDelta =
-                new Vector2((float)(progressCount - 1) / segmentLength * progressBarMaxWidth, progressBar.sizeDelta.y);
+                new Vector2((float)(progressCount - 1) / segmentLength * ProgressBarMaxWidth, progressBar.sizeDelta.y);
 
             progressText.text = $"{progressCount}/{segmentLength}";
-            tweens.Add(progressBar.DOSizeDelta(new Vector2(targetWidth, progressBar.sizeDelta.y), 1)
+            _tweens.Add(progressBar.DOSizeDelta(new Vector2(targetWidth, progressBar.sizeDelta.y), 1)
                 .SetEase(Ease.OutQuad).SetDelay(2f));
             AtlasLoader.LoadSprite(newShipImage, Constant.AtlasId.Item, new ItemData((int)unlockType).GetIconName());
         }
@@ -149,12 +151,12 @@ namespace CasualGame.CoffeeAway
         // 重置 UI 状态
         private void ResetUI()
         {
-            foreach (var tween in tweens)
+            foreach (var tween in _tweens)
             {
                 tween.Kill();
             }
 
-            tweens.Clear();
+            _tweens.Clear();
 
             // 显示礼花和胜利背景特效
             fireworkParticle.GetComponent<CanvasGroup>().alpha = 1;
@@ -185,8 +187,8 @@ namespace CasualGame.CoffeeAway
 
         private void GetReward(int rewardCount)
         {
-            if (m_IsRewarding) return;
-            m_IsRewarding = true;
+            if (_mIsRewarding) return;
+            _mIsRewarding = true;
 
             ProxyManager.UserProxy.AddItem((int)ItemType.Coin, rewardCount);
             EffectManager.PlayFlyEffectToTarget(
