@@ -25,12 +25,19 @@ namespace CasualGame
         [FormerlySerializedAs("m_Energy")] [SerializeField]
         private CurrencyCell mEnergy;
 
-        [FormerlySerializedAs("m_ActivityBar")] [SerializeField] private HomeActivityBar mActivityBar;
+        [FormerlySerializedAs("m_ActivityBar")] [SerializeField]
+        private HomeActivityBar mActivityBar;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            mActivityBar?.Build(ActivityManager.Instance.GetShowEntryActivities());
+        }
 
         protected override void OnOpen(object userData)
         {
             base.OnOpen(userData);
-            mActivityBar?.Build(ActivityManager.Instance.GetShowEntryActivities());
+            mActivityBar.RefreshActivityBtn();
             mCoin.SetData((int)ItemType.Coin, new AtlasLoader());
             mEnergy.SetData((int)ItemType.Energy, new AtlasLoader());
             mCoin.Spawn();

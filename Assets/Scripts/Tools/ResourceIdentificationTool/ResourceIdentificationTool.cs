@@ -39,6 +39,9 @@ public partial class ResourceIdentificationTool : Singleton<ResourceIdentificati
         }
     }
 
+    /// <summary>资源 ID 表是否已加载完成。启动最初几帧调用方需要先等它，否则拿不到路径。</summary>
+    public bool IsReady => _resourceIdentificationInfoMaps.Count > 0;
+
     public string GetAssetPathById(int resourceIdentificationTypeId)
     {
         if (_resourceIdentificationInfoMaps.Count == 0)

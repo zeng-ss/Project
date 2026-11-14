@@ -1,4 +1,0 @@
-var c = GameObject.Find("Canvas");
-bool open = false;
-foreach (Transform g in c.transform) foreach (Transform p in g) if (p.name.StartsWith("PiggyBankForm")) open = true;
-return "open=" + open;

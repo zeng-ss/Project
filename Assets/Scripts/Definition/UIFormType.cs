@@ -18,5 +18,6 @@
         ExitConfirmDialog = 11103,
         GetLifeDialog = 12008,
         PiggyBankForm = 11104,
+        LuckyWheelForm = 11105,
     }
 }

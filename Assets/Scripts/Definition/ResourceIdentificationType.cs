@@ -43,6 +43,7 @@
     ContinueUIForm11102 = 11102,
     ExitConfirmDialog11103 = 11103,
     PiggyBankForm11104 = 11104,
+    LuckyWheelForm11105 = 11105,
     CasualCurrency12005 = 12005,
     GetLifeDialog12008 = 12008,
     EffectPool31005 = 31005,

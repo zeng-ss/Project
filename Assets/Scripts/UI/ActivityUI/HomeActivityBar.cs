@@ -3,7 +3,6 @@ using Cysharp.Threading.Tasks;
 using Custom.Activity;
 using Framework;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace CasualGame
 {
@@ -12,64 +11,67 @@ namespace CasualGame
     /// </summary>
     public class HomeActivityBar : MonoBehaviour
     {
-        [FormerlySerializedAs("m_LeftRoot")] [SerializeField]
-        private RectTransform mLeftRoot;
-
-        [FormerlySerializedAs("m_RightRoot")] [SerializeField]
-        private RectTransform mRightRoot;
+        [SerializeField] private RectTransform leftRoot;
+        [SerializeField] private RectTransform rightRoot;
 
         // Addressables 地址 = 资源文件名
         private const string ButtonPrefabPath = "ActivityButton";
-        private const string IconFolder = "Activity/";
 
-        private readonly List<ActivityButton> _mButtons = new();
-        private GameObject _prefab;
+        private readonly List<ActivityButton> buttons = new();
+        private GameObject buttonPrefab;
 
         public async UniTaskVoid Build(IList<IHomeActivity> activities)
         {
             Clear();
-            Debug.Log($"[HomeActivityBar] Build 开始，活动数={activities.Count}");
             if (activities.Count == 0) return;
 
-            if (_prefab == null) _prefab = await GameRoot.Res.LoadAsset<GameObject>(ButtonPrefabPath);
-            if (_prefab == null)
+            if (buttonPrefab == null) buttonPrefab = await GameRoot.Res.LoadAsset<GameObject>(ButtonPrefabPath);
+            if (buttonPrefab == null)
             {
                 Debug.LogError($"[HomeActivityBar] 找不到按钮预制体 Addressables:{ButtonPrefabPath}");
                 return;
             }
 
-            foreach (var activity in activities)
+            foreach (var homeActivity in activities)
             {
-                if (!activity.ShowEntry) continue;
+                if (!homeActivity.ShowEntry) continue;
 
-                RectTransform parent = activity.ActivityPos == ActivityPos.Left ? mLeftRoot : mRightRoot;
-                var go = Instantiate(_prefab, parent, false);
-                go.name = $"Activity_{activity.ActivityInfo.Id}";
-                var button = go.GetComponent<ActivityButton>();
-                Sprite icon = Resources.Load<Sprite>(IconFolder + activity.GetIconName());
-                if (icon == null)
-                    Debug.LogError($"[HomeActivityBar] 缺少图标 Resources/{IconFolder}{activity.GetIconName()}");
-                button.Setup(activity, icon);
-                _mButtons.Add(button);
+                ActivityButton button = CreateButton(homeActivity);
+                button.Setup(homeActivity);
+                buttons.Add(button);
             }
+        }
+
+        /// <summary>按活动类型挂对应的按钮类，没有专属类的用默认 ActivityButton。</summary>
+        private ActivityButton CreateButton(IHomeActivity homeActivity)
+        {
+            RectTransform parent = homeActivity.ActivityPos == ActivityPos.Left ? leftRoot : rightRoot;
+            var go = Instantiate(buttonPrefab, parent, false);
+            go.name = $"Activity_{homeActivity.ActivityInfo.Id}";
+            return homeActivity switch
+            {
+                PiggyBankActivity => go.AddComponent<PiggyBankActivityButton>(),
+                LuckyWheelActivity => go.AddComponent<LuckyWheelActivityButton>(),
+                _ => go.AddComponent<ActivityButton>(),
+            };
         }
 
         public void RefreshActivityBtn()
         {
-            foreach (var btn in _mButtons)
+            foreach (ActivityButton button in buttons)
             {
-                btn.RefreshLockMask();
+                button.Refresh();
             }
         }
 
         public void Clear()
         {
-            foreach (ActivityButton button in _mButtons)
+            foreach (ActivityButton button in buttons)
             {
-                Destroy(button?.gameObject);
+                Destroy(button.gameObject);
             }
 
-            _mButtons.Clear();
+            buttons.Clear();
         }
     }
 }

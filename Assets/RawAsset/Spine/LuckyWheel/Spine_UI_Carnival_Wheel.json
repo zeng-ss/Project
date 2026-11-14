@@ -1,0 +1,2238 @@
+{
+"skeleton": { "hash": "5CeDVpahLP8", "spine": "4.1.24","images":"./images/", "x": -315, "y": -315, "width": 630, "height": 630 },
+"bones": [
+	{ "name": "root" },
+	{ "name": "All", "parent": "root" },
+	{ "name": "BG", "parent": "All" },
+	{ "name": "Pointer", "parent": "All" },
+	{ "name": "Wheel", "parent": "All" },
+	{ "name": "BG_bone", "parent": "BG" },
+	{ "name": "BG_bone2", "parent": "BG", "scaleX": -1 },
+	{ "name": "BG_bone3", "parent": "BG", "scaleY": -1 },
+	{ "name": "BG_bone4", "parent": "BG", "scaleX": -1, "scaleY": -1 },
+	{ "name": "Wheel_bone", "parent": "Wheel" },
+	{ "name": "Wheel_bone2", "parent": "Wheel", "x": 0.14, "y": 1.02, "scaleX": -1, "scaleY": -1 },
+	{ "name": "Mask", "parent": "All" },
+	{ "name": "Pointer_Shake", "parent": "Pointer", "x": 0.24, "y": -299.97 },
+	{ "name": "Mask2", "parent": "Pointer_Shake" },
+	{ "name": "Pointer_bone", "parent": "Pointer_Shake", "x": -0.24, "y": 299.97 }
+],
+"slots": [
+	{ "name": "Normal_BG", "bone": "BG_bone", "attachment": "Normal_BG" },
+	{ "name": "Normal_BG3", "bone": "BG_bone3", "attachment": "Normal_BG" },
+	{ "name": "Normal_BG2", "bone": "BG_bone2", "attachment": "Normal_BG" },
+	{ "name": "Normal_BG4", "bone": "BG_bone4", "attachment": "Normal_BG" },
+	{ "name": "Normal_Wheel", "bone": "Wheel_bone", "attachment": "Normal_Wheel" },
+	{ "name": "Normal_Wheel2", "bone": "Wheel_bone2", "attachment": "Normal_Wheel" },
+	{ "name": "Normal_Pointer", "bone": "Pointer_bone", "attachment": "Normal_Pointer" },
+	{ "name": "Normal_Nails", "bone": "BG_bone", "attachment": "Normal_Nails" },
+	{ "name": "Normal_Nails3", "bone": "BG_bone3", "attachment": "Normal_Nails" },
+	{ "name": "Normal_Nails2", "bone": "BG_bone2", "attachment": "Normal_Nails" },
+	{ "name": "Normal_Nails4", "bone": "BG_bone4", "attachment": "Normal_Nails" },
+	{ "name": "Mask", "bone": "Mask", "attachment": "Mask" },
+	{ "name": "Special_BG", "bone": "BG_bone", "attachment": "Special_BG" },
+	{ "name": "Special_BG8", "bone": "BG_bone", "color": "ffffff00", "attachment": "Special_BG", "blend": "additive" },
+	{ "name": "Special_BG3", "bone": "BG_bone3", "attachment": "Special_BG" },
+	{ "name": "Special_BG7", "bone": "BG_bone3", "color": "ffffff00", "attachment": "Special_BG", "blend": "additive" },
+	{ "name": "Special_BG2", "bone": "BG_bone2", "attachment": "Special_BG" },
+	{ "name": "Special_BG6", "bone": "BG_bone2", "color": "ffffff00", "attachment": "Special_BG", "blend": "additive" },
+	{ "name": "Special_BG4", "bone": "BG_bone4", "attachment": "Special_BG" },
+	{ "name": "Special_BG5", "bone": "BG_bone4", "color": "ffffff00", "attachment": "Special_BG", "blend": "additive" },
+	{ "name": "Special_Wheel", "bone": "Wheel_bone", "attachment": "Special_Wheel" },
+	{ "name": "Special_Wheel4", "bone": "Wheel_bone", "color": "ffffff00", "attachment": "Special_Wheel", "blend": "additive" },
+	{ "name": "Special_Wheel2", "bone": "Wheel_bone2", "attachment": "Special_Wheel" },
+	{ "name": "Special_Wheel3", "bone": "Wheel_bone2", "color": "ffffff00", "attachment": "Special_Wheel", "blend": "additive" },
+	{ "name": "Special_Nails", "bone": "BG_bone", "attachment": "Special_Nails" },
+	{ "name": "Special_Nails8", "bone": "BG_bone", "color": "ffffff00", "attachment": "Special_Nails", "blend": "additive" },
+	{ "name": "Special_Nails3", "bone": "BG_bone3", "attachment": "Special_Nails" },
+	{ "name": "Special_Nails7", "bone": "BG_bone3", "color": "ffffff00", "attachment": "Special_Nails", "blend": "additive" },
+	{ "name": "Special_Nails2", "bone": "BG_bone2", "attachment": "Special_Nails" },
+	{ "name": "Special_Nails6", "bone": "BG_bone2", "color": "ffffff00", "attachment": "Special_Nails", "blend": "additive" },
+	{ "name": "Special_Nails4", "bone": "BG_bone4", "attachment": "Special_Nails" },
+	{ "name": "Special_Nails5", "bone": "BG_bone4", "color": "ffffff00", "attachment": "Special_Nails", "blend": "additive" },
+	{ "name": "Mask2", "bone": "Mask2", "attachment": "Mask" },
+	{ "name": "Special_Pointer", "bone": "Pointer_bone", "attachment": "Special_Pointer" },
+	{ "name": "Special_Pointer2", "bone": "Pointer_bone", "color": "ffffff00", "attachment": "Special_Pointer", "blend": "additive" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Mask": {
+				"Mask": {
+					"type": "clipping",
+					"end": "Special_Nails4",
+					"vertexCount": 32,
+					"vertices": [ -291.67, -218.26, -320.39, -159.47, -337.55, -83.67, -346.87, 0.82, -338, 82.86, -319.65, 153.82, -292.87, 217.45, -260.41, 259.93, -218.02, 292.49, -162.26, 320.75, -85.47, 337.98, 0.53, 347.06, 83.86, 337.98, 161.4, 320.75, 220.08, 292.49, 261.55, 259.93, 294.16, 217.44, 321.76, 159.1, 339.7, 84.75, 348.79, -0.37, 339.44, -84.57, 321.25, -161.51, 293.47, -219.83, 260.72, -261.2, 220.08, -293.81, 163.45, -321.7, 83.86, -339.35, 0.53, -348.44, -84.54, -339.35, -161.24, -321.7, -217.21, -293.81, -258.98, -261.2 ]
+				}
+			},
+			"Mask2": {
+				"Mask": {
+					"type": "clipping",
+					"end": "Special_Pointer",
+					"vertexCount": 32,
+					"vertices": [ -292.63, -217.91, -321.34, -159.12, -338.5, -83.32, -347.82, 1.17, -338.95, 83.2, -320.6, 154.17, -293.82, 217.79, -261.36, 260.28, -218.97, 292.84, -163.21, 321.1, -86.42, 338.32, -0.42, 347.4, 82.91, 338.32, 160.45, 321.1, 219.13, 292.84, 260.6, 260.28, 293.21, 217.79, 320.81, 159.45, 338.75, 85.09, 347.83, -0.03, 338.49, -84.22, 320.3, -161.16, 292.52, -219.48, 259.77, -260.85, 219.13, -293.46, 162.5, -321.35, 82.91, -339, -0.42, -348.09, -85.49, -339, -162.19, -321.35, -218.16, -293.46, -259.93, -260.85 ]
+				}
+			},
+			"Normal_BG": {
+				"Normal_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Normal_BG2": {
+				"Normal_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Normal_BG3": {
+				"Normal_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Normal_BG4": {
+				"Normal_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Normal_Nails": {
+				"Normal_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Normal_Nails2": {
+				"Normal_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Normal_Nails3": {
+				"Normal_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Normal_Nails4": {
+				"Normal_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Normal_Pointer": {
+				"Normal_Pointer": { "x": 0.24, "y": -9.47, "width": 68, "height": 91 }
+			},
+			"Normal_Wheel": {
+				"Normal_Wheel": { "x": 0.5, "y": 136, "width": 545, "height": 274 }
+			},
+			"Normal_Wheel2": {
+				"Normal_Wheel": { "x": -1.36, "y": 136, "width": 545, "height": 274 }
+			},
+			"Special_BG": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG2": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG3": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG4": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG5": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG6": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG7": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_BG8": {
+				"Special_BG": { "x": -157, "y": 157, "width": 316, "height": 316 }
+			},
+			"Special_Nails": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails2": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails3": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails4": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails5": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails6": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails7": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Nails8": {
+				"Special_Nails": { "x": -135.5, "y": 136.5, "width": 273, "height": 275 }
+			},
+			"Special_Pointer": {
+				"Special_Pointer": { "x": 0.24, "y": -9.47, "width": 68, "height": 91 }
+			},
+			"Special_Pointer2": {
+				"Special_Pointer": { "x": 0.24, "y": -9.47, "width": 68, "height": 91 }
+			},
+			"Special_Wheel": {
+				"Special_Wheel": { "x": 0.5, "y": 136, "width": 545, "height": 274 }
+			},
+			"Special_Wheel2": {
+				"Special_Wheel": { "x": -1.36, "y": 136, "width": 545, "height": 274 }
+			},
+			"Special_Wheel3": {
+				"Special_Wheel": { "x": -1.36, "y": 136, "width": 545, "height": 274 }
+			},
+			"Special_Wheel4": {
+				"Special_Wheel": { "x": 0.5, "y": 136, "width": 545, "height": 274 }
+			}
+		}
+	}
+],
+"animations": {
+	"BG_Idle_Normal": {
+		"slots": {
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			}
+		}
+	},
+	"BG_Idle_Special": {
+		"slots": {
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		}
+	},
+	"BG_Switch": {
+		"slots": {
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_BG6": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_BG7": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_BG8": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.203, 0, 0, 1, 0.203, 0, 0, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.203, 0, 0, 1, 0.203, 0, 0, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"All": {
+				"translatex": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.16, 0, 0.207, 7 ]
+					},
+					{
+						"time": 0.2333,
+						"value": 7,
+						"curve": [ 0.26, 7, 0.307, -9.17 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -9.17,
+						"curve": [ 0.356, -9.17, 0.378, 11.94 ]
+					},
+					{
+						"time": 0.4,
+						"value": 11.94,
+						"curve": [ 0.422, 11.94, 0.444, 0 ]
+					},
+					{ "time": 0.4667 }
+				],
+				"translatey": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.155, 0, 0.179, 2.02 ]
+					},
+					{
+						"time": 0.2,
+						"value": 2.02,
+						"curve": [ 0.227, 2.02, 0.273, -3.79 ]
+					},
+					{
+						"time": 0.3,
+						"value": -3.79,
+						"curve": [ 0.333, -3.79, 0.367, 1.12 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.12,
+						"curve": [ 0.418, 1.12, 0.449, 0 ]
+					},
+					{ "time": 0.4667 }
+				]
+			}
+		}
+	},
+	"Nails_Idle_Normal": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			}
+		}
+	},
+	"Nails_Idle_Special": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		}
+	},
+	"Nails_Switch": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Nails6": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Nails7": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Nails8": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.203, 0, 0, 1, 0.203, 0, 0, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.203, 0, 0, 1, 0.203, 0, 0, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"All": {
+				"translatex": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.16, 0, 0.207, 7 ]
+					},
+					{
+						"time": 0.2333,
+						"value": 7,
+						"curve": [ 0.26, 7, 0.307, -9.17 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -9.17,
+						"curve": [ 0.356, -9.17, 0.378, 11.94 ]
+					},
+					{
+						"time": 0.4,
+						"value": 11.94,
+						"curve": [ 0.422, 11.94, 0.444, 0 ]
+					},
+					{ "time": 0.4667 }
+				],
+				"translatey": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.155, 0, 0.179, 2.02 ]
+					},
+					{
+						"time": 0.2,
+						"value": 2.02,
+						"curve": [ 0.227, 2.02, 0.273, -3.79 ]
+					},
+					{
+						"time": 0.3,
+						"value": -3.79,
+						"curve": [ 0.333, -3.79, 0.367, 1.12 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.12,
+						"curve": [ 0.418, 1.12, 0.449, 0 ]
+					},
+					{ "time": 0.4667 }
+				]
+			}
+		}
+	},
+	"Pointer_Idle_Normal": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			}
+		}
+	},
+	"Pointer_Idle_Special": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		}
+	},
+	"Pointer_Switch": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Wheel": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel4": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.203, 0, 0, 1, 0.203, 0, 0, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.203, 0, 0, 1, 0.203, 0, 0, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"Pointer_Shake": {
+				"translatex": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.16, 0, 0.207, 7 ]
+					},
+					{
+						"time": 0.2333,
+						"value": 7,
+						"curve": [ 0.26, 7, 0.307, -9.17 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -9.17,
+						"curve": [ 0.356, -9.17, 0.378, 11.94 ]
+					},
+					{
+						"time": 0.4,
+						"value": 11.94,
+						"curve": [ 0.422, 11.94, 0.444, 0 ]
+					},
+					{ "time": 0.4667 }
+				],
+				"translatey": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.155, 0, 0.179, 2.02 ]
+					},
+					{
+						"time": 0.2,
+						"value": 2.02,
+						"curve": [ 0.227, 2.02, 0.273, -3.79 ]
+					},
+					{
+						"time": 0.3,
+						"value": -3.79,
+						"curve": [ 0.333, -3.79, 0.367, 1.12 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.12,
+						"curve": [ 0.418, 1.12, 0.449, 0 ]
+					},
+					{ "time": 0.4667 }
+				]
+			}
+		}
+	},
+	"Wheel_Idle_Normal": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{ "x": 0, "y": 0 }
+				]
+			}
+		}
+	},
+	"Wheel_Idle_Special": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			}
+		}
+	},
+	"Wheel_Switch": {
+		"slots": {
+			"Normal_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Normal_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_BG8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails3": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails4": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails5": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails6": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails7": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Nails8": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Pointer2": {
+				"attachment": [
+					{}
+				]
+			},
+			"Special_Wheel3": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			},
+			"Special_Wheel4": {
+				"rgba": [
+					{
+						"time": 0.1333,
+						"color": "ffffff00",
+						"curve": [ 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 1, 0.267, 1, 0.2, 0, 0.267, 0.5 ]
+					},
+					{
+						"time": 0.3333,
+						"color": "ffffff7e",
+						"curve": [ 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 1, 0.556, 1, 0.444, 0.5, 0.556, 0 ]
+					},
+					{ "time": 0.6667, "color": "ffffff00" }
+				]
+			}
+		},
+		"bones": {
+			"Mask": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.374, 0, 0.152, 1, 0.374, 0, 0.152, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"Mask2": {
+				"scale": [
+					{
+						"x": 0,
+						"y": 0,
+						"curve": [ 0.374, 0, 0.152, 1, 0.374, 0, 0.152, 1 ]
+					},
+					{ "time": 0.4667 }
+				]
+			},
+			"All": {
+				"translatex": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.16, 0, 0.207, 7 ]
+					},
+					{
+						"time": 0.2333,
+						"value": 7,
+						"curve": [ 0.26, 7, 0.307, -9.17 ]
+					},
+					{
+						"time": 0.3333,
+						"value": -9.17,
+						"curve": [ 0.356, -9.17, 0.378, 11.94 ]
+					},
+					{
+						"time": 0.4,
+						"value": 11.94,
+						"curve": [ 0.422, 11.94, 0.444, 0 ]
+					},
+					{ "time": 0.4667 }
+				],
+				"translatey": [
+					{
+						"time": 0.1333,
+						"curve": [ 0.155, 0, 0.179, 2.02 ]
+					},
+					{
+						"time": 0.2,
+						"value": 2.02,
+						"curve": [ 0.227, 2.02, 0.273, -3.79 ]
+					},
+					{
+						"time": 0.3,
+						"value": -3.79,
+						"curve": [ 0.333, -3.79, 0.367, 1.12 ]
+					},
+					{
+						"time": 0.4,
+						"value": 1.12,
+						"curve": [ 0.418, 1.12, 0.449, 0 ]
+					},
+					{ "time": 0.4667 }
+				]
+			}
+		}
+	}
+}
+}

@@ -180,10 +180,17 @@ namespace CasualGame.CoffeeAway
             claimBtn.gameObject.SetActive(false);
             claimBtn.transform.localScale = Vector3.zero;
 
-            skeletonGraphic.AnimationState.ClearTracks();
-            skeletonGraphic.Skeleton.SetToSetupPose();
-            skeletonGraphic.AnimationState.SetAnimation(0, "Appear", false);
-            skeletonGraphic.AnimationState.AddAnimation(0, "Idle", true, 0f);
+            // 骨架未配置或动画名不存在时安全跳过，避免 NRE
+            if (skeletonGraphic != null && skeletonGraphic.Skeleton != null && skeletonGraphic.AnimationState != null)
+            {
+                var skeletonData = skeletonGraphic.Skeleton.Data;
+                if (skeletonData != null && skeletonData.Animations.Count > 0)
+                {
+                    skeletonGraphic.AnimationState.ClearTracks();
+                    skeletonGraphic.Skeleton.SetToSetupPose();
+                    skeletonGraphic.AnimationState.SetAnimation(0, skeletonData.Animations.Items[0].Name, true);
+                }
+            }
         }
 
 

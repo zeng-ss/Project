@@ -7,18 +7,15 @@ using UnityEngine.UI;
 namespace CasualGame
 {
     /// <summary>
-    /// 存钱罐界面：显示当前存量/上限，提供两个购买档位直接拿走金币。
     /// 档位数据来自 tbpiggybank.json（DRPiggyBank）。
     /// </summary>
     public class PiggyBankForm : ScaleDialog
     {
-        [SerializeField] private Image mProgressFill;
-        [SerializeField] private TextMeshProUGUI mProgressTxt, mDescTxt, mOffer1Txt, mOffer2Txt;
-        [SerializeField] private RectTransform mIllustration, mCoinFx;
-        [SerializeField] private Button mOffer1, mOffer2, mCloseBtn;
-
-        private Tween _mBreathTween;
-        private Vector2[] _mCoinBasePos;
+        [SerializeField] private RectTransform mProgressFill;
+        [SerializeField] private TextMeshProUGUI mProgressTxt, mDescTxt;
+        [SerializeField] private Spine.Unity.SkeletonGraphic mPigSpine;
+        [SerializeField] private Button mClaimBtn, mCloseBtn;
+        private const int MaxFillSizeX = 548;
 
         private static PiggyBankActivity Piggy => ActivityManager.GetActivity<PiggyBankActivity>();
 
@@ -28,100 +25,79 @@ namespace CasualGame
 
             mCloseBtn.onClick.RemoveAllListeners();
             mCloseBtn.onClick.AddListener(Close);
+            mClaimBtn.onClick.RemoveAllListeners();
+            mClaimBtn.onClick.AddListener(OnClickClaim);
+            Refresh();
+        }
 
-            mDescTxt.text = "Grab the Coin Bank at a great price\nto get these coins immediately!";
+        private void OnClickClaim()
+        {
+            if (Piggy == null) return;
 
-            BindOffer(mOffer1, mOffer1Txt, 1);
-            BindOffer(mOffer2, mOffer2Txt, 2);
+            int amount = Piggy.Claim();
+            if (amount <= 0) return;
+
+            ItemData itemData = new ItemData((int)ItemType.Coin, amount);
+            EffectManager.PlayFlyEffect(itemData, mClaimBtn.transform.position,
+                EffectManager.GetFlyEndPosition((int)ItemType.Coin),
+                () => ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Coin));
 
             Refresh();
-            PlayFx();
-        }
-
-        protected override void OnClose(bool isShutdown, object userData)
-        {
-            base.OnClose(isShutdown, userData);
-            _mBreathTween?.Kill();
-            if (mCoinFx != null)
-            {
-                foreach (Transform coin in mCoinFx) coin.DOKill();
-            }
-        }
-
-        private void BindOffer(Button btn, TextMeshProUGUI txt, int id)
-        {
-            DRPiggyBank dr = Framework.GameRoot.Config.GetTable<DRPiggyBank>().GetDataById(id);
-            if (dr == null)
-            {
-                btn.gameObject.SetActive(false);
-                return;
-            }
-
-            btn.gameObject.SetActive(true);
-            txt.text = dr.CoinNum.ToString();
-            int coinNum = dr.CoinNum;
-            btn.onClick.RemoveAllListeners();
-            btn.onClick.AddListener(() => OnClickOffer(coinNum));
-        }
-
-        private void OnClickOffer(int coinNum)
-        {
-            if (Piggy == null || !Piggy.Purchase(coinNum)) return;
-
-            UIManager.Toast($"+{coinNum}");
-            ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Coin);
-
-            Refresh();
-            Close();
         }
 
         private void Refresh()
         {
-            int cur = Piggy?.CurrentCoinNum ?? 0;
-            int cap = Piggy?.Capacity ?? 1;
-            if (cap <= 0) cap = 1;
+            if (Piggy == null) return;
+            int cur = Piggy.CurrentCoinNum;
+            int cap = Piggy.Capacity;
+            if (cap <= 0)
+            {
+                Debug.LogError("有问题");
+                return;
+            }
 
+            int tier = Piggy.TierIndex;
+            int tierCount = Piggy.TierCount;
             mProgressTxt.text = $"{cur}/{cap}";
 
             mProgressFill.DOKill();
             mProgressFill
-                .DOFillAmount(Mathf.Clamp01((float)cur / cap), 0.45f)
+                .DOSizeDelta(new Vector2((float)cur / cap * MaxFillSizeX, mProgressFill.anchoredPosition.y), 0.45f)
                 .SetEase(Ease.OutCubic)
                 .SetUpdate(true);
+
+            bool canClaim = Piggy.CanClaim;
+            mClaimBtn.gameObject.SetActive(canClaim);
+            mDescTxt.text = canClaim
+                ? $"Coin Bank is full!\nClaim {cur} coins now."
+                : $"Stage {tier} / {tierCount}\nFill the Coin Bank to claim.";
+
+            PlayPigState();
         }
 
-        /// <summary>中间展示区动画：插图呼吸 + 金币上下浮动（错开相位）。</summary>
-        private void PlayFx()
+        /// <summary>套用图集自带材质，避免使用默认 UI 材质导致发白/脏边。</summary>
+        private static void ApplyAtlasMaterial(Spine.Unity.SkeletonGraphic graphic)
         {
-            _mBreathTween?.Kill();
-            mIllustration.localScale = Vector3.one;
-            _mBreathTween = mIllustration
-                .DOScale(1.035f, 1.1f)
-                .SetLoops(-1, LoopType.Yoyo)
-                .SetEase(Ease.InOutSine)
-                .SetUpdate(true);
+            if (graphic == null || graphic.skeletonDataAsset == null) return;
 
-            int i = 0;
-            foreach (Transform coin in mCoinFx)
-            {
-                coin.DOKill();
-                float phase = i * 0.18f + Random.Range(0f, 0.12f);
-                coin.localScale = Vector3.one;
+            var data = graphic.skeletonDataAsset;
+            if (data.atlasAssets == null || data.atlasAssets.Length == 0) return;
 
-                coin.DOLocalMoveY(coin.localPosition.y + Random.Range(38f, 64f), Random.Range(1.1f, 1.6f))
-                    .SetLoops(-1, LoopType.Yoyo)
-                    .SetEase(Ease.InOutSine)
-                    .SetDelay(phase)
-                    .SetUpdate(true);
+            var atlas = data.atlasAssets[0];
+            if (atlas == null) return;
 
-                coin.DORotate(new Vector3(0f, 0f, Random.Range(-18f, 18f)), Random.Range(1.4f, 2f))
-                    .SetLoops(-1, LoopType.Yoyo)
-                    .SetEase(Ease.InOutSine)
-                    .SetDelay(phase)
-                    .SetUpdate(true);
+            var e = atlas.Materials.GetEnumerator();
+            if (!e.MoveNext() || e.Current == null) return;
 
-                i++;
-            }
+            graphic.material = e.Current;
+        }
+
+        private void PlayPigState()
+        {
+            mPigSpine.AnimationState.ClearTracks();
+            mPigSpine.Skeleton.SetToSetupPose();
+            mPigSpine.AnimationState.SetAnimation(0, "Idle", true);
+            ApplyAtlasMaterial(mPigSpine);
         }
     }
 }

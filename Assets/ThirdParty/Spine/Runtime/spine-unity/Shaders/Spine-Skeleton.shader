@@ -3,7 +3,6 @@ Shader "Spine/Skeleton" {
 		_Cutoff ("Shadow alpha cutoff", Range(0,1)) = 0.1
 		[NoScaleOffset] _MainTex ("Main Texture", 2D) = "black" {}
 		[Toggle(_STRAIGHT_ALPHA_INPUT)] _StraightAlphaInput("Straight Alpha Texture", Int) = 0
-		[Toggle(_SUPPORT_GRAY)] _SupportGray ("Support gray", Int) = 0
 		[HideInInspector] _StencilRef("Stencil Reference", Float) = 1.0
 		[HideInInspector][Enum(UnityEngine.Rendering.CompareFunction)] _StencilComp("Stencil Comparison", Float) = 8 // Set to Always as default
 
@@ -14,6 +13,7 @@ Shader "Spine/Skeleton" {
 		[HideInInspector] _ThresholdEnd("Outline Threshold", Range(0,1)) = 0.25
 		[HideInInspector] _OutlineSmoothness("Outline Smoothness", Range(0,1)) = 1.0
 		[HideInInspector][MaterialToggle(_USE8NEIGHBOURHOOD_ON)] _Use8Neighbourhood("Sample 8 Neighbours", Float) = 1
+		[HideInInspector] _OutlineOpaqueAlpha("Opaque Alpha", Range(0,1)) = 1.0
 		[HideInInspector] _OutlineMipLevel("Outline Mip Level", Range(0,3)) = 0
 	}
 
@@ -37,7 +37,6 @@ Shader "Spine/Skeleton" {
 
 			CGPROGRAM
 			#pragma shader_feature _ _STRAIGHT_ALPHA_INPUT
-			#pragma shader_feature _ _SUPPORT_GRAY
 			#pragma vertex vert
 			#pragma fragment frag
 			#include "UnityCG.cginc"
@@ -71,23 +70,8 @@ Shader "Spine/Skeleton" {
 				texColor.rgb *= texColor.a;
 				#endif
 
-#if defined(_SUPPORT_GRAY)
-				//修改顶点颜色的R<=0后 灰色
-				if (i.vertexColor.r <= 0.1 && i.vertexColor.a > 0)
-				{
-					fixed gray = dot(texColor.rgb, fixed3(0.299, 0.587, 0.114));
-					texColor = float4(gray, gray, gray, texColor.a);
-					return texColor;
-				}
-				else
-				{
-					return texColor * i.vertexColor;
-				}
-#else
-				return texColor * i.vertexColor;
-#endif
+				return (texColor * i.vertexColor);
 			}
-
 			ENDCG
 		}
 

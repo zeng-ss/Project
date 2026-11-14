@@ -74,6 +74,7 @@ namespace Custom.Activity
             tableActivityInfo = Framework.GameRoot.Config.GetTable<DRActivityInfo>();
             RegisterActivity(new HomePanelActivity());
             RegisterActivity(new PiggyBankActivity());
+            RegisterActivity(new LuckyWheelActivity());
 
 #if UNITY_EDITOR
             var checkActivityTypes = System.Reflection.Assembly.GetExecutingAssembly()

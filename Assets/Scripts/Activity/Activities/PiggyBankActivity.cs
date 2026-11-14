@@ -1,4 +1,5 @@
 using CasualGame;
+using Framework;
 using UnityEngine;
 
 namespace Custom.Activity
@@ -6,13 +7,32 @@ namespace Custom.Activity
     public class PiggyBankActivityData : ActivityData
     {
         public int CurrentCoinNum { get; set; }
-        public int MaxCoinNum { get; set; }
         public bool IsFull => CurrentCoinNum >= MaxCoinNum;
+        public int CurrentSortOrder { get; set; }
 
-        public PiggyBankActivityData(int activityId, int maxCoinNum) : base(activityId)
+        public int MaxCoinNum
         {
-            CurrentCoinNum = 0;
-            MaxCoinNum = maxCoinNum;
+            get
+            {
+                var table = GameRoot.Config.GetTable<DRPiggyBank>();
+                DRPiggyBank dr = table?.GetDataById(CurrentSortOrder);
+                if (dr != null) return dr.CoinNum;
+
+                // 超出配置范围：退回最大 id 那一档，避免越界后 NRE
+                DRPiggyBank last = null;
+                if (table != null)
+                {
+                    foreach (var row in table.GetAllDataRows())
+                    {
+                        if (last == null || row.Id > last.Id) last = row;
+                    }
+                }
+                return last != null ? last.CoinNum : 1;
+            }
+        }
+
+        public PiggyBankActivityData(int activityId) : base(activityId)
+        {
         }
     }
 
@@ -42,7 +62,7 @@ namespace Custom.Activity
 
         protected override UIFormType HomeClickForm => UIFormType.Undefined;
 
-        protected override PiggyBankActivityData CreateActivityData() => new((int)ActivityType.PiggyBank, MaxCoinNum);
+        protected override PiggyBankActivityData CreateActivityData() => new((int)ActivityType.PiggyBank);
 
         /// <summary>罐子里当前存了多少金币。</summary>
         public int CurrentCoinNum => Data.CurrentCoinNum;
@@ -51,13 +71,16 @@ namespace Custom.Activity
 
         public bool IsFull => Data.IsFull;
 
-        /// <summary>有金币可领就亮红点。</summary>
-        public override int RedPointCount() => Data.CurrentCoinNum > 0 ? 1 : 0;
+        /// <summary>只有存满才可领，也才亮红点。</summary>
+        public override int RedPointCount() => Data.IsFull ? 1 : 0;
+
+        /// <summary>是否已存满、可以领取。</summary>
+        public bool CanClaim => Data.IsFull;
 
         public override void Initial()
         {
-            // 旧存档没有 MaxCoinNum 时补上，避免容量为 0 导致永远存不进去
-            if (Data.MaxCoinNum <= 0) Data.MaxCoinNum = MaxCoinNum;
+            // 旧存档没有档位号时从第一档开始
+            if (Data.CurrentSortOrder <= 0) Data.CurrentSortOrder = 1;
         }
 
         public override void Activate()
@@ -83,24 +106,45 @@ namespace Custom.Activity
             Save();
         }
 
-        /// <summary>领走罐子里所有金币，返回实际领取数量。</summary>
+        /// <summary>当前档位序号（从 1 开始）。</summary>
+        public int TierIndex => Mathf.Max(1, Data.CurrentSortOrder);
+
+        /// <summary>当前档位目标金币数。</summary>
+        public int TierTarget => Data.MaxCoinNum;
+
+        /// <summary>配置里一共有几档。</summary>
+        public int TierCount
+        {
+            get
+            {
+                var table = GameRoot.Config.GetTable<DRPiggyBank>();
+                return Mathf.Max(1, table != null ? table.Count : 1);
+            }
+        }
+
+        private bool IsLastTier => TierIndex >= TierCount;
+
+        /// <summary>存满后才能领走全部金币，未满返回 0。领完立刻切到下一档。</summary>
         public int Claim()
         {
-            if (Data.CurrentCoinNum <= 0) return 0;
+            if (!Data.IsFull) return 0;
 
             int amount = Data.CurrentCoinNum;
             Data.CurrentCoinNum = 0;
 
             ProxyManager.UserProxy.AddItem((int)ItemType.Coin, amount);
-            SaveImmediately();
 
+            // 不是最后一档才推进，最后一档领完停在原地（已通关）
+            if (!IsLastTier) Data.CurrentSortOrder = Mathf.Min(TierIndex + 1, TierCount);
+
+            SaveImmediately();
             return amount;
         }
 
         /// <summary>花对应档位直接拿走金币（当前不接真实支付，先跑通流程）。</summary>
         public bool Purchase(int coinNum)
         {
-            if (coinNum <= 0) return false;
+            if (coinNum <= 0 || !Data.IsFull) return false;
 
             ProxyManager.UserProxy.AddItem((int)ItemType.Coin, coinNum);
             Data.CurrentCoinNum = 0;
@@ -110,14 +154,14 @@ namespace Custom.Activity
 
         public override void ClickActivityUI()
         {
-            int unlockLv = ActivityInfo != null ? ActivityInfo.UnlockLv : 0;
+            int unlockLv = ActivityInfo?.UnlockLv ?? 0;
             if (ProxyManager.UserProxy.GameLevel < unlockLv)
             {
                 UIManager.Toast($"Level {unlockLv} unlocks Piggy Bank");
                 return;
             }
 
-            Framework.UIMgr.Instance.OpenUIForm(UIFormType.PiggyBankForm);
+            UIMgr.Instance.OpenUIForm(UIFormType.PiggyBankForm);
         }
     }
 }

@@ -33,6 +33,7 @@ namespace Framework
             Register<DRSound>("tbsound", r => r.Id);
             Register<DRUIForm>("tbuiform", r => r.Id);
             Register<DRPiggyBank>("tbpiggybank", r => r.Id);
+            Register<DRLuckyWheel>("tbluckywheel", r => r.Id);
             _loaded = true;
         }
 

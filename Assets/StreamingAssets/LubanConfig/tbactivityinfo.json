@@ -30,5 +30,13 @@
     "duration": -1,
     "interval": -1,
     "spinePath": "-1"
+  },
+  {
+    "id": 105,
+    "unlockLv": 5,
+    "conditionType": 1,
+    "duration": -1,
+    "interval": -1,
+    "spinePath": "-1"
   }
 ]

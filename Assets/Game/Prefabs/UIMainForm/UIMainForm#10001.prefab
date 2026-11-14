@@ -112,11 +112,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc16d57ab6c6490479153964d85a63d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasualGame.HomeActivityBar
-  m_LeftRoot: {fileID: 7131884300613604842}
-  m_RightRoot: {fileID: 8029715657165484762}
-  m_VerticalSpacing: 210
-  m_StartOffsetY: -260
-  m_SideOffsetX: 132
+  leftRoot: {fileID: 7131884300613604842}
+  rightRoot: {fileID: 8029715657165484762}
 --- !u!1 &2092435216473754467
 GameObject:
   m_ObjectHideFlags: 0
@@ -732,7 +729,7 @@ MonoBehaviour:
   mGameBtnText: {fileID: 6158419888531542393}
   mCoin: {fileID: 4103109554929066170}
   mEnergy: {fileID: 5065180507661234133}
-  m_ActivityBar: {fileID: 2259323656684394350}
+  mActivityBar: {fileID: 2259323656684394350}
 --- !u!114 &5497268027315813085
 MonoBehaviour:
   m_ObjectHideFlags: 0

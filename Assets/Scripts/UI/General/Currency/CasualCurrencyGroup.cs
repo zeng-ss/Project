@@ -27,13 +27,51 @@ namespace CasualGame
         public static async void OnDepthChanged(IShowMaskInterface showMaskInterface)
         {
             if (m_casualCurrencyGroup == null)
-            {
-                m_casualCurrencyGroup = await PrefabPool.Instance.Spawn<CasualCurrencyGroup>(CasualAssetId, new CancellationTokenSource().Token);
-                m_casualCurrencyGroup?.InitialCurrency(Framework.UIMgr.Instance.MainCanvas.transform, new List<ItemType> { ItemType.Energy, ItemType.Coin });
-            }
+                await EnsureGroupAsync();
+
             if (!showMaskInterface.ShowCurrency || m_casualCurrencyGroup == null)
                 return;
             m_casualCurrencyGroup.AddInterface(showMaskInterface);
+        }
+
+        private static bool m_spawning;
+
+        /// <summary>
+        /// 保证货币栏只创建一次。启动阶段多个界面会同时触发，必须单飞；
+        /// 创建完成前调用的界面要等它，否则它的 AddInterface 会被跳过、货币栏建好就一直是隐藏的。
+        /// </summary>
+        private static async Cysharp.Threading.Tasks.UniTask EnsureGroupAsync()
+        {
+            if (m_casualCurrencyGroup != null) return;
+
+            if (m_spawning)
+            {
+                int guard = 0;
+                while (m_spawning && guard++ < 1200)
+                    await Cysharp.Threading.Tasks.UniTask.Yield();
+                return;
+            }
+
+            m_spawning = true;
+            try
+            {
+                // 加载页出现时资源 ID 表 / 玩家数据可能都还没就绪：
+                // 前者会导致拿不到资源路径，后者会让货币格刷新时读到空存档。
+                // 注意 ProxyManager.IsInit 在从未初始化时是 0>=0=true，必须直接看 UserProxy。
+                int waited = 0;
+                while ((!ResourceIdentificationTool.Instance.IsReady || ProxyManager.UserProxy == null) && waited++ < 900)
+                    await Cysharp.Threading.Tasks.UniTask.Yield();
+
+                if (m_casualCurrencyGroup == null)
+                {
+                    m_casualCurrencyGroup = await PrefabPool.Instance.Spawn<CasualCurrencyGroup>(CasualAssetId, new CancellationTokenSource().Token);
+                    m_casualCurrencyGroup?.InitialCurrency(Framework.UIMgr.Instance.MainCanvas.transform, new List<ItemType> { ItemType.Energy, ItemType.Coin });
+                }
+            }
+            finally
+            {
+                m_spawning = false;
+            }
         }
 
         public static void CloseUI(IShowMaskInterface showMaskInterface)

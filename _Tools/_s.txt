@@ -1,1 +1,0 @@
-{"action":"screenshot","capture_source":"game_view","include_image":"true","max_resolution":"520","screenshot_file_name":"piggy.png"}

@@ -1,0 +1,29 @@
+Spine_UI_Carnival_Wheel.png
+	size: 1464, 552
+Normal_BG
+	bounds: 551, 235, 315, 315
+	offsets: 1, 0, 316, 316
+Normal_Nails
+	bounds: 1185, 278, 272, 274
+	offsets: 1, 0, 273, 275
+	rotate: 90
+Normal_Pointer
+	bounds: 551, 153, 64, 80
+	offsets: 2, 6, 68, 91
+Normal_Wheel
+	bounds: 2, 6, 544, 273
+	offsets: 1, 0, 545, 274
+	rotate: 90
+Special_BG
+	bounds: 868, 235, 315, 315
+	offsets: 1, 0, 316, 316
+Special_Nails
+	bounds: 1185, 2, 273, 274
+	offsets: 0, 0, 273, 275
+Special_Pointer
+	bounds: 551, 71, 64, 80
+	offsets: 2, 6, 68, 91
+Special_Wheel
+	bounds: 277, 7, 543, 272
+	offsets: 1, 0, 545, 274
+	rotate: 90

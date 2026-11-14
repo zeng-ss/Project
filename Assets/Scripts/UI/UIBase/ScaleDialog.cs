@@ -64,7 +64,9 @@ public abstract class ScaleDialog : UGuiForm
     {
         if (hasClickedClose) return;
         hasClickedClose = true;
-        graphicRaycaster.enabled = false;
+
+        // 预制体上不一定挂 GraphicRaycaster，没挂时这里会空引用导致关不掉
+        if (graphicRaycaster != null) graphicRaycaster.enabled = false;
 
         if (Panel && MCanvasGroup)
         {

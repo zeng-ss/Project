@@ -122,6 +122,22 @@ namespace CasualGame
             return ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime - GameManager.Instance.GetTimeStampOfSeconds();
         }
 
+        /// <summary>
+        /// 增加指定时长的无限体力（分钟）。可叠加，已有剩余时间从剩余时间往后延。
+        /// 存档里存的是「起始时间戳」，IsUnlimitedTime 用 起始 + UnlimitedEnergyTime 判定，
+        /// 所以这里把时长差值折进起始时间戳。
+        /// </summary>
+        public static void AddUnlimitedMinutes(int minutes)
+        {
+            if (minutes <= 0) return;
+
+            int now = GameManager.Instance.GetTimeStampOfSeconds();
+            int endTime = Mathf.Max(ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime, now);
+
+            ProxyManager.UserProxy.UpdateUnlimitedTimeStamp(endTime + minutes * 60 - Constant.GameConfig.UnlimitedEnergyTime);
+            ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Energy);
+        }
+
         public static void AddUnlimitedCount(int count)
         {
             ProxyManager.UserProxy.AddUnlimitedCount(count);

@@ -133,5 +133,14 @@
     "allowMultiInstance": false,
     "pauseCoveredUIForm": false,
     "mutex": true
+  },
+  {
+    "id": 11105,
+    "name": "LuckyWheelForm",
+    "directoryName": "None",
+    "uIGroupName": "Dialog",
+    "allowMultiInstance": false,
+    "pauseCoveredUIForm": false,
+    "mutex": true
   }
 ]
