@@ -95,10 +95,7 @@ namespace CasualGame
 
         public void RefreshActivityBtn()
         {
-            foreach (ActivityButton button in _buttons)
-            {
-                button.Refresh();
-            }
+            foreach (ActivityButton button in _buttons) button.Refresh();
         }
 
         public void Clear()

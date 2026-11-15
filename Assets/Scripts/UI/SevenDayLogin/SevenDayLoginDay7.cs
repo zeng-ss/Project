@@ -7,17 +7,12 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    /// <summary>
-    /// 第七天的组合大奖横幅，预制体 Day7.prefab。
-    /// 奖励项只在第一次刷新时创建，之后复用同一批，只更新内容，不销毁重建。
-    /// </summary>
     public class SevenDayLoginDay7 : SevenDayLoginCellBase
     {
         [SerializeField] private Image card;
         [SerializeField] private TMP_Text dayTxt;
         [SerializeField] private RectTransform rewardRoot;
-        [SerializeField] private GameObject rewardTemplate;
-        [SerializeField] private GameObject check;
+        [SerializeField] private GameObject rewardTemplate, check;
 
         /// <summary>奖励之间的横向间距（模板宽 104 + 14）。</summary>
         private const float RewardStep = 118f;

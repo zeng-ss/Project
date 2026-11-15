@@ -6,21 +6,13 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    /// <summary>
-    /// 七日登录的普通奖励格（Day1-6），预制体 Day1.prefab。
-    /// 内容不写死，由面板按天 Setup，再 Refresh 成当前状态。
-    /// 奖励固定，图标只在内容真的变化时才重新加载。
-    /// </summary>
     public class SevenDayLoginCell : SevenDayLoginCellBase
     {
-        [SerializeField] private Image card;
-        [SerializeField] private Image icon;
-        [SerializeField] private TMP_Text dayTxt;
-        [SerializeField] private TMP_Text countTxt;
+        [SerializeField] private Image card, icon;
+        [SerializeField] private TMP_Text dayTxt, countTxt;
         [SerializeField] private GameObject check;
 
-        private static Sprite _cardSprite;
-        private static Sprite _cardActiveSprite;
+        private static Sprite _cardSprite, _cardActiveSprite;
 
         private int _day;
         private AtlasLoader _atlas;
@@ -31,7 +23,6 @@ namespace CasualGame
         private int _lastCount;
         private bool _lastInfinite;
 
-        /// <summary>由面板在生成时调用，告诉格子自己是第几天。</summary>
         public void Setup(int day, AtlasLoader atlas)
         {
             _day = day;
@@ -92,9 +83,8 @@ namespace CasualGame
                 return;
             }
 
-            if (_lastItemType == reward.ItemType
-                && _lastCount == reward.Count
-                && _lastInfinite == reward.IsInfiniteEnergy) return;
+            if (_lastItemType == reward.ItemType && _lastCount == reward.Count &&
+                _lastInfinite == reward.IsInfiniteEnergy) return;
 
             _lastItemType = reward.ItemType;
             _lastCount = reward.Count;
