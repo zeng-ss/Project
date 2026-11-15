@@ -19,5 +19,6 @@
         GetLifeDialog = 12008,
         PiggyBankForm = 11104,
         LuckyWheelForm = 11105,
+        SevenDayLoginForm = 11106,
     }
 }

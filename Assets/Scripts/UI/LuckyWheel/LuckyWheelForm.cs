@@ -64,7 +64,10 @@ namespace CasualGame
             Refresh();
         }
 
-        public override void OnClickMask(GameObject obj) => Close();
+        /// <summary>活动面板只允许点右上角关闭按钮，点遮罩不关闭（保持和存钱罐一致）。</summary>
+        public override void OnClickMask(GameObject obj)
+        {
+        }
 
         /// <summary>奖励数字反向抵消转盘角度，保证任何时候都是正的。</summary>
         private void LateUpdate()

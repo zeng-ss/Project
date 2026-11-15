@@ -14,32 +14,64 @@ namespace CasualGame
 
         private SkeletonGraphic _goldBack;
         private SkeletonGraphic _goldFront;
+        private bool _goldReady;
 
-        public override void Setup(IHomeActivity homeActivity)
+        protected override string SpineAsset => "Spine_UI_Banner_PiggyBank_SkeletonData";
+
+        protected override string SpineAniName
         {
-            // 名字 / 红点 / 锁罩走基类，否则按钮上会留着预制体的默认文字
-            base.Setup(homeActivity);
+            get
+            {
+                if (Activity is not PiggyBankActivity piggyBank) return NormalAnimation;
 
+                bool hasCoin = piggyBank.CurrentCoinNum > 0;
+                return piggyBank.IsFull ? FullAnimation : hasCoin ? NormalAnimation : EmptyAnimation;
+            }
+        }
+
+        protected override float Scale => 0.16f;
+
+        /// <summary>罐子骨架就绪后再建金币层，前后各一层，只建这一次。</summary>
+        protected override void OnIconSpineReady()
+        {
             if (_goldBack == null)
             {
                 _goldBack = CreateGoldLayer("Gold_Back", 0);
                 _goldFront = CreateGoldLayer("Gold_Front", IconSpine.transform.GetSiblingIndex() + 1);
+                SetPosition(_goldBack.transform);
+                SetPosition(_goldFront.transform);
+                SetPosition(IconSpine.transform);
             }
 
-            if (homeActivity is PiggyBankActivity piggyBank)
-            {
-                bool hasCoin = piggyBank.CurrentCoinNum > 0;
+            RefreshGoldLayers();
+        }
 
-                _goldBack.gameObject.SetActive(hasCoin);
-                _goldFront.gameObject.SetActive(hasCoin);
-                if (hasCoin) SkeletonHelper.SetupSkeleton(_goldBack, GoldBackAnimation);
-                SkeletonHelper.SetupSkeleton(IconSpine, piggyBank.IsFull ? FullAnimation : hasCoin ? NormalAnimation : EmptyAnimation);
-                if (hasCoin) SkeletonHelper.SetupSkeleton(_goldFront, GoldFrontAnimation);
-            }
-            else
+        /// <summary>骨架已经初始化，刷新只切显隐/动画，不重新初始化。</summary>
+        protected override void OnIconSpineRefreshed() => RefreshGoldLayers();
+
+        private void RefreshGoldLayers()
+        {
+            bool hasCoin = Activity is PiggyBankActivity piggyBank && piggyBank.CurrentCoinNum > 0;
+
+            _goldBack.gameObject.SetActive(hasCoin);
+            _goldFront.gameObject.SetActive(hasCoin);
+            if (!hasCoin)
             {
-                Debug.LogError("参数错误!!!");
+                _goldReady = false;
+                return;
             }
+
+            // 变成有金币时才播一次，之后刷新不重播
+            if (_goldReady) return;
+
+            _goldReady = true;
+            SkeletonHelper.SetupSkeleton(_goldBack, GoldBackAnimation);
+            SkeletonHelper.SetupSkeleton(_goldFront, GoldFrontAnimation);
+        }
+
+        private void SetPosition(Transform tran)
+        {
+            tran.transform.localPosition = new Vector3(tran.transform.localPosition.x, 184, 0);
         }
 
         private SkeletonGraphic CreateGoldLayer(string layerName, int siblingIndex)

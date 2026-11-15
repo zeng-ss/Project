@@ -17,16 +17,36 @@ namespace CasualGame
         // Addressables 地址 = 资源文件名
         private const string ButtonPrefabPath = "ActivityButton";
 
-        private readonly List<ActivityButton> buttons = new();
-        private GameObject buttonPrefab;
+        private readonly List<ActivityButton> _buttons = new();
+        private readonly List<IHomeActivity> _builtActivities = new();
+        private GameObject _buttonPrefab;
+
+        private void OnEnable()
+        {
+            EventManager.AddListener(Constant.Event.UpdateBtnActive, OnUpdateBtnActive);
+        }
+
+        private void OnDisable()
+        {
+            EventManager.RemoveListener(Constant.Event.UpdateBtnActive, OnUpdateBtnActive);
+        }
+
+        private void OnUpdateBtnActive(CustomEventArgs args) => RefreshActivityBtn();
 
         public async UniTaskVoid Build(IList<IHomeActivity> activities)
         {
+            // 活动入口一般不会变，已经建过就直接刷新，不销毁重建
+            if (IsSameActivities(activities))
+            {
+                RefreshActivityBtn();
+                return;
+            }
+
             Clear();
             if (activities.Count == 0) return;
 
-            if (buttonPrefab == null) buttonPrefab = await GameRoot.Res.LoadAsset<GameObject>(ButtonPrefabPath);
-            if (buttonPrefab == null)
+            if (_buttonPrefab == null) _buttonPrefab = await GameRoot.Res.LoadAsset<GameObject>(ButtonPrefabPath);
+            if (_buttonPrefab == null)
             {
                 Debug.LogError($"[HomeActivityBar] 找不到按钮预制体 Addressables:{ButtonPrefabPath}");
                 return;
@@ -38,18 +58,35 @@ namespace CasualGame
 
                 ActivityButton button = CreateButton(homeActivity);
                 button.Setup(homeActivity);
-                buttons.Add(button);
+                _buttons.Add(button);
+                _builtActivities.Add(homeActivity);
             }
+        }
+
+        /// <summary>要展示的入口和已建好的是不是同一批（顺序也一致）。</summary>
+        private bool IsSameActivities(IList<IHomeActivity> activities)
+        {
+            int count = 0;
+            foreach (var activity in activities)
+            {
+                if (!activity.ShowEntry) continue;
+                if (count >= _builtActivities.Count) return false;
+                if (!ReferenceEquals(_builtActivities[count], activity)) return false;
+                count++;
+            }
+
+            return count == _builtActivities.Count;
         }
 
         /// <summary>按活动类型挂对应的按钮类，没有专属类的用默认 ActivityButton。</summary>
         private ActivityButton CreateButton(IHomeActivity homeActivity)
         {
             RectTransform parent = homeActivity.ActivityPos == ActivityPos.Left ? leftRoot : rightRoot;
-            var go = Instantiate(buttonPrefab, parent, false);
+            var go = Instantiate(_buttonPrefab, parent, false);
             go.name = $"Activity_{homeActivity.ActivityInfo.Id}";
             return homeActivity switch
             {
+                SevenDayLoginActivity => go.AddComponent<SevenDayLoginActivityButton>(),
                 PiggyBankActivity => go.AddComponent<PiggyBankActivityButton>(),
                 LuckyWheelActivity => go.AddComponent<LuckyWheelActivityButton>(),
                 _ => go.AddComponent<ActivityButton>(),
@@ -58,7 +95,7 @@ namespace CasualGame
 
         public void RefreshActivityBtn()
         {
-            foreach (ActivityButton button in buttons)
+            foreach (ActivityButton button in _buttons)
             {
                 button.Refresh();
             }
@@ -66,12 +103,13 @@ namespace CasualGame
 
         public void Clear()
         {
-            foreach (ActivityButton button in buttons)
+            foreach (ActivityButton button in _buttons)
             {
                 Destroy(button.gameObject);
             }
 
-            buttons.Clear();
+            _buttons.Clear();
+            _builtActivities.Clear();
         }
     }
 }

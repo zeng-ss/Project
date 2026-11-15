@@ -71,14 +71,6 @@ namespace CasualGame.Editor
                         continue;
                     }
 
-                    // 骨架数据不单独标记：它由引用它的预制体作为隐式依赖打进包，
-                    // 单独标记反而多一份副本，也容易因 catalog 未更新导致按地址加载失败。
-                    if (path.EndsWith("_SkeletonData.asset"))
-                    {
-                        skipped++;
-                        continue;
-                    }
-
                     string groupName = GetGroupName(path);
                     if (!groups.TryGetValue(groupName, out AddressableAssetGroup group))
                     {

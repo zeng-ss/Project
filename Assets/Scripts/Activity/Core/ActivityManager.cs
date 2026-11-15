@@ -73,6 +73,7 @@ namespace Custom.Activity
         {
             tableActivityInfo = Framework.GameRoot.Config.GetTable<DRActivityInfo>();
             RegisterActivity(new HomePanelActivity());
+            RegisterActivity(new SevenDayLoginActivity());
             RegisterActivity(new PiggyBankActivity());
             RegisterActivity(new LuckyWheelActivity());
 
