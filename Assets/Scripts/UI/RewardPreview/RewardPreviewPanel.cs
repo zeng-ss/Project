@@ -31,17 +31,15 @@ namespace CasualGame
         {
             _atlas = new AtlasLoader();
             _panelHeight = panel.sizeDelta.y;
+            // 模板只做克隆源：留着它会在面板中间显示成一个没图的白色奖励块
+            itemTemplate.SetActive(false);
             //block.onClick.AddListener(Hide);
             gameObject.SetActive(false);
         }
 
         private void Update()
         {
-            if (Input.GetMouseButtonDown(0) || Input.GetAxis("Mouse ScrollWheel") > 0)
-            {
-                foreach (var item in _items) pool.DeSpawn(item);
-                Hide();
-            }
+            if (Input.GetMouseButtonDown(0) || Input.GetAxis("Mouse ScrollWheel") > 0) Hide();
         }
 
         private void OnDestroy()
@@ -66,14 +64,22 @@ namespace CasualGame
             if (!gameObject.activeSelf) return;
 
             panel.DOKill();
+            canvasGroup.DOKill();
             canvasGroup.DOFade(0f, 0.1f).SetUpdate(true);
             panel.DOScale(0.9f, 0.1f)
                 .SetUpdate(true)
                 .OnComplete(() =>
                 {
                     gameObject.SetActive(false);
-                    foreach (var item in _items) pool.DeSpawn(item);
+                    ClearItems();
                 });
+        }
+
+        /// <summary>回收所有奖励项，下次 Show 按新数量重新取。</summary>
+        private void ClearItems()
+        {
+            foreach (var item in _items) pool.DeSpawn(item);
+            _items.Clear();
         }
 
         private static async UniTaskVoid ShowAsync(RectTransform target, IList<ItemData> rewards, Canvas canvas)
@@ -110,7 +116,9 @@ namespace CasualGame
             RefreshItems(rewards);
             LayoutPanel(target, width);
 
+            // 上一次 Hide 的淡出可能还没走完（点宝箱时的按下/抬起就会撞上），先掐掉它，否则它会把刚打开的面板关掉
             panel.DOKill();
+            canvasGroup.DOKill();
             panel.localScale = Vector3.one * 0.9f;
             canvasGroup.alpha = 0f;
             canvasGroup.DOFade(1f, 0.12f).SetUpdate(true);
@@ -119,10 +127,16 @@ namespace CasualGame
 
         private void RefreshItems(IList<ItemData> rewards)
         {
+            ClearItems();
+
             float step = itemWidth + itemSpacing;
             for (int i = 0; i < rewards.Count; i++)
             {
                 var cell = pool.Spawn<RewardCell>(0, content);
+                if (cell == null) continue;
+
+                // 池子不负责激活（模板本身是关的），这里显式打开
+                cell.gameObject.SetActive(true);
                 cell.transform.localPosition = new Vector3((i - (rewards.Count - 1) * 0.5f) * step, 0f, 0f);
                 cell.SetData(rewards[i], _atlas, 0);
                 _items.Add(cell);

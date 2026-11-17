@@ -16,7 +16,17 @@ namespace CasualGame
         [SerializeField] private SkeletonGraphic treasureGraphic;
         private Button _showRewardPanelBtn;
 
+        private Vector2 _iconSize;
+
         private string SpineAsset => "Treasure";
+
+        private void Awake()
+        {
+            if (mIcon != null)
+            {
+                _iconSize = mIcon.rectTransform.sizeDelta;
+            }
+        }
 
         public void SetData(ItemData data, AtlasLoader atlasLoader, int coinIdx = 1)
         {
@@ -24,13 +34,14 @@ namespace CasualGame
             mCount.text = data.StyleNum();
             if (data.id == (int)ItemType.Coin)
             {
-                if (coinIdx == 1) mIcon.rectTransform.sizeDelta = new Vector2(270, 150);
+                // 池子复用会留着上次金币的放大尺寸，非金币时要还原
+                mIcon.rectTransform.sizeDelta = coinIdx == 1 ? new Vector2(270f, 150f) : _iconSize;
                 atlasLoader.LoadSprite(mIcon, data.GetSpritePath(coinIdx));
+                return;
             }
-            else
-            {
-                atlasLoader.LoadSprite(mIcon, data.GetSpritePath());
-            }
+
+            mIcon.rectTransform.sizeDelta = _iconSize;
+            atlasLoader.LoadSprite(mIcon, data.GetSpritePath());
         }
 
         public async UniTaskVoid SetMultipleData(List<ItemData> data, int rank = 0)

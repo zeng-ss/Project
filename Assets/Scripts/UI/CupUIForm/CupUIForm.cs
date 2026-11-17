@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Custom.Activity;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,6 +18,8 @@ namespace CasualGame
         [SerializeField] private TMP_Text tipTxt;
         [SerializeField] private Button closeBtn;
 
+        /// 滑入动画的起始横向偏移
+        private const float SlideOffsetX = 1050;
         private static CupActivity Cup => ActivityManager.GetActivity<CupActivity>();
 
         private readonly List<CupRankItemData> _items = new();
@@ -63,6 +66,18 @@ namespace CasualGame
             myCell.Rect.sizeDelta = new Vector2(880, myCell.Rect.sizeDelta.y);
             // loopList.ScrollTo(Mathf.Max(0, me.Rank - 3), 0.8f);
             RefreshMyRowVisible();
+            loopList.PlaySlideIn();
+            PlayMyCellIntro();
+        }
+
+        private void PlayMyCellIntro()
+        {
+            if (!myCell.gameObject.activeSelf) return;
+
+            RectTransform rect = myCell.Rect;
+            rect.DOKill();
+            rect.anchoredPosition = new Vector2(SlideOffsetX, rect.anchoredPosition.y);
+            rect.DOAnchorPosX(0f, 0.4f).SetDelay(0.1f).SetEase(Ease.OutCubic);
         }
 
         private void RefreshMyRowVisible()

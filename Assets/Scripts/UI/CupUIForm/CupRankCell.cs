@@ -17,11 +17,13 @@ namespace CasualGame
 
         private AtlasLoader _atlas;
         private int _lastAvatarId, _lastFrameId;
+        private float _rowWidth;
 
         protected override void Awake()
         {
             base.Awake();
             _atlas = new AtlasLoader();
+            _rowWidth = Rect.sizeDelta.x;
 
             // 宝箱骨架是 700 多的像素尺寸，缩到单元格大小
             if (rewardCell != null) rewardCell.transform.localScale = Vector3.one * 0.2f;
@@ -38,7 +40,8 @@ namespace CasualGame
             nameTxt.text = item.Name;
             cupTxt.text = $"{item.CupNum} Cup";
             background.color = item.IsPlayer ? playerColor : Color.white;
-            Rect.sizeDelta = new Vector2(item.IsPlayer ? 750 : Rect.sizeDelta.x, Rect.sizeDelta.y);
+            // 玩家行窄一点做高亮区分；复用时要还原，否则整列都会变窄
+            Rect.sizeDelta = new Vector2(item.IsPlayer ? 750 : _rowWidth, Rect.sizeDelta.y);
 
             if (_lastAvatarId != item.AvatarId)
             {

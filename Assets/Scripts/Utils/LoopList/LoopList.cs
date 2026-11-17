@@ -111,7 +111,12 @@ public class LoopListBase : MonoBehaviour
     {
         if (!Inited) return;
         Scrolled?.Invoke();
+        SyncVisible();
+    }
 
+    /// <summary>按当前滚动位置重排可见项（含 buffer）。</summary>
+    private void SyncVisible()
+    {
         int count = _data.Count;
         if (count == 0) return;
 
@@ -165,13 +170,55 @@ public class LoopListBase : MonoBehaviour
         index = Mathf.Clamp(index, 0, count - 1);
 
         content.transform.DOKill(true);
+
+        // 先按 ScrollRect 的边界夹一下，否则末尾几行会先跳过头再被拉回来
+        float target = Mathf.Clamp(index * itemSize, 0f, Mathf.Max(0f, count * itemSize - ViewportSize));
         if (direction == LoopDirection.Vertical)
         {
-            content.DOAnchorPosY(index * itemSize, duration).SetEase(Ease.OutCubic);
+            if (duration <= 0f)
+            {
+                content.anchoredPosition = new Vector2(content.anchoredPosition.x, target);
+                SyncVisible();
+                return;
+            }
+
+            content.DOAnchorPosY(target, duration).SetEase(Ease.OutCubic);
+            return;
         }
-        else
+
+        if (duration <= 0f)
         {
-            content.DOAnchorPosX(-index * itemSize, duration).SetEase(Ease.OutCubic);
+            content.anchoredPosition = new Vector2(-target, content.anchoredPosition.y);
+            SyncVisible();
+            return;
+        }
+
+        content.DOAnchorPosX(-target, duration).SetEase(Ease.OutCubic);
+    }
+
+    /// 滑入动画的起始横向偏移
+    private const float SlideOffsetX = 800;
+
+    /// 列表项从右侧依次滑入，顺序按屏幕从上到下
+    public void PlaySlideIn(float duration = 0.4f, float stagger = 0.06f, float offsetX = SlideOffsetX)
+    {
+        if (!Inited) return;
+
+        var cells = new List<LoopListItemBase>();
+        foreach (var item in _items)
+        {
+            if (item.gameObject.activeSelf) cells.Add(item);
+        }
+
+        // 缓存项里也有视口外的，按位置排才能保证“从上到下”
+        cells.Sort((a, b) => b.Rect.anchoredPosition.y.CompareTo(a.Rect.anchoredPosition.y));
+
+        for (int i = 0; i < cells.Count; i++)
+        {
+            RectTransform rect = cells[i].Rect;
+            rect.DOKill();
+            rect.anchoredPosition = new Vector2(offsetX, rect.anchoredPosition.y);
+            rect.DOAnchorPosX(0f, duration).SetDelay(i * stagger).SetEase(Ease.OutCubic);
         }
     }
 }
