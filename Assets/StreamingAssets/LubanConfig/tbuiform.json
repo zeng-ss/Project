@@ -151,5 +151,14 @@
     "allowMultiInstance": false,
     "pauseCoveredUIForm": false,
     "mutex": true
+  },
+  {
+    "id": 11107,
+    "name": "CupUIForm",
+    "directoryName": "None",
+    "uIGroupName": "Dialog",
+    "allowMultiInstance": false,
+    "pauseCoveredUIForm": false,
+    "mutex": true
   }
 ]

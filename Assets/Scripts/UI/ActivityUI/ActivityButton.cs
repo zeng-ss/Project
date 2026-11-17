@@ -21,8 +21,7 @@ namespace CasualGame
 
         protected IHomeActivity Activity;
 
-        /// 入口骨架的 Addressables 地址
-        protected abstract string SpineAsset { get; }
+        protected string SpineAsset => Activity?.ActivityInfo?.SpinePath;
 
         /// 入口骨架要播的动画
         protected abstract string SpineAniName { get; }
@@ -79,8 +78,19 @@ namespace CasualGame
 
         private async UniTaskVoid LoadIconSpineAsync()
         {
-            var spineAsset = await GameRoot.Res.LoadAsset<SkeletonDataAsset>(SpineAsset);
-            if (spineAsset == null) Debug.LogError($"[ActivityButton] 入口骨架加载失败: {SpineAsset}");
+            string address = SpineAsset;
+            if (string.IsNullOrEmpty(address) || address == "-1")
+            {
+                Debug.LogError($"[ActivityButton] 活动 {Activity?.ActivityInfo?.Id} 没配入口 Spine");
+                return;
+            }
+
+            var spineAsset = await GameRoot.Res.LoadAsset<SkeletonDataAsset>(address);
+            if (spineAsset == null)
+            {
+                Debug.LogError($"[ActivityButton] 入口骨架加载失败: {address}");
+                return;
+            }
 
             // 骨架只初始化一次，之后刷新只换动画
             if (_spineReady)

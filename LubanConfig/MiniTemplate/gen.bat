@@ -3,7 +3,7 @@ set WORKSPACE=..
 set LUBAN_DLL=%WORKSPACE%\MiniTemplate\Luban\Luban.dll
 set CONF_ROOT=.
 
-rem Excel/WPS 打开表时会生成 ~$#xxx.xlsx 临时文件，Luban 扫到会报"文件被占用"，先清一遍
+rem Excel/WPS creates "~$xxx.xlsx" lock files; Luban would fail reading them.
 del /q "%~dp0Datas\~$*" 2>nul
 
 dotnet %LUBAN_DLL% ^
@@ -14,7 +14,7 @@ dotnet %LUBAN_DLL% ^
 
 if errorlevel 1 (
     echo.
-    echo [失败] 如果提示 "~$#xxx.xlsx is being used by another process"，请先关闭 Excel/WPS 再重跑。
+    echo [FAILED] If it says "~$#xxx.xlsx is being used by another process", close Excel/WPS and run again.
 )
 
 pause

@@ -36,7 +36,7 @@ namespace CasualGame
             if (login == null) return;
 
             bool claimed = _day <= login.ClaimedCount;
-            bool claimable = login.CanClaimToday && _day == login.NextDay;
+            bool claimable = login.CanClaimToday && _day == login.NextCanClaimDay;
 
             bool hasReward = RewardUtil.TryGetFirst(login.GetDayRewards(_day), out KeyValuePair<int, int> reward);
             countTxt.text = hasReward ? RewardUtil.Describe(reward.Key, reward.Value) : string.Empty;
@@ -66,7 +66,7 @@ namespace CasualGame
             sequence.Append(transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack));
 
             SevenDayLoginActivity login = ActivityManager.GetActivity<SevenDayLoginActivity>();
-            if (login.CanClaimToday && _day == login.NextDay)
+            if (login.CanClaimToday && _day == login.NextCanClaimDay)
             {
                 sequence.Append(transform.DOScale(1.05f, 0.8f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine));
             }

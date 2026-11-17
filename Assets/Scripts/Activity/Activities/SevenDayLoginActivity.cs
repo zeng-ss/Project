@@ -7,10 +7,10 @@ namespace Custom.Activity
 {
     public class SevenDayLoginActivityData : ActivityData
     {
-        /// <summary>已经领到第几天（0 表示一天都没领）。</summary>
+        /// 已经领到第几天
         public int ClaimedDays { get; set; }
 
-        /// <summary>上次领取日期（yyyyMMdd），同一天只能领一天。</summary>
+        /// 上次领取日期（yyyyMMdd），同一天只能领一天
         public int LastClaimDay { get; set; }
 
         public SevenDayLoginActivityData(int activityId) : base(activityId)
@@ -18,11 +18,6 @@ namespace Custom.Activity
         }
     }
 
-    /// <summary>
-    /// 七日登录：活动期内每天可领一天奖励，第 7 天是一组大奖。
-    /// 奖励来自 tbsevendaylogin.json（DRSevenDayLogin），同一天可以配多行。
-    /// 数据存 ActivityModel.ActivityData[102]（JSON），随 UserProxy 一起存档。
-    /// </summary>
     public class SevenDayLoginActivity : HomeActivity<SevenDayLoginActivityData>
     {
         public const int TotalDays = 7;
@@ -43,19 +38,18 @@ namespace Custom.Activity
 
         protected override SevenDayLoginActivityData CreateActivityData() => new((int)ActivityType.SevenDayLogin);
 
-        /// <summary>已经领到的天数。</summary>
+        /// 已经领到的天数
         public int ClaimedCount => Mathf.Clamp(Data.ClaimedDays, 0, TotalDays);
 
-        /// <summary>接下来能领的是第几天。</summary>
-        public int NextDay => Mathf.Min(ClaimedCount + 1, TotalDays);
+        /// 接下来能领的是第几天
+        public int NextCanClaimDay => Mathf.Min(ClaimedCount + 1, TotalDays);
 
-        /// <summary>七天全部领完。</summary>
+        /// 七天全部领完
         public bool AllClaimed => ClaimedCount >= TotalDays;
 
-        /// <summary>今天还能领（每天最多领一天）。</summary>
+        /// 今天还能领
         public bool CanClaimToday => !AllClaimed && Data.LastClaimDay != TodayKey();
 
-        /// <summary>还有奖励没领就亮红点。</summary>
         public override int RedPointCount() => CanClaimToday ? 1 : 0;
 
         public override void Initial()
@@ -101,7 +95,7 @@ namespace Custom.Activity
         {
             if (!CanClaimToday) return null;
 
-            Dictionary<int, int> rewards = GetDayRewards(NextDay);
+            Dictionary<int, int> rewards = GetDayRewards(NextCanClaimDay);
             RewardUtil.Grant(rewards);
 
             Data.ClaimedDays = ClaimedCount + 1;

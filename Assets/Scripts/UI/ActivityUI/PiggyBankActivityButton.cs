@@ -16,8 +16,6 @@ namespace CasualGame
         private SkeletonGraphic _goldFront;
         private bool _goldReady;
 
-        protected override string SpineAsset => "Spine_UI_Banner_PiggyBank_SkeletonData";
-
         protected override string SpineAniName
         {
             get

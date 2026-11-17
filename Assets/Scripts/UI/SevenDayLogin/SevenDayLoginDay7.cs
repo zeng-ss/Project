@@ -45,7 +45,7 @@ namespace CasualGame
 
             int total = SevenDayLoginActivity.TotalDays;
             bool claimed = total <= login.ClaimedCount;
-            _claimable = login.CanClaimToday && login.NextDay == total;
+            _claimable = login.CanClaimToday && login.NextCanClaimDay == total;
 
             dayTxt.text = "Day7";
             card.sprite = _day7Sprite ??= Resources.Load<Sprite>("Activity/seven_day7");

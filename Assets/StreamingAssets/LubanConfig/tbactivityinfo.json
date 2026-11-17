@@ -13,7 +13,7 @@
     "conditionType": 0,
     "duration": 168,
     "interval": 24,
-    "spinePath": "-1"
+    "spinePath": "Spine_UI_DailyQuest_SkeletonData"
   },
   {
     "id": 103,
@@ -21,7 +21,7 @@
     "conditionType": 0,
     "duration": 48,
     "interval": 24,
-    "spinePath": "-1"
+    "spinePath": "Spine_UI_CupEntrance_SkeletonData"
   },
   {
     "id": 104,
@@ -29,7 +29,7 @@
     "conditionType": 1,
     "duration": -1,
     "interval": -1,
-    "spinePath": "-1"
+    "spinePath": "Spine_UI_Banner_PiggyBank_SkeletonData"
   },
   {
     "id": 105,
@@ -37,6 +37,6 @@
     "conditionType": 0,
     "duration": 24,
     "interval": 0,
-    "spinePath": "-1"
+    "spinePath": "Spine_UI_RandomWheel_SkeletonData"
   }
 ]

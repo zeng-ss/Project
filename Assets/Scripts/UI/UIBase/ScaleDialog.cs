@@ -62,7 +62,7 @@ public abstract class ScaleDialog : UGuiForm
             if (_sequence != null && _sequence.IsActive()) _sequence.Kill();
             _sequence = DOTween.Sequence();
 
-            _sequence.Append(Panel.transform.DOScale(Vector3.one * 0.8f, CloseDuration).SetEase(Ease.Linear))
+            _sequence.Append(Panel.transform.DOScale(Vector3.one * 0.8f, CloseDuration).SetEase(Ease.InBack))
                 .Join(MCanvasGroup.DOFade(0f, CloseDuration).SetEase(Ease.OutCirc)).OnComplete(base.Close);
         }
         else

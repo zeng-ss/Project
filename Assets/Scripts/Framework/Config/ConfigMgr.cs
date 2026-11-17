@@ -35,6 +35,7 @@ namespace Framework
             Register<DRPiggyBank>("tbpiggybank", r => r.Id);
             Register<DRLuckyWheel>("tbluckywheel", r => r.Id);
             Register<DRSevenDayLogin>("tbsevendaylogin", r => r.Id);
+            Register<DRCupRank>("tbcuprank", r => r.Id);
             _loaded = true;
         }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -9,18 +10,13 @@ namespace CasualGame
 {
     public class RewardPreviewPanel : MonoBehaviour
     {
-        [Header("引用")] [SerializeField] private RectTransform panel;
-        [SerializeField] private RectTransform content;
-        [SerializeField] private RectTransform arrow;
+        [Header("引用")] [SerializeField] private RectTransform panel, content, arrow;
         [SerializeField] private GameObject itemTemplate;
         [SerializeField] private Button block;
         [SerializeField] private CanvasGroup canvasGroup;
         [SerializeField] private AttachParentPrefabPool pool;
 
-        [Header("尺寸")] [SerializeField] private float itemWidth = 110f;
-        [SerializeField] private float itemSpacing = 16f;
-        [SerializeField] private float paddingX = 28f;
-        [SerializeField] private float gap = 14f;
+        [Header("尺寸")] [SerializeField] private float itemWidth = 110f, itemSpacing = 16f, paddingX = 28f, gap = 14f;
 
         // Addressables 地址 = 预制体文件名
         private const string PrefabAddress = "RewardPreviewPanel";
@@ -35,8 +31,17 @@ namespace CasualGame
         {
             _atlas = new AtlasLoader();
             _panelHeight = panel.sizeDelta.y;
-            block.onClick.AddListener(Hide);
+            //block.onClick.AddListener(Hide);
             gameObject.SetActive(false);
+        }
+
+        private void Update()
+        {
+            if (Input.GetMouseButtonDown(0) || Input.GetAxis("Mouse ScrollWheel") > 0)
+            {
+                foreach (var item in _items) pool.DeSpawn(item);
+                Hide();
+            }
         }
 
         private void OnDestroy()
@@ -45,18 +50,18 @@ namespace CasualGame
             if (_instance == this) _instance = null;
         }
 
-        /// <summary>在 target（宝箱）上方弹出奖励预览。</summary>
         public static void Show(RectTransform target, IList<ItemData> rewards)
         {
             if (target == null || rewards == null || rewards.Count == 0) return;
 
             Canvas canvas = target.GetComponentInParent<Canvas>();
             if (canvas == null) return;
-
             ShowAsync(target, rewards, canvas).Forget();
         }
 
-        public void Hide()
+        public static void HideCurrent() => _instance?.Hide();
+
+        private void Hide()
         {
             if (!gameObject.activeSelf) return;
 

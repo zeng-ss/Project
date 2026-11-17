@@ -11,14 +11,21 @@ namespace Custom.Activity
     public static class ActivityHelper
     {
         /// <summary>
-        /// 程序元年开启时间戳：2025-08-01 00:00:00 UTC（Unix 秒）
+        /// 程序元年开启时间：2025-08-01 00:00 本地时间。
+        /// 用本地 0 点是为了让按天/按周期切换的活动（Cup 3 天一轮）都在凌晨开启。
         /// </summary>
-        private static readonly long EpochStartTimestamp = 1754006400;
+        private static readonly long EpochStartTimestamp =
+            new DateTimeOffset(new DateTime(2025, 8, 1, 0, 0, 0, DateTimeKind.Local)).ToUnixTimeSeconds();
 
         private static long GetCurrentTimestamp()
         {
-            return GameManager.Instance.GetTimeStampOfSeconds();
+            // GameManager 的服务器时间可能还没初始化（为 0），这时用本机真实时间兜底
+            long timestamp = GameManager.Instance != null ? GameManager.Instance.GetTimeStampOfSeconds() : 0;
+            return timestamp > 0 ? timestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds();
         }
+
+        /// <summary>当前 Unix 秒，统一走这里避免服务器时间未初始化时算出天文数字。</summary>
+        public static long NowSeconds => GetCurrentTimestamp();
 
         private static bool CheckLevelCondition(this DRActivityInfo dRActivityInfo, int currentLevel)
         {

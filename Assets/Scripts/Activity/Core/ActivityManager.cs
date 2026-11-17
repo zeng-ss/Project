@@ -27,8 +27,7 @@ namespace Custom.Activity
 
         private Dictionary<Type, IActivity> _activities = new();
         private float _updatePerSecond = 0;
-        public Framework.ConfigTable<DRActivityInfo> tableActivityInfo;
-        public bool isInited = false;
+        public Framework.ConfigTable<DRActivityInfo> TableActivityInfo { get; set; }
 
         private void Awake()
         {
@@ -71,11 +70,12 @@ namespace Custom.Activity
         /// </summary>
         public void Initialize()
         {
-            tableActivityInfo = Framework.GameRoot.Config.GetTable<DRActivityInfo>();
+            TableActivityInfo = Framework.GameRoot.Config.GetTable<DRActivityInfo>();
             RegisterActivity(new HomePanelActivity());
             RegisterActivity(new SevenDayLoginActivity());
             RegisterActivity(new PiggyBankActivity());
             RegisterActivity(new LuckyWheelActivity());
+            RegisterActivity(new CupActivity());
 
 #if UNITY_EDITOR
             var checkActivityTypes = System.Reflection.Assembly.GetExecutingAssembly()
@@ -96,7 +96,6 @@ namespace Custom.Activity
 #endif
 
             InitializeActivities();
-            isInited = true;
         }
 
         /// <summary>

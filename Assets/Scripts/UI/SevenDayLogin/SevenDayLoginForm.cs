@@ -122,7 +122,7 @@ namespace CasualGame
             descTxt.text = Login.AllClaimed
                 ? "All 7 days claimed. Thanks for playing!"
                 : canClaim
-                    ? $"Day {Login.NextDay} reward is ready!"
+                    ? $"Day {Login.NextCanClaimDay} reward is ready!"
                     : "Already claimed today. Come back tomorrow!";
         }
 

@@ -100,6 +100,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2873e0a62e7c2748a4594993ab64557
+    m_Address: CupRankCell
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2ea4c9bcfca9d3448385d36c6e15e75
+    m_Address: CupUIForm#11107
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dd941ab5204064b2187982c52245e9e2
     m_Address: TopcoverForm#10003
     m_ReadOnly: 0

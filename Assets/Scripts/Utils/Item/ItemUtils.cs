@@ -39,17 +39,11 @@ namespace CasualGame
         /// </summary>
         private static string GetDurationTxt(int num)
         {
-            var durationMin = num / 60;
-            int hour = durationMin / 60;
-            int min = durationMin % 60;
+            int hour = num / 60;
+            int min = num % 60;
             if (hour > 0)
             {
-                if (min > 0)
-                {
-                    return $"{hour}h{min}m";
-                }
-
-                return $"{hour}h";
+                return min > 0 ? $"{hour}h{min}m" : $"{hour}h";
             }
 
             return $"{min}m";

@@ -113,13 +113,9 @@ namespace Custom.Activity
         /// 获取活动信息
         /// </summary>
         /// <returns>活动信息</returns>
-        public DRActivityInfo GetActivityInfo()
+        private DRActivityInfo GetActivityInfo()
         {
-            if (_activityInfo == null)
-            {
-                _activityInfo = ActivityManager.Instance.tableActivityInfo.GetDataById(Data.activityId);
-            }
-
+            _activityInfo ??= ActivityManager.Instance.TableActivityInfo.GetDataById(Data.activityId);
             return _activityInfo;
         }
 
@@ -245,7 +241,7 @@ namespace Custom.Activity
         {
             long nextStart = GetNextStartTimestamp();
             string text = "";
-            int remainTime = (int)nextStart - GameManager.Instance.GetTimeStampOfSeconds();
+            int remainTime = (int)(nextStart - ActivityHelper.NowSeconds);
             if (remainTime < 24 * 60 * 60)
                 text = TimeUtils.TimeFormat(remainTime, TimeFormatType.HH_MM, "{0}H{1}M", true, false);
             else

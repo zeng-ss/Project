@@ -89,6 +89,7 @@ namespace CasualGame
                 SevenDayLoginActivity => go.AddComponent<SevenDayLoginActivityButton>(),
                 PiggyBankActivity => go.AddComponent<PiggyBankActivityButton>(),
                 LuckyWheelActivity => go.AddComponent<LuckyWheelActivityButton>(),
+                CupActivity => go.AddComponent<CupRankActivityButton>(),
                 _ => go.AddComponent<ActivityButton>(),
             };
         }
