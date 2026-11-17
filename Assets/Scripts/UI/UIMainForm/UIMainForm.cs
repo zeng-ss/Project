@@ -71,5 +71,28 @@ namespace CasualGame
             @params.AddValue("FromHome", true);
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.SettingDialog, @params);
         }
+
+        /*
+        #region Test
+
+        protected override void OnUpdate(float elapseSeconds, float realElapseSeconds)
+        {
+            base.OnUpdate(elapseSeconds, realElapseSeconds);
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+                var list = new List<ItemData>
+                {
+                    new ItemData((int)ItemType.Coin, 100),
+                    new ItemData((int)ItemType.Shuffle, 2),
+                    new ItemData((int)ItemType.ExpandRoad, 3),
+                    new ItemData((int)ItemType.Undo, 4)
+                };
+                GameObject.Find("SpineT").GetComponent<RewardCell>().SetMultipleData(list, 2);
+                GameObject.Find("IconT").GetComponent<RewardCell>().SetData(list[1], new AtlasLoader());
+            }
+        }
+
+        #endregion
+    */
     }
 }

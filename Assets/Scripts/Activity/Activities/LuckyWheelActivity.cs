@@ -108,26 +108,22 @@ namespace Custom.Activity
             return true;
         }
 
-        /// <summary>发奖：金币直接加，无限体力按时长叠加。</summary>
-        public void GrantReward(DRLuckyWheel reward)
-        {
-            if (reward.IsInfiniteEnergy)
-            {
-                EnergyManager.AddUnlimitedMinutes(reward.EnergyMinutes);
-                return;
-            }
+        /// <summary>发奖：一个扇区可能配多个奖励，全部发。</summary>
+        public void GrantReward(DRLuckyWheel reward) => RewardUtil.Grant(reward.RewardMap);
 
-            ProxyManager.UserProxy.AddItem(reward.ItemType, reward.Count);
-            ProxyManager.UserProxy.NotifyCurrency(reward.ItemType);
-        }
-
-        /// <summary>奖励文案，例：100 Coins / 15min Unlimited Energy。</summary>
+        /// <summary>扇区角标文案，多奖励时补一个 +N。</summary>
         public static string DescribeReward(DRLuckyWheel reward)
         {
-            if (reward.IsInfiniteEnergy) return $"{reward.EnergyMinutes}min Unlimited Energy";
-            return reward.ItemType == (int)ItemType.Coin
-                ? $"{reward.Count} Coins"
-                : $"{reward.Count} x {(ItemType)reward.ItemType}";
+            var map = reward.RewardMap;
+            if (map == null || map.Count == 0) return string.Empty;
+
+            foreach (var pair in map)
+            {
+                string text = RewardUtil.Describe(pair.Key, pair.Value);
+                return map.Count > 1 ? $"{text} +{map.Count - 1}" : text;
+            }
+
+            return string.Empty;
         }
 
         private void ResetIfNewDay()

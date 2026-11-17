@@ -1,14 +1,14 @@
 [
   {
-    "id": 1,
-    "coinNum": 3000,
-    "productId": "piggy_3000",
-    "sortOrder": 1
+    "Id": 1,
+    "CoinNum": 3000,
+    "ProductId": "piggy_3000",
+    "SortOrder": 1
   },
   {
-    "id": 2,
-    "coinNum": 4000,
-    "productId": "piggy_4000",
-    "sortOrder": 2
+    "Id": 2,
+    "CoinNum": 4000,
+    "ProductId": "piggy_4000",
+    "SortOrder": 2
   }
 ]

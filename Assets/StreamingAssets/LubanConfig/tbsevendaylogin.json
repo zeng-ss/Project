@@ -1,101 +1,88 @@
 [
   {
-    "id": 1,
-    "day": 1,
-    "itemType": 2,
-    "count": 200,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 1
+    "Id": 1,
+    "Day": 1,
+    "RewardMap": [
+      [
+        2,
+        200
+      ]
+    ]
   },
   {
-    "id": 2,
-    "day": 2,
-    "itemType": 3,
-    "count": 1,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 2
+    "Id": 2,
+    "Day": 2,
+    "RewardMap": [
+      [
+        3,
+        1
+      ]
+    ]
   },
   {
-    "id": 3,
-    "day": 3,
-    "itemType": 4,
-    "count": 1,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 3
+    "Id": 3,
+    "Day": 3,
+    "RewardMap": [
+      [
+        4,
+        1
+      ]
+    ]
   },
   {
-    "id": 4,
-    "day": 4,
-    "itemType": 2,
-    "count": 500,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 4
+    "Id": 4,
+    "Day": 4,
+    "RewardMap": [
+      [
+        2,
+        500
+      ]
+    ]
   },
   {
-    "id": 5,
-    "day": 5,
-    "itemType": 5,
-    "count": 1,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 5
+    "Id": 5,
+    "Day": 5,
+    "RewardMap": [
+      [
+        5,
+        1
+      ]
+    ]
   },
   {
-    "id": 6,
-    "day": 6,
-    "itemType": 1,
-    "count": 0,
-    "isInfiniteEnergy": true,
-    "energyMinutes": 30,
-    "sortOrder": 6
+    "Id": 6,
+    "Day": 6,
+    "RewardMap": [
+      [
+        1,
+        30
+      ]
+    ]
   },
   {
-    "id": 7,
-    "day": 7,
-    "itemType": 2,
-    "count": 1000,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 7
-  },
-  {
-    "id": 8,
-    "day": 7,
-    "itemType": 3,
-    "count": 3,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 8
-  },
-  {
-    "id": 9,
-    "day": 7,
-    "itemType": 4,
-    "count": 3,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 9
-  },
-  {
-    "id": 10,
-    "day": 7,
-    "itemType": 5,
-    "count": 3,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "sortOrder": 10
-  },
-  {
-    "id": 11,
-    "day": 7,
-    "itemType": 1,
-    "count": 0,
-    "isInfiniteEnergy": true,
-    "energyMinutes": 60,
-    "sortOrder": 11
+    "Id": 7,
+    "Day": 7,
+    "RewardMap": [
+      [
+        2,
+        1000
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        1,
+        30
+      ]
+    ]
   }
 ]

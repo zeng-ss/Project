@@ -22,7 +22,8 @@ public abstract class ScaleDialog : UGuiForm
     {
     }
 
-    private const float Duration = 0.5f;
+    private const float OpenDuration = 0.4f;
+    private const float CloseDuration = 0.2f;
 
     protected override void OnOpen(object userData)
     {
@@ -33,11 +34,11 @@ public abstract class ScaleDialog : UGuiForm
         {
             if (_sequence != null && _sequence.IsActive()) _sequence.Kill();
             _sequence = DOTween.Sequence();
-            MCanvasGroup.alpha = 0.6f;
+            MCanvasGroup.alpha = 0f;
 
-            Panel.transform.localScale = Vector3.one * 0.3f;
-            _sequence.Append(Panel.transform.DOScale(Vector3.one, Duration).SetEase(Ease.OutBack))
-                .Join(MCanvasGroup.DOFade(1f, Duration).OnComplete(OnCompleteScale));
+            Panel.transform.localScale = Vector3.one * 0.5f;
+            _sequence.Append(Panel.transform.DOScale(Vector3.one, OpenDuration).SetEase(Ease.OutBack))
+                .Join(MCanvasGroup.DOFade(1f, OpenDuration).OnComplete(OnCompleteScale));
         }
         else
         {
@@ -61,8 +62,8 @@ public abstract class ScaleDialog : UGuiForm
             if (_sequence != null && _sequence.IsActive()) _sequence.Kill();
             _sequence = DOTween.Sequence();
 
-            _sequence.Append(Panel.transform.DOScale(Vector3.zero, Duration).SetEase(Ease.InBack))
-                .Join(MCanvasGroup.DOFade(0f, Duration).SetEase(Ease.Linear)).OnComplete(base.Close);
+            _sequence.Append(Panel.transform.DOScale(Vector3.one * 0.8f, CloseDuration).SetEase(Ease.Linear))
+                .Join(MCanvasGroup.DOFade(0f, CloseDuration).SetEase(Ease.OutCirc)).OnComplete(base.Close);
         }
         else
         {

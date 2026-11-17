@@ -105,19 +105,24 @@ namespace CasualGame
                 _rewardLabels.Add(countRect);
 
                 DRLuckyWheel reward = _rewards[i];
-                item.Find("Icon").GetComponent<Image>().sprite = LoadRewardSprite(reward);
-                countRect.GetComponent<TextMeshProUGUI>().text = RewardText(reward);
+                LoadRewardSprite(item.Find("Icon").GetComponent<Image>(), reward);
+                countRect.GetComponent<TextMeshProUGUI>().text = LuckyWheelActivity.DescribeReward(reward);
             }
         }
 
-        private static Sprite LoadRewardSprite(DRLuckyWheel reward)
+        /// <summary>扇区取第一个奖励做图标：体力用闪电，其它（金币/道具）走 Item 图集。</summary>
+        private void LoadRewardSprite(Image image, DRLuckyWheel reward)
         {
-            string spriteName = reward.IsInfiniteEnergy ? "lucky_energy" : "lucky_coin";
-            return Resources.Load<Sprite>("Activity/" + spriteName);
-        }
+            if (!RewardUtil.TryGetFirst(reward.RewardMap, out KeyValuePair<int, int> first)) return;
 
-        private static string RewardText(DRLuckyWheel reward) =>
-            reward.IsInfiniteEnergy ? $"{reward.EnergyMinutes}m" : reward.Count.ToString();
+            if (first.Key == (int)ItemType.Energy)
+            {
+                image.sprite = Resources.Load<Sprite>("Activity/lucky_energy");
+                return;
+            }
+
+            AtlasLoader.LoadSprite(image, new ItemData(first.Key, first.Value).GetSpritePath());
+        }
 
         private void OnClickSpin()
         {
@@ -161,12 +166,14 @@ namespace CasualGame
         {
             Wheel.GrantReward(reward);
 
-            if (!reward.IsInfiniteEnergy)
+            foreach (var item in reward.RewardMap)
             {
+                if (item.Key == (int)ItemType.Energy) continue;
+
                 EffectManager.PlayFlyEffect(
-                    new ItemData(reward.ItemType, reward.Count),
+                    new ItemData(item.Key, item.Value),
                     spinRoot.position,
-                    EffectManager.GetFlyEndPosition(reward.ItemType));
+                    EffectManager.GetFlyEndPosition(item.Key));
             }
 
             resultTxt.text = $"+{LuckyWheelActivity.DescribeReward(reward)}";

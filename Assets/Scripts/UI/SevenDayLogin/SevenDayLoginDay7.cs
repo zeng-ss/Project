@@ -28,7 +28,6 @@ namespace CasualGame
             // 上次显示的奖励，没变就不重复加载图标
             public int itemType = int.MinValue;
             public int itemCount;
-            public bool infiniteEnergy;
         }
 
         private readonly List<RewardView> _rewards = new();
@@ -74,21 +73,22 @@ namespace CasualGame
         }
 
         /// <summary>数量不够才补建，多余的隐藏，永远不销毁。</summary>
-        private void RefreshRewards(List<DRSevenDayLogin> rewards)
+        private void RefreshRewards(Dictionary<int, int> rewards)
         {
-            while (_rewards.Count < rewards.Count) _rewards.Add(CreateRewardView());
+            var list = new List<KeyValuePair<int, int>>(rewards);
+            while (_rewards.Count < list.Count) _rewards.Add(CreateRewardView());
 
             for (int i = 0; i < _rewards.Count; i++)
             {
                 RewardView view = _rewards[i];
-                bool used = i < rewards.Count;
+                bool used = i < list.Count;
                 view.go.SetActive(used);
                 if (!used) continue;
 
-                DRSevenDayLogin reward = rewards[i];
-                view.rect.anchoredPosition = new Vector2((i - (rewards.Count - 1) * 0.5f) * RewardStep, 0f);
-                view.count.text = SevenDayLoginActivity.Describe(reward);
-                RefreshIcon(view, reward);
+                KeyValuePair<int, int> reward = list[i];
+                view.rect.anchoredPosition = new Vector2((i - (list.Count - 1) * 0.5f) * RewardStep, 0f);
+                view.count.text = RewardUtil.Describe(reward.Key, reward.Value);
+                RefreshIcon(view, reward.Key, reward.Value);
             }
         }
 
@@ -107,23 +107,20 @@ namespace CasualGame
             };
         }
 
-        private void RefreshIcon(RewardView view, DRSevenDayLogin reward)
+        private void RefreshIcon(RewardView view, int itemType, int count)
         {
-            if (view.itemType == reward.ItemType
-                && view.itemCount == reward.Count
-                && view.infiniteEnergy == reward.IsInfiniteEnergy) return;
+            if (view.itemType == itemType && view.itemCount == count) return;
 
-            view.itemType = reward.ItemType;
-            view.itemCount = reward.Count;
-            view.infiniteEnergy = reward.IsInfiniteEnergy;
+            view.itemType = itemType;
+            view.itemCount = count;
 
-            if (reward.IsInfiniteEnergy)
+            if (itemType == (int)ItemType.Energy)
             {
                 view.icon.sprite = Resources.Load<Sprite>("Activity/lucky_energy");
                 return;
             }
 
-            _atlas.LoadSprite(view.icon, new ItemData(reward.ItemType, reward.Count).GetSpritePath());
+            _atlas.LoadSprite(view.icon, new ItemData(itemType, count).GetSpritePath());
         }
 
         private void OnDisable() => _tween?.Kill();

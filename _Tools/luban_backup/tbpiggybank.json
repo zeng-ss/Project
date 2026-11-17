@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "coinNum": 3000,
+    "productId": "piggy_3000",
+    "sortOrder": 1
+  },
+  {
+    "id": 2,
+    "coinNum": 4000,
+    "productId": "piggy_4000",
+    "sortOrder": 2
+  }
+]

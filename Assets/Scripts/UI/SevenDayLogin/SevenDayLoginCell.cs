@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Custom.Activity;
 using DG.Tweening;
 using TMPro;
@@ -21,7 +22,6 @@ namespace CasualGame
         // 上次显示的奖励，没变就不重复加载图标
         private int _lastItemType = int.MinValue;
         private int _lastCount;
-        private bool _lastInfinite;
 
         public void Setup(int day, AtlasLoader atlas)
         {
@@ -38,10 +38,9 @@ namespace CasualGame
             bool claimed = _day <= login.ClaimedCount;
             bool claimable = login.CanClaimToday && _day == login.NextDay;
 
-            var rewards = login.GetDayRewards(_day);
-            DRSevenDayLogin reward = rewards.Count > 0 ? rewards[0] : null;
-            countTxt.text = reward != null ? SevenDayLoginActivity.Describe(reward) : string.Empty;
-            LoadIcon(reward);
+            bool hasReward = RewardUtil.TryGetFirst(login.GetDayRewards(_day), out KeyValuePair<int, int> reward);
+            countTxt.text = hasReward ? RewardUtil.Describe(reward.Key, reward.Value) : string.Empty;
+            LoadIcon(hasReward, reward.Key, reward.Value);
 
             check.SetActive(claimed);
             card.sprite = claimable
@@ -75,29 +74,27 @@ namespace CasualGame
             _tween = sequence;
         }
 
-        private void LoadIcon(DRSevenDayLogin reward)
+        private void LoadIcon(bool hasReward, int itemType, int count)
         {
-            if (reward == null)
+            if (!hasReward)
             {
                 if (icon.enabled) icon.enabled = false;
                 return;
             }
 
-            if (_lastItemType == reward.ItemType && _lastCount == reward.Count &&
-                _lastInfinite == reward.IsInfiniteEnergy) return;
+            if (_lastItemType == itemType && _lastCount == count) return;
 
-            _lastItemType = reward.ItemType;
-            _lastCount = reward.Count;
-            _lastInfinite = reward.IsInfiniteEnergy;
+            _lastItemType = itemType;
+            _lastCount = count;
 
             icon.enabled = true;
-            if (reward.IsInfiniteEnergy)
+            if (itemType == (int)ItemType.Energy)
             {
                 icon.sprite = Resources.Load<Sprite>("Activity/lucky_energy");
                 return;
             }
 
-            _atlas.LoadSprite(icon, new ItemData(reward.ItemType, reward.Count).GetSpritePath());
+            _atlas.LoadSprite(icon, new ItemData(itemType, count).GetSpritePath());
         }
 
         private void OnDisable() => _tween?.Kill();

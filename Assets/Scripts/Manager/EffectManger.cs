@@ -158,7 +158,7 @@ public static class EffectManager
         for (int i = 0; i < effectCount; i++)
         {
             int currentIndex = i;
-            EffectPool effectCell = await PrefabPool.Instance.Spawn<EffectPool>(31005, default);
+            EffectPool effectCell = await PrefabPool.Instance.Spawn<EffectPool>(31005, CancellationToken.None);
             if (effectCell == null)
             {
                 Debug.LogError($"[EffectManager] 第{currentIndex}个特效对象创建失败");
@@ -192,10 +192,7 @@ public static class EffectManager
                         .Append(effT.DOScale(0.8f, 0.2f).SetEase(Ease.OutBack, 10f))
                         .Join(effT.DOLocalMove(randomStartPos + new Vector2(0, flyParams.Radius * 0.3f), 0.1f).SetEase(Ease.InSine))
                         .Append(effT.DOLocalMove(randomStartPos - new Vector2(0, flyParams.Radius * 1.3f), 0.4f).SetEase(Ease.OutSine))
-                        .AppendCallback(() =>
-                        {
-                            effectCell.PlayTrailParticle();
-                        })
+                        .AppendCallback(effectCell.PlayTrailParticle)
                         .Append(effT.DOLocalMove(uiEndPos, 0.3f).SetEase(Ease.InSine))
                         .AppendCallback(() =>
                         {
@@ -204,7 +201,7 @@ public static class EffectManager
                             if (currentIndex == 0)
                             {
                                 flyParams.OnFirstCompleted?.Invoke();
-                                LogHandler.Info("[EffectManager] 第一个特效完成回调已执行");
+                                //LogHandler.Info("[EffectManager] 第一个特效完成回调已执行");
                             }
                         })
                         .Join(effT.DOScale(new Vector3(0.6f, 0.6f, 0.6f), 0.3f).SetEase(Ease.InSine))
@@ -226,10 +223,7 @@ public static class EffectManager
                         .AppendInterval(0.05f)
                         .Append(effT.DOLocalMove(randomStartPos + Vector2.down * 50f, 0.3f).SetEase(Ease.OutSine))
                         .Append(effT.DOLocalMove(endPos, 0.5f).SetEase(Ease.InSine))
-                        .AppendCallback(() =>
-                        {
-                            effectCell.PlayBaoParticle();
-                        })
+                        .AppendCallback(effectCell.PlayBaoParticle)
                         .AppendInterval(0.2f);
 
                     effectSequence.OnComplete(() =>
@@ -239,7 +233,7 @@ public static class EffectManager
                         if (currentIndex == 0)
                         {
                             flyParams.OnFirstCompleted?.Invoke();
-                            LogHandler.Info("[EffectManager] 第一个特效完成回调已执行");
+                            //LogHandler.Info("[EffectManager] 第一个特效完成回调已执行");
                         }
                     });
                     break;

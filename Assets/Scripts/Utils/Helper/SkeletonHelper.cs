@@ -9,7 +9,7 @@ namespace CasualGame
     public static class SkeletonHelper
     {
         /// <summary>图集材质 → 转成 UI 用的运行时副本，避免每次刷新都新建。</summary>
-        private static readonly Dictionary<Material, Material> _uiMaterials = new();
+        private static readonly Dictionary<Material, Material> UIMaterials = new();
 
         private const string GraphicShaderName = "Spine/SkeletonGraphic";
 
@@ -75,13 +75,10 @@ namespace CasualGame
             TrackEntry entry = graphic.AnimationState.SetAnimation(0, firstAnim, false);
 
             // 2. 绑定完成回调
-            if (onFirstAnimComplete != null)
-            {
-                // 注意：使用 Lambda 表达式会导致闭包。
-                // 动画完整播完一次会自动解绑，一般情况下没问题。
-                // 若遇到特殊重复触发问题，可改为独立的方法并在触发后手动 -=。
-                entry.Complete += (t) => { onFirstAnimComplete.Invoke(); };
-            }
+            // 注意：使用 Lambda 表达式会导致闭包。
+            // 动画完整播完一次会自动解绑，一般情况下没问题。
+            // 若遇到特殊重复触发问题，可改为独立的方法并在触发后手动 -=。
+            entry.Complete += _ => onFirstAnimComplete?.Invoke();
 
             // 3. 排队播放循环动画
             graphic.AnimationState.AddAnimation(0, loopAnim, true, 0f);
@@ -117,7 +114,7 @@ namespace CasualGame
         {
             if (source.shader.name == GraphicShaderName) return source;
 
-            if (_uiMaterials.TryGetValue(source, out Material cached) && cached != null) return cached;
+            if (UIMaterials.TryGetValue(source, out Material cached) && cached != null) return cached;
 
             Shader shader = Shader.Find(GraphicShaderName);
             if (shader == null) return source;
@@ -126,7 +123,7 @@ namespace CasualGame
             if (uiMaterial.HasProperty("_StraightAlphaInput")) uiMaterial.SetFloat("_StraightAlphaInput", 1f);
             uiMaterial.EnableKeyword("_STRAIGHT_ALPHA_INPUT");
 
-            _uiMaterials[source] = uiMaterial;
+            UIMaterials[source] = uiMaterial;
             return uiMaterial;
         }
     }

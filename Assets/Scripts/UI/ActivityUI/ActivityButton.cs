@@ -31,8 +31,6 @@ namespace CasualGame
         protected abstract float Scale { get; }
 
         private Tween _badgeTween;
-        private SkeletonDataAsset _spine;
-        private bool _spineLoading;
         private bool _spineReady;
 
         protected void Awake()
@@ -66,37 +64,25 @@ namespace CasualGame
 
             LockMask.SetActive(locked);
             if (locked) LockLvTxt.text = $"Lv.{unlockLv}";
-            RefreshIcon();
+            LoadIconSpineAsync().Forget();
             PlayIdle();
         }
-
-        /// 每个活动用自己的入口骨架，所以按地址加载后再播动画
-        private void RefreshIcon() => LoadIconSpineAsync().Forget();
 
         protected virtual void OnIconSpineReady()
         {
         }
 
-        /// <summary>骨架已经初始化过，之后刷新只切动画时调用。</summary>
+        /// 每个活动用自己的入口骨架，所以按地址加载后再播动画
         protected virtual void OnIconSpineRefreshed()
         {
         }
 
         private async UniTaskVoid LoadIconSpineAsync()
         {
-            if (_spine == null)
-            {
-                if (_spineLoading) return;
+            var spineAsset = await GameRoot.Res.LoadAsset<SkeletonDataAsset>(SpineAsset);
+            if (spineAsset == null) Debug.LogError($"[ActivityButton] 入口骨架加载失败: {SpineAsset}");
 
-                _spineLoading = true;
-                _spine = await GameRoot.Res.LoadAsset<SkeletonDataAsset>(SpineAsset);
-                if (_spine == null) Debug.LogError($"[ActivityButton] 入口骨架加载失败: {SpineAsset}");
-                _spineLoading = false;
-            }
-
-            if (_spine == null) return;
-
-            // 骨架只初始化一次，之后刷新只换动画（存钱罐空/满这种）
+            // 骨架只初始化一次，之后刷新只换动画
             if (_spineReady)
             {
                 SkeletonHelper.PlayAnimation(IconSpine, SpineAniName);
@@ -105,7 +91,7 @@ namespace CasualGame
             }
 
             _spineReady = true;
-            IconSpine.skeletonDataAsset = _spine;
+            IconSpine.skeletonDataAsset = spineAsset;
             SkeletonHelper.SetupSkeleton(IconSpine, SpineAniName);
             IconSpine.transform.localScale = Vector3.one * Scale;
             NameTxt.alpha = 0;

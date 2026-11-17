@@ -1,66 +1,82 @@
 [
   {
-    "id": 1,
-    "itemType": 2,
-    "count": 100,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "weight": 40
+    "Id": 1,
+    "Weight": 30,
+    "RewardMap": [
+      [
+        2,
+        100
+      ]
+    ]
   },
   {
-    "id": 2,
-    "itemType": 1,
-    "count": 0,
-    "isInfiniteEnergy": true,
-    "energyMinutes": 15,
-    "weight": 18
+    "Id": 2,
+    "Weight": 12,
+    "RewardMap": [
+      [
+        1,
+        30
+      ]
+    ]
   },
   {
-    "id": 3,
-    "itemType": 2,
-    "count": 250,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "weight": 25
+    "Id": 3,
+    "Weight": 22,
+    "RewardMap": [
+      [
+        2,
+        250
+      ]
+    ]
   },
   {
-    "id": 4,
-    "itemType": 2,
-    "count": 50,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "weight": 45
+    "Id": 4,
+    "Weight": 12,
+    "RewardMap": [
+      [
+        3,
+        1
+      ]
+    ]
   },
   {
-    "id": 5,
-    "itemType": 1,
-    "count": 0,
-    "isInfiniteEnergy": true,
-    "energyMinutes": 30,
-    "weight": 10
+    "Id": 5,
+    "Weight": 10,
+    "RewardMap": [
+      [
+        4,
+        1
+      ]
+    ]
   },
   {
-    "id": 6,
-    "itemType": 2,
-    "count": 400,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "weight": 18
+    "Id": 6,
+    "Weight": 12,
+    "RewardMap": [
+      [
+        2,
+        400
+      ]
+    ]
   },
   {
-    "id": 7,
-    "itemType": 2,
-    "count": 150,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "weight": 30
+    "Id": 7,
+    "Weight": 8,
+    "RewardMap": [
+      [
+        5,
+        1
+      ]
+    ]
   },
   {
-    "id": 8,
-    "itemType": 2,
-    "count": 1000,
-    "isInfiniteEnergy": false,
-    "energyMinutes": 0,
-    "weight": 6
+    "Id": 8,
+    "Weight": 4,
+    "RewardMap": [
+      [
+        2,
+        1000
+      ]
+    ]
   }
 ]

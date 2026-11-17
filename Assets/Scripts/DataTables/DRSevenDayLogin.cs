@@ -3,27 +3,22 @@
 // 数据来源：Assets/StreamingAssets/LubanConfig/tbsevendaylogin.json
 //------------------------------------------------------------
 
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
 namespace CasualGame
 {
-    /// <summary>七日登录某一天的奖励；同一天可以配多行，界面会把它们并排显示。</summary>
     public class DRSevenDayLogin
     {
         public int Id { get; set; }
 
-        /// <summary>第几天（1-7）。</summary>
         public int Day { get; set; }
 
-        /// <summary>物品类型，见 <see cref="ItemType"/>。</summary>
-        public int ItemType { get; set; }
-
-        public int Count { get; set; }
-
-        /// <summary>是否为无限体力奖励（此时 count 不生效）。</summary>
-        public bool IsInfiniteEnergy { get; set; }
-
-        /// <summary>无限体力的时长（分钟）。</summary>
-        public int EnergyMinutes { get; set; }
-
-        public int SortOrder { get; set; }
+        /// <summary>
+        /// 奖励字典：物品类型 → 数量。类型 1 是体力，数量就是分钟数（无限体力），不需要额外字段。
+        /// Luban 的 map 生成成 [[类型,数量],...]，用转换器读成字典。
+        /// </summary>
+        [JsonConverter(typeof(ArrayToDictionaryConverter<int, int>))]
+        public Dictionary<int, int> RewardMap { get; set; } = new();
     }
 }

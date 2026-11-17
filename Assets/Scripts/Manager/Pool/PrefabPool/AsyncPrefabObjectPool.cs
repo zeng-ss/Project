@@ -46,7 +46,7 @@ namespace CasualGame
                     return null;
                 }
 
-                _residentCount = _baseUnitObject.PoolCount;
+                _residentCount = _baseUnitObject.poolCount;
                 LogHandler.Info($"PrefabPool: pool_{assetId} 资源加载完成", LogColor.Pink);
             }
 

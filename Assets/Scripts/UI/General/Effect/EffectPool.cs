@@ -29,13 +29,6 @@ namespace CasualGame
             m_icon.GetComponent<RectTransform>().sizeDelta = new Vector2(size, size);
         }
 
-        public void Play()
-        {
-            var self = GetComponent<ParticleSystem>();
-            if (self != null)
-                self.Play();
-        }
-
         public void SetData(ItemData itemData)
         {
             _itemData = itemData;

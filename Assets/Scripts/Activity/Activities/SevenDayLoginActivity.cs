@@ -80,57 +80,34 @@ namespace Custom.Activity
             UIMgr.Instance.OpenUIForm(UIFormType.SevenDayLoginForm);
         }
 
-        /// <summary>某一天的全部奖励，按 sortOrder 排。</summary>
-        public List<DRSevenDayLogin> GetDayRewards(int day)
+        /// <summary>某一天的全部奖励，同一天多行会合并成一个字典。</summary>
+        public Dictionary<int, int> GetDayRewards(int day)
         {
-            var rewards = new List<DRSevenDayLogin>();
+            var rewards = new Dictionary<int, int>();
             ConfigTable<DRSevenDayLogin> table = GameRoot.Config.GetTable<DRSevenDayLogin>();
             if (table == null) return rewards;
 
             foreach (var row in table.GetAllDataRows())
             {
-                if (row.Day == day) rewards.Add(row);
+                if (row.Day != day) continue;
+                foreach (var reward in row.RewardMap) rewards[reward.Key] = reward.Value;
             }
 
-            rewards.Sort((a, b) => a.SortOrder.CompareTo(b.SortOrder));
             return rewards;
         }
 
         /// <summary>领今天的奖励，领不到返回 null。</summary>
-        public List<DRSevenDayLogin> Claim()
+        public Dictionary<int, int> Claim()
         {
             if (!CanClaimToday) return null;
 
-            List<DRSevenDayLogin> rewards = GetDayRewards(NextDay);
-            Grant(rewards);
+            Dictionary<int, int> rewards = GetDayRewards(NextDay);
+            RewardUtil.Grant(rewards);
 
             Data.ClaimedDays = ClaimedCount + 1;
             Data.LastClaimDay = TodayKey();
             SaveImmediately();
             return rewards;
-        }
-
-        /// <summary>发奖：金币/道具进背包，无限体力按时长叠加。</summary>
-        public static void Grant(IEnumerable<DRSevenDayLogin> rewards)
-        {
-            foreach (var reward in rewards)
-            {
-                if (reward.IsInfiniteEnergy)
-                {
-                    EnergyManager.AddUnlimitedMinutes(reward.EnergyMinutes);
-                    continue;
-                }
-
-                ProxyManager.UserProxy.AddItem(reward.ItemType, reward.Count);
-                ProxyManager.UserProxy.NotifyCurrency(reward.ItemType);
-            }
-        }
-
-        /// <summary>奖励角标文案：金币给数量，道具给 xN，无限体力给分钟。</summary>
-        public static string Describe(DRSevenDayLogin reward)
-        {
-            if (reward.IsInfiniteEnergy) return $"{reward.EnergyMinutes}m";
-            return reward.ItemType == (int)ItemType.Coin ? reward.Count.ToString() : $"x{reward.Count}";
         }
 
         private static int TodayKey()

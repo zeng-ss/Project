@@ -3,6 +3,7 @@
 // Desc : 
 //------------------------------------------------------------
 using UnityEngine;
+using UnityEngine.Serialization;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -12,9 +13,9 @@ namespace CasualGame
 
     public abstract class BaseUnitObject : MonoBehaviour
     {
-        [HideInInspector] public int AssetId;
+        public int AssetId { get; set; }
 
-        public int PoolCount = 0;
+        [FormerlySerializedAs("PoolCount")] public int poolCount = 0;
 
         public virtual void OnInit(PrefabPool ppm)
         {

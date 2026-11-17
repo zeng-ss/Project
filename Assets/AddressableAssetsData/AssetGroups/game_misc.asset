@@ -45,18 +45,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0334f3c155a6e2045ae159853fd492ad
-    m_Address: FX_Light19
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 033c2ce962c8a1b4399036b4691c29a4
     m_Address: Spine_UI_WinStreak_Ver2_SkeletonData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 03c2f1bef5976414b8cd892b94a5690d
-    m_Address: Pig_EyeL
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -80,23 +70,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0618d4485768c214daaaf3cf73d39b09
-    m_Address: Gold_front_left
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 06255c4809aa91b45881e27547a4f784
     m_Address: Cup_Heart_SkyBlue
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0676c4806339b0144a6b91ae6c8d0786
-    m_Address: Mark_SD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 074072c39b7609a4bae07bff7f03ada4
-    m_Address: Base
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -105,18 +80,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 085d1bfb14f07144e91f5eb0639ab5b4
-    m_Address: Win_Hat_Back
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0946aac770ff69840be70dd94e0ab1bf
     m_Address: Cup_Smile_Purple_Tray
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 09500314e9b9bc649b6f6e9bcb1f0173
-    m_Address: Special_Pointer
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -135,16 +100,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 09a093322361db0428c28cabd7b53a29
-    m_Address: Lose_Apron_Front
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 09a871bfada9d2146a1b22b0b836f294
-    m_Address: Coin_2_SD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 09e9a05546cf449ca954aa856948e5d1
     m_Address: CoffeeMechanismUnlockConfig
     m_ReadOnly: 0
@@ -155,23 +110,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0a2876e7bcdadac4ea1136ebeffbf0da
-    m_Address: FX_Light12
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0a4b8d7eaa505894bbea453f47fe636b
-    m_Address: Win_Hip
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0a6112a2662f748ac9cb4e5f95a3a5fc
     m_Address: MaskAdditive
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0ac888e3803aaa449b8d5cb11a41e37f
-    m_Address: Glass
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -205,11 +145,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0c8f8328dbbf02e4cb7244b0afc65a4c
-    m_Address: FX_Light14
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0cc8a74d752389b499913edd018c6cfe
     m_Address: NoseGlow_Particle
     m_ReadOnly: 0
@@ -230,6 +165,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0e1552651c840b0479577b50b20407ec
+    m_Address: Spine_UI_FoodStall_Material
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0e2c16a8f5bccb147ba1f213db3d4db8
     m_Address: Holder_Cover_Close
     m_ReadOnly: 0
@@ -241,12 +181,17 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1009da2d688805d4b9b593e05ae1e271
-    m_Address: Spine_Banner_SpecialGold.atlas
+    m_Address: Spine_Banner_SpecialGold
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 117da58180ec3ce43b20643190de23d6
-    m_Address: Pig_RingBack
+  - m_GUID: 10189eb253164c24d9556a38c4bb1c03
+    m_Address: Spine_UI_LibertyStreak_Firework
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10cbab7e84bf2434eac8295758312169
+    m_Address: Spine_UI_LuxuryChest_Atlas
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -280,18 +225,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 13bb4f01d0f465e499f7b53b28b9933e
-    m_Address: Lose_Cry_R_EyeBrown
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1420c0e8553a16441a7cbfe624a77798
-    m_Address: Win_L_UpperArm
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 154b22c13f62c284e865f6bc72daa14b
     m_Address: icon_lock
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 155c536fd90a0a8489d7ef04d0cda04c
+    m_Address: Spine_UI_LuxuryChest
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -305,8 +245,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 16b3d206313d24541bc33ef0b5654424
-    m_Address: Paper
+  - m_GUID: 171707c89ae43e34c9becbd958eb18ae
+    m_Address: Spine_UI_FoodFight
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -360,16 +300,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1a80c3d1354247644bd5011a006e27fc
-    m_Address: Pig_BackLegR
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1a85b27a67e38374e80b599887b73e4e
-    m_Address: Win_Hat_Front
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1ab2d56eec07a8f4d839f25b82a02bff
     m_Address: Cup_Heart_Magenta
     m_ReadOnly: 0
@@ -385,11 +315,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1c4d90bc8003adb4caa1ff3a9eca576f
-    m_Address: Win_Mouth
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1ca77ecd062684ceb97ceeb7f00aaf16
     m_Address: BalooPaaji2-ExtraBold SDF=51-44-130
     m_ReadOnly: 0
@@ -397,11 +322,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1d818948d1ad8c94db22756482609f4a
     m_Address: Spine_UI_WinStreak_Ver2_Atlas
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1d83532d05e108c4baf5fe6263f9389e
-    m_Address: Lose_Cry_R_Eye
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -445,16 +365,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2128dc5b25eb03b4589a1949d77f06b9
-    m_Address: Lose_Pie1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 212a7f58d9ca66f429ec0cc072505f96
-    m_Address: Win_R_Leg
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 21aa8dd74b6f9ab4e9ece71a4bef2387
     m_Address: InsulatedBox
     m_ReadOnly: 0
@@ -470,16 +380,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 23f4cb12303fa1046a53802199bc2c6f
-    m_Address: Board_SD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 240fa939c62a1bb41984f07dbb79be68
-    m_Address: Particle1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2485daec194bd46d8a16a4f5aa91e5f9
     m_Address: BalooPaaji2-ExtraBold SDF-6-128-5
     m_ReadOnly: 0
@@ -490,18 +390,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2519f710ceb368e4294ccaa6acb1acb1
-    m_Address: Win_R_Pupil
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 25b67807c0d4e6046b42c68a9e658f39
     m_Address: LilitaOne-Regular SDF Material_7
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 260f122202ddaa042a8b3591b57de6be
-    m_Address: Win_R_Leg
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -515,16 +405,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 266c11df38e904647b506ea82fbc6d30
-    m_Address: Win_R_Lid
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 267dd1257f5e1444b93707b7939a1253
-    m_Address: Icon
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 288afc20cc2b1a24f96e38b2eed5c3fe
     m_Address: Road_00_B
     m_ReadOnly: 0
@@ -532,11 +412,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 28d8d68cd2cc94a6ea30add8a5f7b406
     m_Address: BalooPaaji2-ExtraBold SDF-144-85-68
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2936be3c656d1fd49965142495ed7dd7
-    m_Address: FX_Light15
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -575,6 +450,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2bc257e0151e7c745ae25735a3b809ef
+    m_Address: Spine_UI_FoodStall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2bc3296951f356444832e185c7fc4dac
     m_Address: Spine_UI_FoodFight_Confetti_Endlevel
     m_ReadOnly: 0
@@ -585,13 +465,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2c20f905642a149459632c0a31ed94c7
-    m_Address: Cup_Leaf_Green_Tray
+  - m_GUID: 2c053ec770748494d9f865dd64510a41
+    m_Address: Treasure4
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2c469366a9aacbf46b5fc183c8fa2f1a
-    m_Address: Lose_R_Leg
+  - m_GUID: 2c20f905642a149459632c0a31ed94c7
+    m_Address: Cup_Leaf_Green_Tray
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -631,7 +511,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 314d3662eaabcaf4bacd7e8066888a58
-    m_Address: Spine_UI_WinStreak_Ver2.atlas
+    m_Address: Spine_UI_WinStreak_Ver2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -645,11 +525,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 31e978b01673dc948970dd1b9f28d27d
-    m_Address: BoardTop
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 323f7d22d97f3034bad6faef9079b2c2
     m_Address: MAT_Car_Yellow_2
     m_ReadOnly: 0
@@ -660,18 +535,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3261c2b9279ec544292996524a600c4b
-    m_Address: Lose_R_Leg
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 332a4da6fa7e9c0409faa4dce75c4968
     m_Address: Spine_UI_Carnival_Wheel
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 33c1004f4666fab4ebd8caab0252191a
-    m_Address: Icon_Claimmed
+  - m_GUID: 335efae01b9b65d4ab5b110d71d1b936
+    m_Address: Spine_UI_LibertyStreak_Firework
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -695,18 +565,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3561d77633e78454d9e36048fd98301a
-    m_Address: Win_L_Lid
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 361171d951b1d6d488d98f96f0332993
     m_Address: LilitaOne_BlackOutlineUnderlay
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3642751e907a0aa43ad63afb0c88c02a
-    m_Address: Lose_Cream_Particle3
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -715,28 +575,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36f0b1f0d1de6b94c97eefd74828c398
+    m_Address: Spine_UI_FoodFight_SkeletonData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 37a0ac6c9edd69f4e936762129571fe4
     m_Address: InsulatedBox
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 37c31afe699ac4949b1dfa4559291adc
-    m_Address: Lose_Hat_Back
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 37f37f497156bf04bbf8f9b657408005
-    m_Address: Nose
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 383798bb719e438468954dd3737534c6
     m_Address: ar
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 38bc7b39e3bb0bf4cbfb647e5f1edff8
-    m_Address: Lose_Apron_Top
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -751,12 +601,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 39e988c4a8df37f4a824e94bb2c99e18
-    m_Address: Spine_UI_FoodFight_EndgameChar.atlas
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3a5493bc93d86804ea35a56df158f413
-    m_Address: FX_Light1
+    m_Address: Spine_UI_FoodFight_EndgameChar
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -765,13 +610,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3a6a9f7184223064090275da6a204daf
-    m_Address: Normal_Nails
+  - m_GUID: 3a75d00d9e6dc5b41ae448cae7f59625
+    m_Address: Tray_03
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3a75d00d9e6dc5b41ae448cae7f59625
-    m_Address: Tray_03
+  - m_GUID: 3ab80863b8ed6f64ba70d45e7fbde369
+    m_Address: Treasure3
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -787,11 +632,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3bf680c5e70332f4694d2f5d668ad770
     m_Address: Spine_UI_DailyQuest
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3c38e431a82b115459b9220717ca5cb1
-    m_Address: Lose_Cry_R_EyeLid
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -845,11 +685,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3f1a0372dae53ec48b92df7d98e30ed2
-    m_Address: FX_Light4
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3f9ed15126abba649a862e52e91d31aa
     m_Address: F_Effect_T
     m_ReadOnly: 0
@@ -867,26 +702,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 40f6bda54d5a96247bc9f4f284e4b14b
     m_Address: Holder_Gate_Check
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 412acdedc793ebe4c8bd289fbbdcfcff
-    m_Address: FX_Light11
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 41eb58983fb5e69448f9ccb52de22f31
-    m_Address: Lose_Pie0
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4324e39afced7044c96f4ff4b7fa2ea2
-    m_Address: Lose_Cry_L_Eye
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 43e909b3d1e5e58408a3c0b90be52b76
-    m_Address: Gold_front_right
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -915,6 +730,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 456da3ea6075ca246a46bcb14be56d07
+    m_Address: Spine_UI_FoodStall_Atlas
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4573886d451ff034b82c3d17c1a24f1e
     m_Address: FBX_Feature_Tunnel
     m_ReadOnly: 0
@@ -932,16 +752,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 47317962f0227db49b43ce09c2c24abc
     m_Address: de
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 47cb10232790dfa488096506f6c7a0f5
-    m_Address: Normal_Wheel
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 481a68226363f56449b17bab25206af9
-    m_Address: Star_SD
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -981,7 +791,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4caeae7149db2804199d4b34b0ab5d80
-    m_Address: Spine_UI_GoldenWeek.atlas
+    m_Address: Spine_UI_GoldenWeek
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1010,11 +820,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4eda25cf98369f14ebb4b1779f83ac01
-    m_Address: Win_R_EyeBrown
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4f7924e820047db40b837b1a66168cfc
     m_Address: ClothSmoothFade
     m_ReadOnly: 0
@@ -1022,11 +827,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4f84e450c211ec946aaf9bd1e33b20a0
     m_Address: Toony Colors Pro 2_Hybrid Shader 2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4ff2f5614d756904dbcbea8eaf0aa290
-    m_Address: FX_Light10
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1070,18 +870,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 53f67fb6202e6804b9c7a61be90e023a
-    m_Address: FX_Light3
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 544176ba9767e40679324413dacfd039
     m_Address: BalooPaaji2-ExtraBold SDF=94-30-30
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 553ef018f83b6fe4da49b64620f38654
-    m_Address: FX_Light17
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1092,11 +882,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5674576a36dfb1946b76796ac479fdbf
     m_Address: Entrances
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 57007d84ea872444f996b115cd7b72f8
-    m_Address: FX_Light16
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1127,11 +912,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a76b9343e3991a4e8ac6bc2fd3f4b93
     m_Address: Spine_UI_Banner_PiggyBank_Atlas
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5afcfe160c1f9084482b9dec8a99e6bb
-    m_Address: Gold_back_right
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1190,8 +970,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5faebee3a354070479a3ca68723f823e
-    m_Address: Win_Body
+  - m_GUID: 5f716d30d905bdf4a9b2a31449baa1d3
+    m_Address: Spine_UI_LibertyStreak_Firework
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1211,12 +991,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 612eb1c4f6efec1469151ab4d23f4048
-    m_Address: big holder Substance.003
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 616a9ffb874d8d14196ff7eab29e3608
-    m_Address: Special_Wheel
+    m_Address: big holder Substance
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1235,18 +1010,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 63edc1873b923c0488892cb9a08fb537
-    m_Address: Win_R_Finger
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 642ee37a45a08a740837db175402a910
     m_Address: Spine_UI_GoldenWeek
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 647bcde8eb457264ca74b9a60aad03a6
-    m_Address: Coin_2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1260,16 +1025,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 650058adc39fdd4409dc6a5c960bae65
-    m_Address: Empty
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 65a368dc2086e5448bde99f5b0e78539
-    m_Address: Pig_RingFront
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6615c3cd52adb9e46b37bc0ead963b64
     m_Address: Fireworks - Default - Additive
     m_ReadOnly: 0
@@ -1280,16 +1035,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6670c9c78f578704c82d8b5cab7f5114
-    m_Address: FX_Light21
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 66aacf9eeb1936547a7f42bfc437aa48
-    m_Address: Win_L_Pie
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 66f3c6320befd514daba2657a71076b7
     m_Address: confetti_new
     m_ReadOnly: 0
@@ -1297,11 +1042,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 67290def0700248a1b7583dbb68d318e
     m_Address: ja_manu
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 673658623c23a0149980722b84a7cf2a
-    m_Address: Win_Apron
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1327,21 +1067,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 68a3547324b6f45c0925100f3f8865a7
     m_Address: BalooPaaji2-ExtraBold SDF=99-99-99-outer
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 690ff68485465944ca2e31af3bdcfd3a
-    m_Address: Coin_1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 69572653532c3c44ca16f72843b63fde
-    m_Address: Pig_FrontLegL
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 69b79bd7e7241b34bbeba1c35743fd13
-    m_Address: Particle2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1375,23 +1100,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6d688317cbcf3674a92959b103f7e71b
-    m_Address: Win_R_Hand
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6da834e3ebd474905b3e1f1b46486ad0
     m_Address: BalooPaaji2-ExtraBold SDF-169-15-0
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6dc3afc4d4b48324a81acf2e55327cce
-    m_Address: icon_medal
+  - m_GUID: 6daf5eb7aae09964fa2ae7e3d40e5233
+    m_Address: Treasure2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6e6d6aa7c3709a346965ebc37ef6bc21
-    m_Address: Win_Hat_Back
+  - m_GUID: 6dc3afc4d4b48324a81acf2e55327cce
+    m_Address: icon_medal
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1407,11 +1127,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6f33c8c9bad2847a48d2f4ec9f9fb5ba
     m_Address: BalooPaaji2-ExtraBold SDF-90-34-27
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6fd8e496b8ebb1c4796056d1ba8c8dc4
-    m_Address: Win_Apron
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1431,7 +1146,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 706e999dd2ef8c0479dfb3bbef53fa52
-    m_Address: Spine_UI_GoldenWeek.skel
+    m_Address: Spine_UI_GoldenWeek
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1442,11 +1157,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 70cb411e0cdc52f4e90cafe5544eff59
     m_Address: Spine_UI_DailyQuest_Material
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 71db54a053cb4bf4b9830cf5220017d1
-    m_Address: Star
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1475,11 +1185,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 734c44c106beca8418ae8818f1e58117
-    m_Address: Piggy_shadow
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 73840fb9cd92ae741bedeeeead37afb8
     m_Address: MAT_Feature_Vault_2 1
     m_ReadOnly: 0
@@ -1491,7 +1196,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 75a6d71baffdd644c9f231a5c8c70567
-    m_Address: FBX_Car_Low_Poly_1688.017
+    m_Address: FBX_Car_Low_Poly_1688
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1500,8 +1205,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 761bc5cf0b2c11d4e8caa97fb2a374ea
-    m_Address: Coin_Front
+  - m_GUID: 7632c31b78ef9204fb25110221152dee
+    m_Address: Spine_UI_FoodStall_SkeletonData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1515,11 +1220,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 77f6f8fb86e8ada449cac472a04777d1
-    m_Address: Pig_Tag
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78432aeea857cf04ab6a459c187d17dc
     m_Address: GD_006_ADD
     m_ReadOnly: 0
@@ -1530,23 +1230,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 78a3c147aec031440aeb1e7558f3d2fe
-    m_Address: Lose_Cream_Particle
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 79a679c0cc58b8749917969ab10565ca
-    m_Address: Win_L_Leg
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 79e41b44f106f0b46905d5d5e52da46f
     m_Address: T_Gradient_Radial
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7a040ecfcc6184c408b647e8b4bb42ab
-    m_Address: Lose_Head
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1556,7 +1241,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7b5cc11e506f1ec49a042d93baf1ab86
-    m_Address: Spine_UI_Banner_PiggyBank.atlas
+    m_Address: Spine_UI_Banner_PiggyBank
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1595,18 +1280,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7dfaad695741ba841b2a3bac132b50a2
-    m_Address: Lose_Apron
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7e6ef5a01a7cc0244b8d3ff8d7bab816
     m_Address: Road
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7ec6359828feac148a3bae0950aa08cc
-    m_Address: Lose_Hat_Front
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1651,7 +1326,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 84102e4fb9c93cb4d9300e7362993303
-    m_Address: Spine_UI_DailyQuest.atlas
+    m_Address: Spine_UI_DailyQuest
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1660,8 +1335,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 84b6883b7fb828c4a960d14cfcf7aae3
-    m_Address: Lose_Cry_L_EyeTear
+  - m_GUID: 8454e40372a2c6a469ba7ac6b83c2cab
+    m_Address: Spine_UI_LibertyStreak_Firework_SkeletonData
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1710,11 +1385,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8998a23f999f22240aff018db0919301
-    m_Address: FX_Light20
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 899c5084631ddca49a9e5f3265ecd551
     m_Address: Cup_Leaf_OrangeBrown_Tray
     m_ReadOnly: 0
@@ -1750,18 +1420,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8cedd38f8a8c9ce4ea37331cb2934a0c
-    m_Address: Lose_Pie3
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8d0a44624b43a422bbe9c0ea62b1b836
     m_Address: BalooPaaji2-ExtraBold SDF-7-89-152-thick
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8d1d2c6cc0a276542a5265b1de098f66
-    m_Address: Cry_Lose_Tear
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1775,16 +1435,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8dcc0074a16b4684eb91e33fc3a39818
-    m_Address: Win_Hat_Front
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8e1c126b7ad29664d9d7cfda8c34a9ff
-    m_Address: Lose_Apron_Top
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8f024caa0551b2f4992eb8ab9b3a39fc
     m_Address: Spine_Banner_SpecialGold_Atlas
     m_ReadOnly: 0
@@ -1795,28 +1445,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8f2b8dcceabfe8f4b991a89410bfb374
-    m_Address: Cloth
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8f8172d876b8ac046b616ee48f615ff6
     m_Address: OpenTunel_Bone
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8f8c5d7221ca0844d98030051f015d4d
-    m_Address: Wheel
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8fca7f23e4e19234d8d376d2c0732bb1
     m_Address: FBX_Holder_Feature_Cover
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 900fb92d50fe926429dbbb4ed0154923
-    m_Address: Lose_Hat_Front
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1840,18 +1475,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 927fbcd609d183248bfe7844cb80d7ab
-    m_Address: Win_Lip
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 931523fe15b2f514f91aa8e4d40812bc
-    m_Address: Win_L_Arm
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 932127ac4d2ffa047be22ed1951eb1cd
-    m_Address: Lose_L_Arm
+  - m_GUID: 92bc97d3d036d894eb3910a95a8c0435
+    m_Address: Spine_UI_LuxuryChest
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1870,13 +1495,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 947ed9925f2fc7d4c8b78dee7ee57abb
-    m_Address: Win_Body
+  - m_GUID: 94a9641c62556ec47be01a662409c642
+    m_Address: MAT_Holder_3
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 94a9641c62556ec47be01a662409c642
-    m_Address: MAT_Holder_3
+  - m_GUID: 94b4b0670bd345b4baab8c65b507c043
+    m_Address: Spine_UI_LuxuryChest_Material
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1895,23 +1520,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96278f9643ea5994f897afb8e1cff4a5
+    m_Address: Spine_UI_FoodStall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 96443e5f1b2bd3b45ad2e1a7e257c522
     m_Address: FBX_Conveyor_Detail
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 96653eb4f5c323843b3cdb40171469be
-    m_Address: Tunnel2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 969d3f0cc0da240cf9af755cd3a00a1d
-    m_Address: bg_loading
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 97eeb43bc9ebb5841a518693b933d831
-    m_Address: MAT_Holder_3_0
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1960,11 +1575,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9bcc01d06fbca4a4a8fc50e2bba7c345
-    m_Address: Lose_Body
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9bf8efef1434b419194972290cd92b2f
     m_Address: BalooPaaji2-ExtraBold SDF-71-50-50
     m_ReadOnly: 0
@@ -1977,16 +1587,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9c316840f3fd49240859816a184a506c
     m_Address: ReceiptPrinter
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9c691d65cbbb5c84da7c176777f51c37
-    m_Address: FX_Light6
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9cd347b4063ed09419718d226c201c3b
-    m_Address: Wheel_Border
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2007,16 +1607,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9ee35ce924c945e43b0db935c5301eb5
     m_Address: GD_006
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9ee6a089802ccc14fb793344bdc1e3cb
-    m_Address: Lose_R_Thigh
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 9eff9b8c3e9b78843a366101f98f36da
-    m_Address: Normal_Pointer
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2050,11 +1640,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a0926e8988d556544a21931670a3495c
-    m_Address: FX_Light8
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a0fef7d1269284ec185829cdc828c906
     m_Address: hindi
     m_ReadOnly: 0
@@ -2062,11 +1647,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a109c2c8eb4fd83448b351ccadd6bb16
     m_Address: Cup_Flower_Cyan_Tray
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a18cec2917bd16c4b9a3978b33ec2f27
-    m_Address: FX_Awake
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2100,11 +1680,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a3e54294902809e4589c0b2b6e2e2773
-    m_Address: Pig_EarBack
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a44f897089b657e47b20d311d11bb29e
     m_Address: icon_coffee
     m_ReadOnly: 0
@@ -2117,16 +1692,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a48bde6353db78c4bbe1acad1418af33
     m_Address: FBX_Holder_Gate_Check
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a5e245b93baaed94fa957d4e1285152c
-    m_Address: Lose_R_Thigh
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a6108e93d1658e943b17a7d0336c6eaa
-    m_Address: FX_Light22
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2155,28 +1720,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a76b9b40137da9c4789f3a2203af09e4
-    m_Address: Win_Hip
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a7848ac1a40c05243b7711b5c0015a37
-    m_Address: Special_BG
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a7901a196fec6374da561f917feeb66e
     m_Address: Tray
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a7aab229fd36ec3499a819db743bc324
-    m_Address: Lose_L_Leg
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a88f11804c8c92243a67a71c82f0019b
-    m_Address: FX_Light13
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2200,28 +1745,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a9c60a702d396994f8e0c968bba6432a
-    m_Address: Wheel_Point
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: aa544c35b315b9744b42f79b51aaf025
-    m_Address: Plane.043
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: aa64bb1178dc8d04b8abc909c68d86d3
-    m_Address: Special_Nails
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ab72214e176fb1442a7b2bb281b6f277
-    m_Address: Win_L_Pupil
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ac1ed88a9654f2046841f9c930c44cbd
-    m_Address: Gold_back_left_1
+    m_Address: Plane
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2232,16 +1757,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad1f2dc3da1216c4c924462c2007af8b
     m_Address: Tray_00_B
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ade7bcc1940dea9419ede777a8d96da4
-    m_Address: animation
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ae26f0a79c5dcba47837b0e6df4b9a0f
-    m_Address: Win_R_Thumb
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2261,12 +1776,22 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b313f69f7ca23774882fdffa21b0fbe5
-    m_Address: Spine_UI_RandomWheel.atlas
+    m_Address: Spine_UI_RandomWheel
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b3b0dbe8c6415df4298473fb22bb555b
     m_Address: Effect_CheckExoplsion
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4703c25a983cda41bfe086aa32b89ae
+    m_Address: Spine_UI_FoodFight
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b48aef3d1ba6aab4b96cc2765120d916
+    m_Address: Spine_UI_FoodFight_Atlas
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2290,11 +1815,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b6817be0bf162dc47b770e41fb50526b
-    m_Address: Lose_Cry_L_EyeBrown
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b69bba6fc3930c840b4cb468efe2ecb0
     m_Address: Cup_Flower_Cherry
     m_ReadOnly: 0
@@ -2312,11 +1832,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b6d51bb61dc364d43976fb9abdd9770e
     m_Address: Spine_UI_FoodFight_EndgameChar
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b6fe903840332b942bbbd031ba6b6ece
-    m_Address: Gold_Front
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2350,21 +1865,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b916d4c39f5bcea4eb505b5e43e87c91
-    m_Address: Board
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b9602ad2ee5912d479a4e3e1b197ae63
-    m_Address: Cry_Mouth
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b9f352cefb92971478468cd75ece758c
-    m_Address: Normal_BG
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ba37ec48e4399d3418d33de86169cead
     m_Address: MAT_Holder_3_2
     m_ReadOnly: 0
@@ -2380,13 +1880,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bb7d694880b834b6db084884043dff03
-    m_Address: icon
+  - m_GUID: bb16a15ee683aa6479c1d13c7dcc9282
+    m_Address: Spine_UI_FoodStall
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bbb804b0c7ae5bb4fafe92dcab4e22c2
-    m_Address: Pig
+  - m_GUID: bb7d694880b834b6db084884043dff03
+    m_Address: icon
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2420,26 +1920,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bef8aae70bc3e2f49b29c426f8b26c3d
-    m_Address: Win_R_Arm
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bf4ec22097e86cd448092adc90c49312
-    m_Address: Normal
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bfb9e466dcf1bed4bb819fca826b035e
-    m_Address: Cry_Mouth_Lip
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: bfd3cedfa72026b46bfcba674562a6e6
-    m_Address: Wheel_Point_SD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c0222f939f82ffd4796465211fcd1a16
     m_Address: Vault_Close
     m_ReadOnly: 0
@@ -2470,13 +1950,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c4abfadaf1925c541b83c387e10bb56c
-    m_Address: Cup_Flower_Cyan
+  - m_GUID: c3a26b402b60b6e4fa39795ba71434f6
+    m_Address: Spine_UI_LibertyStreak_Firework_Atlas
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c4b2e12cc423dff4ba70e0af759c6e91
-    m_Address: FX_Light7
+  - m_GUID: c4abfadaf1925c541b83c387e10bb56c
+    m_Address: Cup_Flower_Cyan
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2505,18 +1985,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c6170b8b85488e840b1ba96695a8708e
-    m_Address: Lose_Cry_R_Pupil
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c626933ff5e738f48ac8c6d908e58488
     m_Address: Cup_Color02
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c64250c25e09a4a429d9f29eda40820c
-    m_Address: Lose_Cry_L_EyeLid
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2540,11 +2010,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c74763f29f5d3cd4399ff8fc05c9c158
-    m_Address: Win_L_Leg
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c7b37d7600f3e4a3bb67073a54c1a748
     m_Address: BalooPaaji2-ExtraBold SDF-167-59-24
     m_ReadOnly: 0
@@ -2561,12 +2026,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8bb69f782bf85048b5ecb69e039e1e1
-    m_Address: Plane.047
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c8eef4dd1c22f2f449b785f8f4228153
-    m_Address: Mark
+    m_Address: Plane
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2576,7 +2036,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c93139d0a6b86064cbeaf7a681908d41
-    m_Address: Plane.045
+    m_Address: Plane
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2605,26 +2065,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cc29b3dd2333b21429c9402e3c6b5d9e
-    m_Address: Lose_L_Leg
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cc2a9e889b60ea449bea62627dcbd48b
-    m_Address: Win_L_EyeBrown
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cc2e9fadea07d5c4e8092e84a91ddffe
-    m_Address: Pig_EyeR
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cc348e551c535864f8b11e2fea5a38a7
-    m_Address: FX_Circle
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ccac4b886f30aee4c90ba050960693a2
     m_Address: FakeShadow_Holder
     m_ReadOnly: 0
@@ -2637,6 +2077,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cdf5952867707406e88c4d3d7c3cb3ad
     m_Address: UI_RectGuide
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ce025ef135a94d54db86938e3ff4392c
+    m_Address: Spine_UI_Bartender_GrandChest_Material
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2655,11 +2100,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cf2d676f6cbd6774087628fe075f929c
-    m_Address: Lose_Pie4
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cf5b995f24f21b848972dc21b815e829
     m_Address: Tunnel_Close
     m_ReadOnly: 0
@@ -2675,18 +2115,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: cfc257fdfbe04be4e99d5b1c09c00329
-    m_Address: Lose_Cry_L_Pupil
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d12c0340aecd1234f9080e0a0ba3aa2c
     m_Address: Fakeshadow_Tunnel_2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d1609330c34d35847b2bd921c27d6e74
-    m_Address: Win_R_Eye
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2697,11 +2127,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2999feadb03ef84f95beb220b13b308
     m_Address: star_ADD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d2d4660003713cf44aa67eb50e97e548
-    m_Address: Cloth_Roll
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2730,18 +2155,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d50ccdbfcd4dcd7409a7458af92b39e4
-    m_Address: Pig_EarFront
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d57cb7f7af884b94a99145f2c6e1de14
     m_Address: Glass
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d581837705d01114ea5a346080370847
-    m_Address: Lose_Cream_Particle2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2772,6 +2187,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d713dfd7c43929a438e5ef1da93660ad
     m_Address: MilkFoam_Leaf
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7406052b73eb3f43a90b0382ea64d50
+    m_Address: Spine_UI_LibertyStreak_Firework_Material
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2815,16 +2235,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dca6b646254d12045a72fc5a09f3fb23
-    m_Address: Lose_Pie2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dcaba6ba23e45624a88e2e9b1e7706f3
-    m_Address: Win_Head
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dcbd711c4b59727439ca22090f2af101
     m_Address: Ef_trail_f_028
     m_ReadOnly: 0
@@ -2832,6 +2242,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dcc3aaaaedde12146ae20a4b95941b2c
     m_Address: MAT_Holder_2_2
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd28cd1130e088e4b9bdacc904e254c9
+    m_Address: Spine_UI_LuxuryChest
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2861,7 +2276,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e02ec7a8553cd054daa941fafee89cf0
-    m_Address: Spine_UI_Carnival_Wheel.atlas
+    m_Address: Spine_UI_Carnival_Wheel
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2872,16 +2287,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e0b73dfcd11bd7e49864f3ab705dab9b
     m_Address: FBX_Feature_Tunnel_Gate_2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e131b9e438599414d89a9cad31da727b
-    m_Address: Lose_Hat_Back
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e15df35a0e8344d41a9d03e7c41212ba
-    m_Address: Cloth_SD
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2905,13 +2310,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e38a42b14091bf64cbe5117dc94d6011
-    m_Address: Win_L_Eye
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e3a32e244b30c8a4d9c4defd06d1e3e4
-    m_Address: Plane.048
+    m_Address: Plane
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2925,18 +2325,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e4fd7b93c449d6942bbf859da507928a
-    m_Address: Gold_back_left_2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e563aead80c3b44e0b3ab26c7d0f02ed
     m_Address: Roboto-Bold-Ru SDF
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e7c8129c14419bf448c5aebe6d10954b
-    m_Address: Full
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -2955,21 +2345,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e943766951ab14c46ad340092d3a9c57
-    m_Address: Gold_Back
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e99c52abe7553c84dbf52f4acbb8bb62
-    m_Address: FX_Light0
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e9b201ccc61b4ce41a9d557c7d482293
-    m_Address: FX_Light5
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e9d0d9e8fe95af44595b383351481297
     m_Address: MAT_Holder_8
     m_ReadOnly: 0
@@ -2981,22 +2356,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eb3bceb738cf4fb4fb35f154aa1e185d
-    m_Address: Cube.181
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ed3b07c7cb869ac4c838832a4ff5c32b
-    m_Address: Lose_Cry_R_EyeTear
+    m_Address: Cube
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ed72afc84f631e547a1e9cbc24b8e3e3
     m_Address: MAT_Feature_Cover
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ed8839206a7b3a14da5f369581ec013c
-    m_Address: FX_Light18
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -3030,16 +2395,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f01b3e4e624fc6e42a74a8fb52b4e151
-    m_Address: Lose_Apron
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f0c24e9b827f6c3438a43eeff4b1aa3e
-    m_Address: Lose_R_Arm
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f10d25641a86a384cbe4eb3a7b01f1e4
     m_Address: Road_00
     m_ReadOnly: 0
@@ -3050,13 +2405,13 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f248c53cad72da24b9bef60c7de6281f
-    m_Address: Tray_04
+  - m_GUID: f225d2c904942a743aae640efaf91501
+    m_Address: Spine_UI_FoodFight_Material
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f2870e2e79700894ea8da46efee1ef6e
-    m_Address: FX_Light2
+  - m_GUID: f248c53cad72da24b9bef60c7de6281f
+    m_Address: Tray_04
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -3090,11 +2445,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f5d45fefdb8bab748afd55e8f0760440
-    m_Address: Paper_SD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f5fc132499dfe0f40a807efeba5ea8a9
     m_Address: Spine_Banner_SpecialGold
     m_ReadOnly: 0
@@ -3110,8 +2460,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f7cb2ef1b60cbcd4bba0eb8350d79672
-    m_Address: Pig_BackLegL
+  - m_GUID: f8a6903902176f440b2efaddcbbe588d
+    m_Address: Treasure1
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -3145,18 +2495,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fa547badbfb96af4ca41fd4177287587
-    m_Address: FX_Light9
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fac3a1b3edc7354468ae14cf68bbbe03
     m_Address: Metal
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fae33623f4b63c848b09002ec00e95f9
+    m_Address: Spine_UI_FoodFight
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fae8cde5086c62d4b861a28d4d706c2f
-    m_Address: Spine_UI_FoodFight_Confetti_Endlevel.atlas
+    m_Address: Spine_UI_FoodFight_Confetti_Endlevel
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -3167,11 +2517,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fb92881c2677949d5b8d19ed872c7866
     m_Address: BalooPaaji2-ExtraBold SDF-41-72-21
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fd700f93ceda7e74abbd96e96d35fb4f
-    m_Address: Lose_Apron_Front
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

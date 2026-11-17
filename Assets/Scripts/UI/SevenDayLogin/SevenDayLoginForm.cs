@@ -88,18 +88,18 @@ namespace CasualGame
         {
             if (Login == null) return;
 
-            List<DRSevenDayLogin> rewards = Login.Claim();
+            Dictionary<int, int> rewards = Login.Claim();
             if (rewards == null || rewards.Count == 0)
             {
                 Refresh();
                 return;
             }
 
-            foreach (DRSevenDayLogin reward in rewards)
+            foreach (var reward in rewards)
             {
                 EffectManager.PlayFlyEffect(
-                    new ItemData(reward.ItemType, reward.Count), claimBtn.transform.position,
-                    EffectManager.GetFlyEndPosition(reward.ItemType));
+                    new ItemData(reward.Key, reward.Value), claimBtn.transform.position,
+                    EffectManager.GetFlyEndPosition(reward.Key));
             }
 
             Refresh();
