@@ -62,13 +62,13 @@ namespace CasualGame
             transform.localScale = Vector3.zero;
 
             // 依次弹出来，能领的那个弹完继续呼吸
-            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetDelay(_day * 0.1f);
-            sequence.Append(transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack));
+            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetDelay(_day * 0.07f);
+            sequence.Append(transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack));
 
             SevenDayLoginActivity login = ActivityManager.GetActivity<SevenDayLoginActivity>();
             if (login.CanClaimToday && _day == login.NextCanClaimDay)
             {
-                sequence.Append(transform.DOScale(1.05f, 0.8f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine));
+                sequence.Append(transform.DOScale(1.1f, 0.5f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine));
             }
 
             _tween = sequence;

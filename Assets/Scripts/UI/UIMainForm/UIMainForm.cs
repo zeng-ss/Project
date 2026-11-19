@@ -55,6 +55,14 @@ namespace CasualGame
 
         private void OnClick_GameBtn()
         {
+            // 头盔活动有奖励待领（或还有加头盔动画没播完）时先不开始游戏，把动画/奖励走完
+            TopActivity top = ActivityManager.GetActivity<TopActivity>();
+            if (top != null && top.HasPendingReward)
+            {
+                mActivityBar.PlayTopBarGain();
+                return;
+            }
+
             if (!EnergyManager.CanUseEnergy())
             {
                 UGUIParams @params = UGUIParams.Create().AddValue("fromHome", true);

@@ -24,7 +24,7 @@ namespace Custom.Activity
     public class LuckyWheelActivity : HomeActivity<LuckyWheelActivityData>
     {
         /// <summary>每天免费次数。</summary>
-        private const int DailyFreeSpins = 3;
+        private const int DailyFreeSpins = 1;
 
         public override ActivityType ActivityType => ActivityType.LuckyWheel;
 

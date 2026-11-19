@@ -160,5 +160,14 @@
     "allowMultiInstance": false,
     "pauseCoveredUIForm": false,
     "mutex": true
+  },
+  {
+    "id": 11108,
+    "name": "TopActivityForm",
+    "directoryName": "None",
+    "uIGroupName": "Dialog",
+    "allowMultiInstance": false,
+    "pauseCoveredUIForm": false,
+    "mutex": true
   }
 ]

@@ -1,0 +1,114 @@
+[
+  {
+    "Id": 1,
+    "Stage": 1,
+    "NeedHelmet": 20,
+    "RewardMap": [
+      [
+        2,
+        100
+      ]
+    ]
+  },
+  {
+    "Id": 2,
+    "Stage": 2,
+    "NeedHelmet": 50,
+    "RewardMap": [
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "Id": 3,
+    "Stage": 3,
+    "NeedHelmet": 100,
+    "RewardMap": [
+      [
+        2,
+        300
+      ]
+    ]
+  },
+  {
+    "Id": 4,
+    "Stage": 4,
+    "NeedHelmet": 160,
+    "RewardMap": [
+      [
+        1,
+        30
+      ]
+    ]
+  },
+  {
+    "Id": 5,
+    "Stage": 5,
+    "NeedHelmet": 240,
+    "RewardMap": [
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  {
+    "Id": 6,
+    "Stage": 6,
+    "NeedHelmet": 350,
+    "RewardMap": [
+      [
+        2,
+        800
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        30
+      ]
+    ]
+  },
+  {
+    "Id": 7,
+    "Stage": 7,
+    "NeedHelmet": 500,
+    "RewardMap": [
+      [
+        5,
+        1
+      ]
+    ]
+  },
+  {
+    "Id": 8,
+    "Stage": 8,
+    "NeedHelmet": 700,
+    "RewardMap": [
+      [
+        2,
+        2000
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        1,
+        90
+      ]
+    ]
+  }
+]

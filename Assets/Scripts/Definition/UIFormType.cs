@@ -20,6 +20,7 @@
         PiggyBankForm = 11104,
         LuckyWheelForm = 11105,
         SevenDayLoginForm = 11106,
-        CupUIForm = 11107
+        CupUIForm = 11107,
+        TopActivityForm = 11108
     }
 }

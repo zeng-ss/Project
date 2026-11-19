@@ -20,7 +20,10 @@ namespace CasualGame
 
         private string SpineAsset => "Treasure";
 
-        private void Awake()
+        /// <summary>数量文字，外部要让它保持正立时用。</summary>
+        public RectTransform CountRect => (RectTransform)mCount.transform;
+
+        protected virtual void Awake()
         {
             if (mIcon != null)
             {
@@ -31,6 +34,11 @@ namespace CasualGame
         public void SetData(ItemData data, AtlasLoader atlasLoader, int coinIdx = 1)
         {
             treasureGraphic?.gameObject.SetActive(false);
+            // 池子复用时可能是从「宝箱」状态切回来的，图标和数量要重新打开
+            mIcon.gameObject.SetActive(true);
+            mCount.gameObject.SetActive(true);
+            _showRewardPanelBtn?.onClick.RemoveAllListeners();
+
             mCount.text = data.StyleNum();
             if (data.id == (int)ItemType.Coin)
             {
@@ -63,6 +71,7 @@ namespace CasualGame
             }
 
             treasureGraphic.skeletonDataAsset = spineAsset;
+            //SkeletonHelper.SetupSkeleton(treasureGraphic, rank == 2 ? "Close_Full" : "Icon");
             SkeletonHelper.SetupSkeleton(treasureGraphic, "Icon");
 
             if (_showRewardPanelBtn == null) _showRewardPanelBtn = transform.GetChild(0).AddComponent<Button>();

@@ -28,6 +28,9 @@ namespace CasualGame.CoffeeAway
             base.OnOpen(userData);
             // m_BackBtn.onClick.RemoveAllListeners();
             // m_BackBtn.onClick.AddListener(BackToRevice);
+            // 顶部横条活动：失败清空连赢倍率
+            TopActivityRecorder.RecordLose();
+
             m_RestartBtn.onClick.RemoveAllListeners();
             m_RestartBtn.onClick.AddListener(RestartGame);
 

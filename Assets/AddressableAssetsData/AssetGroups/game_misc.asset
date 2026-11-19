@@ -90,6 +90,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0bbc6a03f5c9be342b1cfc96f965f625
+    m_Address: Spine_UI_CupEntrance_SkeletonData
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0c74d932b1911624088c517540c22873
     m_Address: ru
     m_ReadOnly: 0
@@ -227,6 +232,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 20ba9358dba62cd44a6d6a82a9e6b0c7
     m_Address: Spine_UI_FoodFight_Confetti_Endlevel_Material
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20cfba7e085ef61449a356707d893fa5
+    m_Address: Treasure2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -460,11 +470,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4918c9fedd36b5f49884366063be38a6
-    m_Address: piggy_banner
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4a6f68719c53a4540aa5ca22625418ed
     m_Address: Spine_Banner_SpecialGold
     m_ReadOnly: 0
@@ -615,11 +620,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 64b6d4aa0a474a1439ba14008a27add2
-    m_Address: seven_header
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 64e92940afc19b747a5f0d00733ebcf2
     m_Address: es
     m_ReadOnly: 0
@@ -645,23 +645,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6c8a3473198d0e64f84d16a8e5956fc0
-    m_Address: piggy_coin
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6d67583e7d5e7bd4781d93ffb7a63a51
     m_Address: ActivityButton
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6daf5eb7aae09964fa2ae7e3d40e5233
-    m_Address: Treasure2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6dc3afc4d4b48324a81acf2e55327cce
-    m_Address: icon_medal
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -705,11 +690,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7632c31b78ef9204fb25110221152dee
-    m_Address: Spine_UI_CupEntrance_SkeletonData
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7729bfa8e307f704b8cad1a50503d3a5
     m_Address: Spine_UI_Carnival_Wheel
     m_ReadOnly: 0
@@ -722,11 +702,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78432aeea857cf04ab6a459c187d17dc
     m_Address: GD_006_ADD
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 788db83c32bd56140bece87c1bd77dcb
-    m_Address: icon_wheel
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -802,11 +777,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 876b0ede768ae5843a31c268b4dfd55b
     m_Address: Vault_Turn Knob
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8899eb6b13d91af47860119305871954
-    m_Address: icon_close
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1175,11 +1145,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c613ed1b2a3d0bd4fa32cda34cfec7b9
-    m_Address: wheel_btn
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6437b5eb893d084eaf6f18cd85228ab
     m_Address: PF_ColorLockedHolderState
     m_ReadOnly: 0
@@ -1217,11 +1182,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c93139d0a6b86064cbeaf7a681908d41
     m_Address: Plane
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: ca71f6cacd9ccce4ebedfb18b156b708
-    m_Address: icon_piggy
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1402,11 +1362,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e3b6528a1e9d9af41bec169c7596920d
     m_Address: MilkFoam_Smile
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e8259444f919277499c24bb2d4a971f6
-    m_Address: lucky_coin
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

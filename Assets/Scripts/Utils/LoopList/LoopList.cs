@@ -98,6 +98,15 @@ public class LoopListBase : MonoBehaviour
         }
     }
 
+    /// <summary>数据没换、只是显示状态变了时，强制重刷所有已绑定的项。</summary>
+    public void RefreshAllItems()
+    {
+        if (!Inited) return;
+
+        foreach (var item in _items) item.BoundIndex = -1;
+        RefreshAll();
+    }
+
     /// <summary>某个数据项是否（哪怕露出一部分）出现在视口内。</summary>
     public bool IsIndexVisible(int index)
     {

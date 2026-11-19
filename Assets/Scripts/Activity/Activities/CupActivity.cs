@@ -21,7 +21,6 @@ namespace Custom.Activity
         public int Rank;
         public string Name;
         public int AvatarId;
-        public int FrameId;
         public int CupNum;
         public bool IsPlayer;
         public List<ItemData> Rewards;
@@ -141,7 +140,6 @@ namespace Custom.Activity
                 CupRankItemData item = list[i];
                 int rank = i + 1;
                 item.Rank = rank;
-                item.FrameId = FrameForRank(item);
                 if (rank <= 10)
                 {
                     var rewards = new List<ItemData>(6);
@@ -161,20 +159,6 @@ namespace Custom.Activity
             }
 
             return list;
-        }
-
-        // 前三名用更华丽的头像框，其余按段位给 
-        private static int FrameForRank(CupRankItemData item)
-        {
-            if (item.IsPlayer) return 1;
-            return item.Rank switch
-            {
-                1 => 5,
-                2 => 4,
-                3 => 3,
-                <= 10 => 2,
-                _ => 1,
-            };
         }
     }
 }

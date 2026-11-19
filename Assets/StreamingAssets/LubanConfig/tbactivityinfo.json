@@ -38,5 +38,13 @@
     "duration": 24,
     "interval": 0,
     "spinePath": "Spine_UI_RandomWheel_SkeletonData"
+  },
+  {
+    "id": 106,
+    "unlockLv": 10,
+    "conditionType": 0,
+    "duration": 48,
+    "interval": 24,
+    "spinePath": "-1"
   }
 ]

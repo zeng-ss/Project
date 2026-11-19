@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Treasure2
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonDataAsset
   atlasAssets:
-  - {fileID: 11400000, guid: 8a36f658805c5a24fa36694c411f6f3d, type: 2}
+  - {fileID: 11400000, guid: 3a1e273577cc5b340ad0e11b7d51faee, type: 2}
   scale: 0.01
-  skeletonJSON: {fileID: 4900000, guid: c01ee99d6f05938429ef7bb30d4501ca, type: 3}
+  skeletonJSON: {fileID: 4900000, guid: 1f7cdce022f1ed54ba6ba6414d1d946e, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0

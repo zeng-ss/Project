@@ -24,6 +24,7 @@ namespace CasualGame
         [SerializeField] private SkeletonGraphic wheelSpine;
         [SerializeField] private SkeletonGraphic nailSpine;
         [SerializeField] private SkeletonGraphic pointerSpine;
+        [SerializeField] private AttachParentPrefabPool sectorPool;
 
         [Header("按钮与文本")]
         [SerializeField] private Button spinBtn;
@@ -41,6 +42,7 @@ namespace CasualGame
         [SerializeField] private float sectorAngleOffset;
 
         private readonly List<DRLuckyWheel> _rewards = new();
+        private readonly List<LuckyWheelSector> _sectors = new();
         private readonly List<RectTransform> _rewardLabels = new();
 
         private float _currentAngle;
@@ -85,43 +87,41 @@ namespace CasualGame
             _rewards.Clear();
             _rewards.AddRange(GameRoot.Config.GetTable<DRLuckyWheel>().GetAllDataRows());
 
+            int count = _rewards.Count;
+            EnsureSectors(count);
+
             _rewardLabels.Clear();
 
-            int count = _rewards.Count;
             float step = 360f / count;
-
             for (int i = 0; i < count; i++)
             {
-                Transform item = iconRoot.GetChild(i);
                 float radians = (i * step + sectorAngleOffset) * Mathf.Deg2Rad;
                 var direction = new Vector2(Mathf.Sin(radians), Mathf.Cos(radians));
 
-                var rect = (RectTransform)item;
-                rect.anchoredPosition = direction * iconRadius;
-
-                // 数字始终朝圆心摆，否则下半圈的标签会压到轮盘边缘；70 = 图标半径 + 文字半高
-                var countRect = (RectTransform)item.Find("Count");
-                countRect.anchoredPosition = -direction * 70f;
-                _rewardLabels.Add(countRect);
-
-                DRLuckyWheel reward = _rewards[i];
-                LoadRewardSprite(item.Find("Icon").GetComponent<Image>(), reward);
-                countRect.GetComponent<TextMeshProUGUI>().text = LuckyWheelActivity.DescribeReward(reward);
+                LuckyWheelSector sector = _sectors[i];
+                sector.Setup(_rewards[i], direction, iconRadius, AtlasLoader);
+                _rewardLabels.Add(sector.CountRect);
             }
         }
 
-        /// <summary>扇区取第一个奖励做图标：体力用闪电，其它（金币/道具）走 Item 图集。</summary>
-        private void LoadRewardSprite(Image image, DRLuckyWheel reward)
+        /// <summary>扇区数量不够才向池子要，多的直接藏起来；重复打开面板不会重建。</summary>
+        private void EnsureSectors(int count)
         {
-            if (!RewardUtil.TryGetFirst(reward.RewardMap, out KeyValuePair<int, int> first)) return;
-
-            if (first.Key == (int)ItemType.Energy)
+            while (_sectors.Count < count)
             {
-                image.sprite = Resources.Load<Sprite>("Activity/lucky_energy");
-                return;
+                LuckyWheelSector sector = sectorPool.Spawn<LuckyWheelSector>(0, iconRoot);
+                if (sector == null)
+                {
+                    Debug.LogError("[LuckyWheelForm] 扇区生成失败，检查 Pool 的预制体列表");
+                    return;
+                }
+
+                // 池子不负责激活（模板本身是关的），这里显式打开
+                sector.gameObject.SetActive(true);
+                _sectors.Add(sector);
             }
 
-            AtlasLoader.LoadSprite(image, new ItemData(first.Key, first.Value).GetSpritePath());
+            for (int i = 0; i < _sectors.Count; i++) _sectors[i].gameObject.SetActive(i < count);
         }
 
         private void OnClickSpin()
@@ -130,8 +130,8 @@ namespace CasualGame
 
             if (!Wheel.ConsumeSpin())
             {
-                UIManager.Toast("No spins left today");
-                Refresh();
+                // 今天的次数用完了：收起按钮，提示明天再来
+                HideSpinButton();
                 return;
             }
 
@@ -176,7 +176,10 @@ namespace CasualGame
                     EffectManager.GetFlyEndPosition(item.Key));
             }
 
-            resultTxt.text = $"+{LuckyWheelActivity.DescribeReward(reward)}";
+            // 宝箱扇区是一堆奖励，逐个念数字太乱
+            resultTxt.text = reward.RewardMap.Count > 1
+                ? $"Chest! {reward.RewardMap.Count} rewards"
+                : $"+{LuckyWheelActivity.DescribeReward(reward)}";
             resultTxt.gameObject.SetActive(true);
 
             _spinning = false;
@@ -190,8 +193,20 @@ namespace CasualGame
             int remain = Wheel.RemainSpins;
             tipTxt.text = $"Today {remain}/{Wheel.MaxSpins}";
 
-            SetSpinInteractable(remain > 0 && !_spinning);
-            spinBtnTxt.text = remain > 0 ? "SPIN" : "NO SPINS";
+            // 没次数时按钮先留着（点一下才收起并提示明天再来），所以只有转动中才不可点
+            bool canSpin = remain > 0 && !_spinning;
+            spinBtn.gameObject.SetActive(true);
+            spinBtn.interactable = !_spinning;
+            spinBtnTxt.text = canSpin ? "SPIN" : "NO SPINS";
+            // 按钮是 ColorTint，image.color 会被过渡覆盖，所以用文字颜色表示不可用
+            spinBtnTxt.color = canSpin ? Color.white : new Color(1f, 1f, 1f, 0.55f);
+        }
+
+        /// <summary>收起抽奖按钮，提示明天再来。</summary>
+        private void HideSpinButton()
+        {
+            spinBtn.gameObject.SetActive(false);
+            tipTxt.text = "Come back tomorrow";
         }
 
         private void SetSpinInteractable(bool interactable)

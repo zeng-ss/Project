@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Spine_UI_CupEntrance_SkeletonData
   m_EditorClassIdentifier: spine-unity::Spine.Unity.SkeletonDataAsset
   atlasAssets:
-  - {fileID: 11400000, guid: 456da3ea6075ca246a46bcb14be56d07, type: 2}
+  - {fileID: 11400000, guid: 7b3dfdc47599bca4098c912588f3ebde, type: 2}
   scale: 0.01
-  skeletonJSON: {fileID: 4900000, guid: 96278f9643ea5994f897afb8e1cff4a5, type: 3}
+  skeletonJSON: {fileID: 4900000, guid: ef686a4b21ab0634fbf85900cf481dab, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
     requiresBlendModeMaterials: 0

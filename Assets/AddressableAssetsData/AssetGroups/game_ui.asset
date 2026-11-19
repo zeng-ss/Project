@@ -45,6 +45,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 249f6f4add96901429d4e5c0ef33fc73
+    m_Address: TopActivityForm#11108
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 25addbe1cb58c4e0aa7ce0e55ee7a6d7
     m_Address: GetLifeDialog#12008
     m_ReadOnly: 0
@@ -75,6 +80,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ef64a816d11a0e4b992d2eebddb3a84
+    m_Address: TopActivityStageCell
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7258066228f824ba4ab52b172b1440b2
     m_Address: FailUIForm#11010
     m_ReadOnly: 0
@@ -85,8 +95,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9266aaf415ad2d842a9f6c4bfba82b17
+    m_Address: HomeTopBar
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99a4de228d6a14d4b84db1590d1c0ed6
     m_Address: Day1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 99c8f3ea5cbcbea48a00a6bd54dfc70d
+    m_Address: CupUIForm#11107
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -102,11 +122,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2873e0a62e7c2748a4594993ab64557
     m_Address: CupRankCell
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d2ea4c9bcfca9d3448385d36c6e15e75
-    m_Address: CupUIForm#11107
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

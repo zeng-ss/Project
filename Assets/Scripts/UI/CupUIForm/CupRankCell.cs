@@ -7,7 +7,7 @@ namespace CasualGame
 {
     public class CupRankCell : LoopListItemBase
     {
-        [SerializeField] private Image background, avatar, frame;
+        [SerializeField] private Image background, avatar;
         [SerializeField] private TMP_Text rankTxt, nameTxt, cupTxt;
         [SerializeField] private RewardCell rewardCell;
 
@@ -16,7 +16,7 @@ namespace CasualGame
         [SerializeField] private Color normalRankColor = new(0.45f, 0.3f, 0.15f, 1f);
 
         private AtlasLoader _atlas;
-        private int _lastAvatarId, _lastFrameId;
+        private int _lastAvatarId;
         private float _rowWidth;
 
         protected override void Awake()
@@ -26,7 +26,7 @@ namespace CasualGame
             _rowWidth = Rect.sizeDelta.x;
 
             // 宝箱骨架是 700 多的像素尺寸，缩到单元格大小
-            if (rewardCell != null) rewardCell.transform.localScale = Vector3.one * 0.2f;
+            if (rewardCell != null) rewardCell.transform.localScale = Vector3.one * 0.25f;
         }
 
         private void OnDestroy() => _atlas?.Dispose();
@@ -47,12 +47,6 @@ namespace CasualGame
             {
                 _lastAvatarId = item.AvatarId;
                 _atlas.LoadSprite(avatar, $"Assets/Game/Sprites/Avatar/Avatar_{item.AvatarId:00}.png");
-            }
-
-            if (_lastFrameId != item.FrameId)
-            {
-                _lastFrameId = item.FrameId;
-                _atlas.LoadSprite(frame, $"Assets/Game/Sprites/Avatar/Frame{item.FrameId}.png");
             }
 
             if (item.Rank <= 10)

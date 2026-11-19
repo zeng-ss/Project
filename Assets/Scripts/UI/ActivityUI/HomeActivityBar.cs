@@ -13,13 +13,16 @@ namespace CasualGame
     {
         [SerializeField] private RectTransform leftRoot;
         [SerializeField] private RectTransform rightRoot;
+        [SerializeField] private RectTransform topRoot;
 
         // Addressables 地址 = 资源文件名
         private const string ButtonPrefabPath = "ActivityButton";
+        private const string TopBarPrefabPath = "HomeTopBar";
 
         private readonly List<ActivityButton> _buttons = new();
         private readonly List<IHomeActivity> _builtActivities = new();
         private GameObject _buttonPrefab;
+        private HomeTopBar _topBar;
 
         private void OnEnable()
         {
@@ -56,11 +59,39 @@ namespace CasualGame
             {
                 if (!homeActivity.ShowEntry) continue;
 
+                if (homeActivity.ActivityPos == ActivityPos.Top)
+                {
+                    await BuildTopBar();
+                    _builtActivities.Add(homeActivity);
+                    continue;
+                }
+
                 ActivityButton button = CreateButton(homeActivity);
                 button.Setup(homeActivity);
                 _buttons.Add(button);
                 _builtActivities.Add(homeActivity);
             }
+        }
+
+        /// <summary>顶部横条只会有一个（头顶活动），建一次后面只刷新。</summary>
+        private async UniTask BuildTopBar()
+        {
+            if (_topBar != null)
+            {
+                _topBar.Refresh();
+                return;
+            }
+
+            GameObject prefab = await GameRoot.Res.LoadAsset<GameObject>(TopBarPrefabPath);
+            if (prefab == null)
+            {
+                Debug.LogError($"[HomeActivityBar] 找不到顶部横条预制体 Addressables:{TopBarPrefabPath}");
+                return;
+            }
+
+            RectTransform parent = topRoot != null ? topRoot : rightRoot;
+            _topBar = Instantiate(prefab, parent, false).GetComponent<HomeTopBar>();
+            _topBar.Refresh();
         }
 
         /// <summary>要展示的入口和已建好的是不是同一批（顺序也一致）。</summary>
@@ -94,9 +125,14 @@ namespace CasualGame
             };
         }
 
+        /// <summary>有还没播的加头盔动画就播一下（主界面拦截开始游戏时用）。</summary>
+        public void PlayTopBarGain() => _topBar?.PlayPendingGain();
+
         public void RefreshActivityBtn()
         {
             foreach (ActivityButton button in _buttons) button.Refresh();
+
+            _topBar?.Refresh();
         }
 
         public void Clear()
@@ -104,6 +140,12 @@ namespace CasualGame
             foreach (ActivityButton button in _buttons)
             {
                 Destroy(button.gameObject);
+            }
+
+            if (_topBar != null)
+            {
+                Destroy(_topBar.gameObject);
+                _topBar = null;
             }
 
             _buttons.Clear();

@@ -46,6 +46,7 @@
     LuckyWheelForm11105 = 11105,
     SevenDayLoginForm11106 = 11106,
     CupUIForm11107 = 11107,
+    TopActivityForm11108 = 11108,
     CasualCurrency12005 = 12005,
     GetLifeDialog12008 = 12008,
     EffectPool31005 = 31005,

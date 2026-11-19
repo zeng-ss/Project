@@ -76,6 +76,7 @@ namespace Custom.Activity
             RegisterActivity(new PiggyBankActivity());
             RegisterActivity(new LuckyWheelActivity());
             RegisterActivity(new CupActivity());
+            RegisterActivity(new TopActivity());
 
 #if UNITY_EDITOR
             var checkActivityTypes = System.Reflection.Assembly.GetExecutingAssembly()
