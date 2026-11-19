@@ -70,8 +70,8 @@ namespace Framework
             _groupRoots[groupName] = rect;
         }
 
-        /// <summary>取分组根节点，找不到回退 Default。</summary>
-        private RectTransform GetGroupRoot(string groupName)
+        /// 取分组根节点，找不到回退 Default
+        public RectTransform GetGroupRoot(string groupName)
         {
             if (!string.IsNullOrEmpty(groupName) && _groupRoots.TryGetValue(groupName, out RectTransform root))
             {

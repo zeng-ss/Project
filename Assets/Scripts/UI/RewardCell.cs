@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using Framework;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Unity.VisualScripting;
+using Sequence = DG.Tweening.Sequence;
 
 namespace CasualGame
 {
@@ -20,7 +22,7 @@ namespace CasualGame
 
         private string SpineAsset => "Treasure";
 
-        /// <summary>数量文字，外部要让它保持正立时用。</summary>
+        /// 数量文字，外部要让它保持正立时用 
         public RectTransform CountRect => (RectTransform)mCount.transform;
 
         protected virtual void Awake()
@@ -77,6 +79,20 @@ namespace CasualGame
             if (_showRewardPanelBtn == null) _showRewardPanelBtn = transform.GetChild(0).AddComponent<Button>();
             _showRewardPanelBtn.onClick.RemoveAllListeners();
             _showRewardPanelBtn.onClick.AddListener(() => RewardPreviewPanel.Show((RectTransform)transform, data));
+        }
+
+        public void MoveToTarget(Vector3 startPos, Vector3 targetPos, float delay, float duration = 0.3f,
+            System.Action onComplete = null)
+        {
+            var rect = (RectTransform)transform;
+            rect.DOKill();
+            rect.localPosition = startPos;
+            rect.localScale = Vector3.zero;
+
+            Sequence sequence = DOTween.Sequence().SetDelay(delay);
+            sequence.Append(rect.DOScale(Vector3.one, duration).SetEase(Ease.OutBack));
+            sequence.Join(rect.DOLocalMove(targetPos, duration).SetEase(Ease.OutCubic));
+            if (onComplete != null) sequence.OnComplete(() => onComplete.Invoke());
         }
     }
 }

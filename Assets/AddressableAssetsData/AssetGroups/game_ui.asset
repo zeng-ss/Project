@@ -55,6 +55,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2d464f992630eee49a608e6d99d75313
+    m_Address: TreasureClaimForm
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 366e4fe71ca5c48d8ad48ae1a4eac0d6
     m_Address: SettingDialog#11101
     m_ReadOnly: 0

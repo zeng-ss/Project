@@ -3,8 +3,10 @@
 // Desc : 
 //------------------------------------------------------------
 
+using System.Collections.Generic;
 using UnityEngine;
 using Custom.Activity;
+using Framework;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.Serialization;
@@ -80,7 +82,6 @@ namespace CasualGame
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.SettingDialog, @params);
         }
 
-        /*
         #region Test
 
         protected override void OnUpdate(float elapseSeconds, float realElapseSeconds)
@@ -95,12 +96,13 @@ namespace CasualGame
                     new ItemData((int)ItemType.ExpandRoad, 3),
                     new ItemData((int)ItemType.Undo, 4)
                 };
-                GameObject.Find("SpineT").GetComponent<RewardCell>().SetMultipleData(list, 2);
-                GameObject.Find("IconT").GetComponent<RewardCell>().SetData(list[1], new AtlasLoader());
+                // 必须放在 Dialog（order 200）这种比 TopcoverForm（999）低的组里，
+                // 否则面板会盖在飞行特效上面，金币全被面板的黑色遮罩挡住
+                TreasureClaimForm.Show(1, list, UIMgr.Instance.GetGroupRoot("Dialog")).Forget();
             }
+            
         }
 
         #endregion
-    */
     }
 }
