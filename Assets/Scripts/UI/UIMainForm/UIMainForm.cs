@@ -21,12 +21,6 @@ namespace CasualGame
         [FormerlySerializedAs("m_GameBtnText")] [SerializeField]
         private TextMeshProUGUI mGameBtnText;
 
-        [FormerlySerializedAs("m_Coin")] [SerializeField]
-        private CurrencyCell mCoin;
-
-        [FormerlySerializedAs("m_Energy")] [SerializeField]
-        private CurrencyCell mEnergy;
-
         [FormerlySerializedAs("m_ActivityBar")] [SerializeField]
         private HomeActivityBar mActivityBar;
 
@@ -40,19 +34,9 @@ namespace CasualGame
         {
             base.OnOpen(userData);
             mActivityBar.RefreshActivityBtn();
-            mCoin.SetData((int)ItemType.Coin, new AtlasLoader());
-            mEnergy.SetData((int)ItemType.Energy, new AtlasLoader());
-            mCoin.Spawn();
-            mEnergy.Spawn();
             mGameBtn.onClick.RemoveAllListeners();
             mGameBtn.onClick.AddListener(OnClick_GameBtn);
             mGameBtnText.text = LocalizationMgr.Instance.GetString("1") + " " + (ProxyManager.UserProxy.GameLevel + 1);
-        }
-
-        protected override void OnClose(bool isShutdown, object userData)
-        {
-            base.OnClose(isShutdown, userData);
-            mCoin.DeSpawn();
         }
 
         private void OnClick_GameBtn()

@@ -15,8 +15,7 @@ namespace CasualGame
             rect.anchoredPosition = direction * radius;
             CountRect.anchoredPosition = -direction * labelOffset;
 
-            var items = new List<ItemData>(reward.RewardMap.Count);
-            foreach (KeyValuePair<int, int> pair in reward.RewardMap) items.Add(new ItemData(pair.Key, pair.Value));
+            var items = reward.ItemDatas;
 
             if (items.Count > 1)
             {

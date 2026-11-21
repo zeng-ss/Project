@@ -25,20 +25,5 @@ namespace CasualGame
         {
             return (ItemShowStyle)item.Style;
         }
-
-        public static string GetPrize(this DRItemIAP iap)
-        {
-            return $"${iap.PrizeValue}";
-        }
-
-        public static string GetOriginalPrize(this DRItemIAP iap)
-        {
-            return $"${iap.OriginalPrize}";
-        }
-
-        public static string GetPrizeWithRate(this DRItemIAP iap, float rate)
-        {
-            return $"${(iap.PrizeValue / rate):F2}";
-        }
     }
 }

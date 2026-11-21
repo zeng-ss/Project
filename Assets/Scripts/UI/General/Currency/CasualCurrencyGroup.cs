@@ -4,8 +4,6 @@
 // Desc : 
 //------------------------------------------------------------
 
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using UnityEngine;
@@ -19,18 +17,15 @@ namespace CasualGame
         private static CasualCurrencyGroup m_casualCurrencyGroup;
         public static CasualCurrencyGroup GetCasualCurrencyGroup()
         {
-            // Unity 的 == 能识别「已销毁」，这里显式判断并清空
             if (m_casualCurrencyGroup == null) m_casualCurrencyGroup = null;
             return m_casualCurrencyGroup;
         }
 
         public static async void OnDepthChanged(IShowMaskInterface showMaskInterface)
         {
-            if (m_casualCurrencyGroup == null)
-                await EnsureGroupAsync();
+            if (m_casualCurrencyGroup == null) await EnsureGroupAsync();
 
-            if (!showMaskInterface.ShowCurrency || m_casualCurrencyGroup == null)
-                return;
+            if (!showMaskInterface.ShowCurrency || m_casualCurrencyGroup == null) return;
             m_casualCurrencyGroup.AddInterface(showMaskInterface);
         }
 

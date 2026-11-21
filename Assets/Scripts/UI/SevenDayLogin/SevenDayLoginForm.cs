@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Custom.Activity;
 using Cysharp.Threading.Tasks;
 using Framework;
@@ -95,11 +96,19 @@ namespace CasualGame
                 return;
             }
 
-            foreach (var reward in rewards)
+            if (rewards.Count == 1)
             {
-                EffectManager.PlayFlyEffect(
-                    new ItemData(reward.Key, reward.Value), claimBtn.transform.position,
-                    EffectManager.GetFlyEndPosition(reward.Key));
+                foreach (var reward in rewards)
+                {
+                    EffectManager.PlayFlyEffect(
+                        new ItemData(reward.Key, reward.Value), claimBtn.transform.position,
+                        EffectManager.GetFlyEndPosition(reward.Key));
+                }
+            }
+            else
+            {
+                TreasureClaimForm.Show(2, GameRoot.Config.GetTable<DRSevenDayLogin>().GetDataById(7).ItemDatas,
+                    UIMgr.Instance.GetGroupRoot("Dialog"));
             }
 
             Refresh();

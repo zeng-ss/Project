@@ -167,11 +167,7 @@ namespace CasualGame
 
             rewardCell.gameObject.SetActive(true);
 
-            var rewards = new List<ItemData>(config.RewardMap.Count);
-            foreach (KeyValuePair<int, int> pair in config.RewardMap)
-            {
-                rewards.Add(new ItemData(pair.Key, pair.Value));
-            }
+            var rewards = config.ItemDatas;
 
             // coinIdx 0 = 普通尺寸；横条里的奖励格只有 100x100，不能用大金币（270x150）
             if (rewards.Count == 1) rewardCell.SetData(rewards[0], _atlasLoader);

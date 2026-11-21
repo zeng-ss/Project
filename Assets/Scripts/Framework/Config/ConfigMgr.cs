@@ -25,11 +25,7 @@ namespace Framework
 
             LoadGlobalConfig();
             Register<DRActivityInfo>("tbactivityinfo", r => r.Id);
-            Register<DRDialogGuide>("tbdialogguide", r => r.Id);
-            Register<DRFingerGuide>("tbfingerguide", r => r.Id);
-            Register<DRGuide>("tbguide", r => r.Id);
             Register<DRItem>("tbitem", r => r.Id);
-            Register<DRItemIAP>("tbitemiap", r => r.Id);
             Register<DRSound>("tbsound", r => r.Id);
             Register<DRUIForm>("tbuiform", r => r.Id);
             Register<DRPiggyBank>("tbpiggybank", r => r.Id);

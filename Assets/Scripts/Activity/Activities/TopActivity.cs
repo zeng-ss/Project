@@ -193,11 +193,7 @@ namespace Custom.Activity
             if (!CanClaim) return null;
 
             DRTopActivity config = StageConfig;
-            var rewards = new List<ItemData>(config.RewardMap.Count);
-            foreach (KeyValuePair<int, int> pair in config.RewardMap)
-            {
-                rewards.Add(new ItemData(pair.Key, pair.Value));
-            }
+            var rewards = config.ItemDatas;
 
             RewardUtil.Grant(config.RewardMap);
 

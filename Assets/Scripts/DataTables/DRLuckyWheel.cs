@@ -21,5 +21,19 @@ namespace CasualGame
         /// </summary>
         [JsonConverter(typeof(ArrayToDictionaryConverter<int, int>))]
         public Dictionary<int, int> RewardMap { get; set; } = new();
+
+        public List<ItemData> ItemDatas
+        {
+            get
+            {
+                var items = new List<ItemData>(7);
+                foreach (var pair in RewardMap)
+                {
+                    items.Add(new ItemData(pair.Key, pair.Value));
+                }
+
+                return items;
+            }
+        }
     }
 }

@@ -31,10 +31,8 @@ namespace CasualGame
         public bool ShowMask => showMask;
         public bool ShowCurrency => showCurrency;
 
-        /// <summary>界面是否显示中（替代原 UIFormLogic.Visible）。</summary>
         public bool Visible => gameObject.activeSelf;
 
-        /// <summary>自身 Transform 缓存（替代原 UIFormLogic.CachedTransform）。</summary>
         public Transform CachedTransform => transform;
 
         public virtual bool UIAnimationFinish { get; set; }

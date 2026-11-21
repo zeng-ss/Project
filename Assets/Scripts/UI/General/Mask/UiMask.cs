@@ -32,10 +32,8 @@ namespace CasualGame
 
         private static Image _mask;
 
-        /// <summary>遮罩当前是不是亮着。</summary>
         public static bool IsShowing => _mask != null && _mask.gameObject.activeSelf;
 
-        /// <summary>显示全屏遮罩。duration = 0 表示直接显示，不做淡入。</summary>
         public static Image Show(float alpha = 0.95f, float duration = 0.12f)
         {
             Image mask = GetOrCreate();
@@ -51,11 +49,9 @@ namespace CasualGame
             return mask;
         }
 
-        /// <summary>收起遮罩，并把保持在上面的对象还原回原来的层级。</summary>
         public static void Hide(float duration = 0.18f)
         {
             ReleaseAllVisible();
-
             if (_mask == null || !_mask.gameObject.activeSelf) return;
 
             _mask.DOKill();
@@ -63,7 +59,7 @@ namespace CasualGame
             {
                 _mask.DOFade(0f, duration).OnComplete(() =>
                 {
-                    if (_mask != null) _mask.gameObject.SetActive(false);
+                    _mask.gameObject.SetActive(false);
                 });
 
                 return;
@@ -138,7 +134,6 @@ namespace CasualGame
             entry.Canvas.sortingOrder = entry.OldOrder;
         }
 
-        /// <summary>遮罩挂在 TopcoverForm 上（它是最上层那个分组），所以能盖住所有界面。</summary>
         private static Image GetOrCreate()
         {
             if (_mask != null) return _mask;
