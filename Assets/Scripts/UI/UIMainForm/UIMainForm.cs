@@ -68,7 +68,7 @@ namespace CasualGame
             if (!EnergyManager.CanUseEnergy())
             {
                 UGUIParams @params = UGUIParams.Create().AddValue("fromHome", true);
-                Framework.UIMgr.Instance.OpenUIForm(UIFormType.GetLifeDialog, @params);
+                UIMgr.Instance.OpenUIForm(UIFormType.GetLifeDialog, @params);
                 return;
             }
 
@@ -87,6 +87,7 @@ namespace CasualGame
         protected override void OnUpdate(float elapseSeconds, float realElapseSeconds)
         {
             base.OnUpdate(elapseSeconds, realElapseSeconds);
+            /*
             if (Input.GetKeyDown(KeyCode.A))
             {
                 var list = new List<ItemData>
@@ -100,7 +101,28 @@ namespace CasualGame
                 // 否则面板会盖在飞行特效上面，金币全被面板的黑色遮罩挡住
                 TreasureClaimForm.Show(1, list, UIMgr.Instance.GetGroupRoot("Dialog")).Forget();
             }
-            
+            */
+            /*
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+                TopActivityRecorder.RecordWin();
+                TopActivityRecorder.RecordWin();
+                TopActivityRecorder.RecordWin();
+                TopActivityRecorder.RecordWin();
+                TopActivityRecorder.RecordWin();
+                FindAnyObjectByType<HomeTopBar>().Refresh();
+            }
+
+            if (Input.GetKeyDown(KeyCode.D))
+            {
+                TopActivityRecorder.RecordLose();
+                FindAnyObjectByType<HomeTopBar>().Refresh();
+            }
+
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                FindAnyObjectByType<HomeTopBar>().Refresh();
+            }*/
         }
 
         #endregion

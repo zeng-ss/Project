@@ -25,7 +25,7 @@ namespace CasualGame
                 return;
             }
 
-            if (items.Count == 1) SetData(items[0], atlas, 0);
+            if (items.Count == 1) SetData(items[0], atlas);
         }
     }
 }

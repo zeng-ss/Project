@@ -13,6 +13,7 @@ namespace CasualGame
         public long pastTimeMillTime;
         private bool _isInit = false;
         private float _timeTick = 0f;
+        private double _timeAccumulator;
 
         private void Awake()
         {
@@ -23,7 +24,14 @@ namespace CasualGame
         {
             if (!_isInit || pastTimeMillTime <= 0) return;
 
-            pastTimeMillTime += (int)(Time.unscaledDeltaTime * 1000);
+            // 调试倍速：只影响本次运行，退出播放就恢复
+            _timeAccumulator += Time.unscaledDeltaTime * 1000.0 * DebugTime.Speed;
+            long wholeMs = (long)_timeAccumulator;
+            if (wholeMs != 0)
+            {
+                pastTimeMillTime += wholeMs;
+                _timeAccumulator -= wholeMs;
+            }
 
             if (_timeTick > 1f)
             {
@@ -55,7 +63,9 @@ namespace CasualGame
 
         public int GetTimeStampOfSeconds()
         {
-            return (int)(pastTimeMillTime / 1000);
+            // 没有服务器时间时用 DebugTime 的虚拟时钟兜底（它带倍速），偏移统一在这里叠加
+            long nowMs = pastTimeMillTime > 0 ? pastTimeMillTime : DebugTime.NowMilliseconds;
+            return (int)(nowMs / 1000 + DebugTime.OffsetSeconds);
         }
     }
 }

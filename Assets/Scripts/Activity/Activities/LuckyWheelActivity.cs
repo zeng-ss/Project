@@ -138,7 +138,8 @@ namespace Custom.Activity
 
         private static int TodayKey()
         {
-            System.DateTime now = System.DateTime.Now;
+            System.DateTime now = System.DateTimeOffset
+                .FromUnixTimeSeconds(ActivityHelper.NowSeconds).ToLocalTime().DateTime;
             return now.Year * 10000 + now.Month * 100 + now.Day;
         }
     }

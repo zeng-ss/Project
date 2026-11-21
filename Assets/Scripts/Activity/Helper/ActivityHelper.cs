@@ -19,9 +19,9 @@ namespace Custom.Activity
 
         private static long GetCurrentTimestamp()
         {
-            // GameManager 的服务器时间可能还没初始化（为 0），这时用本机真实时间兜底
+            // GameManager 的服务器时间可能还没初始化（为 0），这时用 DebugTime 的虚拟时钟兜底
             long timestamp = GameManager.Instance != null ? GameManager.Instance.GetTimeStampOfSeconds() : 0;
-            return timestamp > 0 ? timestamp : DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            return timestamp > 0 ? timestamp : DebugTime.VirtualNowSeconds;
         }
 
         /// <summary>当前 Unix 秒，统一走这里避免服务器时间未初始化时算出天文数字。</summary>

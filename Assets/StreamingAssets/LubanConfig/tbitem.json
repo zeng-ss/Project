@@ -58,5 +58,17 @@
     "name": "Colored",
     "icons": "icon_item_ColorTray",
     "style": 4
+  },
+  {
+    "id": 7,
+    "name": "Helmet",
+    "icons": "Side_Top",
+    "style": 2
+  },
+  {
+    "id": 8,
+    "name": "Cup",
+    "icons": "Cup",
+    "style": 2
   }
 ]

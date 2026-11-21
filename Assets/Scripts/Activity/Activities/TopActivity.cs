@@ -13,7 +13,7 @@ namespace Custom.Activity
         public int Stage { get; set; } = 1;
 
         /// <summary>当前阶段已累计的头盔数。</summary>
-        public int Helmet { get; set; }
+        public int HelmetNum { get; set; }
 
         public TopActivityData(int activityId) : base(activityId)
         {
@@ -59,18 +59,39 @@ namespace Custom.Activity
 
         protected override TopActivityData CreateActivityData() => new((int)ActivityType);
 
-        /// <summary>还没在主页横条上播过的加头盔数量（通关累加，播完清零）。</summary>
-        public static int PendingGain { get; private set; }
+        // 每次通关的倍率排队，横条一次播一次，避免几次连赢攒成 +150 这种超过上限的数字
+        private static readonly List<int> PendingGains = new();
 
-        /// <summary>取走待播的头盔数量。</summary>
+        public static bool HasPendingGain => PendingGains.Count > 0;
+
+        /// <summary>队首还没在主页横条上播过的加头盔数量（最大就是 x100）。</summary>
+        public static int PendingGain => PendingGains.Count > 0 ? PendingGains[0] : 0;
+
+        /// <summary>队列里所有还没播的加头盔总数：横条拿它换算出"动画开始前"的显示值。</summary>
+        public static int PendingGainTotal
+        {
+            get
+            {
+                int total = 0;
+                foreach (int gain in PendingGains) total += gain;
+                return total;
+            }
+        }
+
+        /// <summary>取走队首的加头盔数量，后面的下次再播。</summary>
         public static int TakePendingGain()
         {
-            int gain = PendingGain;
-            PendingGain = 0;
+            if (PendingGains.Count == 0) return 0;
+
+            int gain = PendingGains[0];
+            PendingGains.RemoveAt(0);
             return gain;
         }
 
         public override void Initial() => CheckCycle();
+
+        /// <summary>调试时间跳变后重算周期：换期就清空连赢与阶段进度。</summary>
+        public void RefreshTimeState() => CheckCycle();
 
         public override void Activate() => Data.isEnabled = true;
 
@@ -92,8 +113,8 @@ namespace Custom.Activity
             CheckCycle();
             Data.Streak++;
             int gain = GetMultiplier(Data.Streak);
-            Data.Helmet += gain;
-            PendingGain += gain;
+            Data.HelmetNum += gain;
+            PendingGains.Add(gain);
             SaveImmediately();
             return gain;
         }
@@ -151,16 +172,16 @@ namespace Custom.Activity
 
         public int NeedHelmet => StageConfig?.NeedHelmet ?? 0;
 
-        public int Helmet => Data.Helmet;
+        public int Helmet => Data.HelmetNum;
 
         /// <summary>当前阶段进度 0~1，主页横条用。</summary>
-        public float Progress => NeedHelmet > 0 ? UnityEngine.Mathf.Clamp01(Data.Helmet / (float)NeedHelmet) : 0f;
+        public float Progress => NeedHelmet > 0 ? UnityEngine.Mathf.Clamp01(Data.HelmetNum / (float)NeedHelmet) : 0f;
 
         /// <summary>还有奖励没领 / 动画没播：用来挡住"开始游戏"按钮。</summary>
-        public bool HasPendingReward => PendingGain > 0 || CanClaim;
+        public bool HasPendingReward => HasPendingGain || CanClaim;
 
         /// <summary>当前阶段满了，可以领奖。</summary>
-        public bool CanClaim => !AllDone && NeedHelmet > 0 && Data.Helmet >= NeedHelmet;
+        public bool CanClaim => !AllDone && NeedHelmet > 0 && Data.HelmetNum >= NeedHelmet;
 
         /// <summary>
         /// 领当前阶段的奖励并进入下一阶段（多余的头盔会带到下一阶段）。
@@ -181,7 +202,7 @@ namespace Custom.Activity
             RewardUtil.Grant(config.RewardMap);
 
             Data.Stage++;
-            Data.Helmet -= config.NeedHelmet;
+            Data.HelmetNum -= config.NeedHelmet;
             SaveImmediately();
             return rewards;
         }
@@ -200,7 +221,8 @@ namespace Custom.Activity
             Data.cycleNum = cycle;
             Data.Streak = 0;
             Data.Stage = 1;
-            Data.Helmet = 0;
+            Data.HelmetNum = 0;
+            PendingGains.Clear();
             Save();
         }
     }

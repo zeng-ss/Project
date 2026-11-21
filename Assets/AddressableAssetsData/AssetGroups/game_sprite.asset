@@ -55,6 +55,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 496086cb860e58b41b5eac4261a6ef4c
+    m_Address: Side_Top
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5a02db64caa91449eb087c300cb8047f
     m_Address: Magenta
     m_ReadOnly: 0
@@ -120,11 +125,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 90426b589ef614fa682c4188405f12f6
-    m_Address: Coin_1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 90b57d1a4d4e04b7f960efe7b75b5b0b
     m_Address: Yellow
     m_ReadOnly: 0
@@ -147,11 +147,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: af743966108f13f489358c2d163aee30
     m_Address: Frame5
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b512a373789d94fa99decd6fe8ac1b6c
-    m_Address: Coin_2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

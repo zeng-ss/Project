@@ -167,7 +167,14 @@ public class TimeUtils
     /// <summary>
     /// 当前系统时间戳：单位：s
     /// </summary>
-    public static long NowTimeStamp => GameManager.Instance.GetTimeStampOfSeconds();
+    public static long NowTimeStamp
+    {
+        get
+        {
+            long timestamp = GameManager.Instance != null ? GameManager.Instance.GetTimeStampOfSeconds() : 0;
+            return timestamp > 0 ? timestamp : DebugTime.VirtualNowSeconds;
+        }
+    }
 
     public static int DateDiff(long startTS, long endTS)
     {

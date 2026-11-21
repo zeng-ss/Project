@@ -69,12 +69,7 @@ namespace Framework
 
             CurrentSceneName = Constant.Scene.Home;
 
-            // 6. 按进度决定进主界面还是直接进对局
-            int level = ProxyManager.UserProxy.GameLevel;
-            bool straightToGame = level >= GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12)
-                                  && !EnergyManager.CanUseEnergy(1);
-
-            UIMgr.Instance.OpenUIForm(straightToGame ? UIFormType.UIGameForm : UIFormType.UIMainForm);
+            UIMgr.Instance.OpenUIForm(UIFormType.UIMainForm);
 
             IsBooting = false;
         }

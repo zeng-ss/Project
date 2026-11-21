@@ -2,10 +2,8 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 using CasualGame;
-using System.Collections.Generic;
-using Custom.Activity;
-using Cysharp.Threading.Tasks;
 using System.Threading;
+using System.Threading.Tasks;
 
 public enum FlyEffectType
 {
@@ -13,6 +11,7 @@ public enum FlyEffectType
     Up,
     Target,
 }
+
 public static class EffectManager
 {
     /// <summary>
@@ -112,10 +111,27 @@ public static class EffectManager
 
     public static Vector2 UIWorldPosToUiLocalPos(Vector3 worldPos)
     {
-        Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(Framework.UIMgr.Instance.MainCanvas.worldCamera, worldPos);
+        Vector2 screenPoint =
+            RectTransformUtility.WorldToScreenPoint(Framework.UIMgr.Instance.MainCanvas.worldCamera, worldPos);
         var floatForm = Framework.UIMgr.Instance.GetUIForm<TopcoverForm>(UIFormType.TopcoverForm);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(floatForm.Rect, screenPoint, Framework.UIMgr.Instance.MainCanvas.worldCamera, out Vector2 localPos);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(floatForm.Rect, screenPoint,
+            Framework.UIMgr.Instance.MainCanvas.worldCamera, out Vector2 localPos);
         return localPos;
+    }
+
+    public static async Task<EffectPool> SpawnEffect(ItemData itemData, bool showTxt = false)
+    {
+        RectTransform loadingGroup = TopcoverForm.Instance.Rect;
+        EffectPool effectCell = await PrefabPool.Instance.Spawn<EffectPool>(31005, CancellationToken.None);
+        if (effectCell == null)
+        {
+            Debug.LogError("[EffectManager] 特效对象创建失败");
+        }
+
+        effectCell.transform.SetParent(loadingGroup);
+        effectCell.SetData(itemData, showTxt);
+        effectCell.ChangeSize(90);
+        return effectCell;
     }
 
     /// <summary>
@@ -177,8 +193,9 @@ public static class EffectManager
 
             // 计算随机起始位置（圆形分布）
             var randomStartPos = uiStartPos +
-                new Vector2(Mathf.Sin((float)angle * randomFloat), Mathf.Cos((float)angle * randomFloat)) *
-                UnityEngine.Random.Range(flyParams.Radius * 0.9f, flyParams.Radius * 1.1f);
+                                 new Vector2(Mathf.Sin((float)angle * randomFloat),
+                                     Mathf.Cos((float)angle * randomFloat)) *
+                                 UnityEngine.Random.Range(flyParams.Radius * 0.9f, flyParams.Radius * 1.1f);
 
             effT.localPosition = randomStartPos;
             effT.localScale = Vector3.one * 0.4f;
@@ -190,8 +207,10 @@ public static class EffectManager
                     effectSequence
                         .AppendCallback(() => effectCell.gameObject.SetActive(true))
                         .Append(effT.DOScale(0.8f, 0.2f).SetEase(Ease.OutBack, 10f))
-                        .Join(effT.DOLocalMove(randomStartPos + new Vector2(0, flyParams.Radius * 0.3f), 0.1f).SetEase(Ease.InSine))
-                        .Append(effT.DOLocalMove(randomStartPos - new Vector2(0, flyParams.Radius * 1.3f), 0.4f).SetEase(Ease.OutSine))
+                        .Join(effT.DOLocalMove(randomStartPos + new Vector2(0, flyParams.Radius * 0.3f), 0.1f)
+                            .SetEase(Ease.InSine))
+                        .Append(effT.DOLocalMove(randomStartPos - new Vector2(0, flyParams.Radius * 1.3f), 0.4f)
+                            .SetEase(Ease.OutSine))
                         .AppendCallback(effectCell.PlayTrailParticle)
                         .Append(effT.DOLocalMove(uiEndPos, 0.3f).SetEase(Ease.InSine))
                         .AppendCallback(() =>
@@ -208,10 +227,7 @@ public static class EffectManager
                         .Join(effectCell.Icon.DOFade(0.3f, 0.3f).SetEase(Ease.InSine))
                         .AppendInterval(0.5f);
 
-                    effectSequence.OnComplete(() =>
-                    {
-                        PrefabPool.Instance.DeSpawn(effectCell);
-                    });
+                    effectSequence.OnComplete(() => { PrefabPool.Instance.DeSpawn(effectCell); });
                     break;
                 }
                 case FlyEffectType.Up:
@@ -271,7 +287,8 @@ public static class EffectManager
     /// <param name="endPos">结束位置</param>
     /// <param name="onFirstCompleted">第一个特效完成回调</param>
     /// <param name="onAllCompleted">所有特效完成回调</param>
-    public static void PlayFlyEffect(ItemData itemData, Vector3 startPos, Vector3 endPos, Action onFirstCompleted = null, Action onAllCompleted = null, float size = 90f, bool isPlaySound = true)
+    public static void PlayFlyEffect(ItemData itemData, Vector3 startPos, Vector3 endPos,
+        Action onFirstCompleted = null, Action onAllCompleted = null, float size = 90f, bool isPlaySound = true)
     {
         if (itemData.num <= 0)
         {
@@ -280,7 +297,8 @@ public static class EffectManager
             return;
         }
 
-        var flyParams = FlyEffectParams.Create(itemData, startPos, endPos, onFirstCompleted, onAllCompleted, size: size);
+        var flyParams =
+            FlyEffectParams.Create(itemData, startPos, endPos, onFirstCompleted, onAllCompleted, size: size);
         IEffectTarget effectTarget = GetEffectTarget(itemData.id);
         FlyEffectType flyEffectType = effectTarget == null ? FlyEffectType.Up : FlyEffectType.Target;
         switch (flyEffectType)
@@ -298,11 +316,9 @@ public static class EffectManager
             {
                 if (effectTarget != null)
                 {
-                    flyParams.OnSingleCompleted = () =>
-                    {
-                        effectTarget.PlayParticle();
-                    };
+                    flyParams.OnSingleCompleted = () => { effectTarget.PlayParticle(); };
                 }
+
                 break;
             }
         }
@@ -316,22 +332,14 @@ public static class EffectManager
         if (casualCurrencyGroup == null) return null;
 
         CurrencyCell currencyCell = casualCurrencyGroup.GetCurrencyCell(itemId);
-        if (currencyCell != null)
-        {
-            return currencyCell;
-        }
-
-        UIMainForm uIMainForm = Framework.UIMgr.Instance.GetUIForm<UIMainForm>(UIFormType.UIMainForm);
-        if (uIMainForm != null)
-        {
-
-        }
-        return null;
+        return currencyCell != null ? currencyCell : null;
     }
 
-    public static void PlayFlyEffectToTarget(ItemData itemData, Vector3 startPos, Vector3 endPos, Action onFirstCompleted = null, Action onAllCompleted = null, float size = 90f, bool isPlaySound = true)
+    public static void PlayFlyEffectToTarget(ItemData itemData, Vector3 startPos, Vector3 endPos,
+        Action onFirstCompleted = null, Action onAllCompleted = null, float size = 90f, bool isPlaySound = true)
     {
-        var flyParams = FlyEffectParams.Create(itemData, startPos, endPos, onFirstCompleted, onAllCompleted, size: size);
+        var flyParams =
+            FlyEffectParams.Create(itemData, startPos, endPos, onFirstCompleted, onAllCompleted, size: size);
         flyParams.OnSingleCompleted = () =>
         {
             if (isPlaySound)

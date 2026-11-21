@@ -71,7 +71,7 @@ namespace CasualGame
             _items = new List<ItemData>(item.Row.RewardMap.Count);
             foreach (KeyValuePair<int, int> pair in item.Row.RewardMap) _items.Add(new ItemData(pair.Key, pair.Value));
             if (_items.Count > 1) rewardCell.SetMultipleData(_items, item.Row.Stage >= 8 ? 4 : 3).Forget();
-            else if (_items.Count == 1) rewardCell.SetData(_items[0], _atlas, 0);
+            else if (_items.Count == 1) rewardCell.SetData(_items[0], _atlas);
         }
 
         public override void OnRecycleBase()

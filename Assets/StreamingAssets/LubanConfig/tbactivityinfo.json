@@ -44,7 +44,7 @@
     "unlockLv": 10,
     "conditionType": 0,
     "duration": 48,
-    "interval": 24,
+    "interval": 0,
     "spinePath": "-1"
   }
 ]

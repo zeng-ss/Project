@@ -18,43 +18,26 @@ namespace CasualGame
         [SerializeField] private SkeletonGraphic treasureGraphic;
         private Button _showRewardPanelBtn;
 
-        private Vector2 _iconSize;
 
         private string SpineAsset => "Treasure";
 
         /// 数量文字，外部要让它保持正立时用 
         public RectTransform CountRect => (RectTransform)mCount.transform;
 
-        protected virtual void Awake()
-        {
-            if (mIcon != null)
-            {
-                _iconSize = mIcon.rectTransform.sizeDelta;
-            }
-        }
-
-        public void SetData(ItemData data, AtlasLoader atlasLoader, int coinIdx = 1)
+        public void SetData(ItemData data, AtlasLoader atlasLoader)
         {
             treasureGraphic?.gameObject.SetActive(false);
             // 池子复用时可能是从「宝箱」状态切回来的，图标和数量要重新打开
             mIcon.gameObject.SetActive(true);
-            mCount.gameObject.SetActive(true);
+            mCount?.gameObject.SetActive(true);
             _showRewardPanelBtn?.onClick.RemoveAllListeners();
+            if (mCount != null) mCount.text = data.StyleNum();
 
-            mCount.text = data.StyleNum();
-            if (data.id == (int)ItemType.Coin)
-            {
-                // 池子复用会留着上次金币的放大尺寸，非金币时要还原
-                mIcon.rectTransform.sizeDelta = coinIdx == 1 ? new Vector2(270f, 150f) : _iconSize;
-                atlasLoader.LoadSprite(mIcon, data.GetSpritePath(coinIdx));
-                return;
-            }
-
-            mIcon.rectTransform.sizeDelta = _iconSize;
+            // 金币显示哪一档由 ItemData.GetSpritePath() 按数量决定
             atlasLoader.LoadSprite(mIcon, data.GetSpritePath());
         }
 
-        public async UniTaskVoid SetMultipleData(List<ItemData> data, int rank = 0)
+        public async UniTaskVoid SetMultipleData(List<ItemData> data, int rank = 2)
         {
             mCount?.gameObject.SetActive(false);
             mIcon?.gameObject.SetActive(false);

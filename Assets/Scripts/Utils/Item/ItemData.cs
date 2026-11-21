@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace CasualGame
 {
@@ -34,6 +35,11 @@ namespace CasualGame
             _drItem = ProxyManager.UserProxy.ItemTables.GetDataById(id);
         }
 
+        public void SetNum(int num)
+        {
+            this.num = num;
+        }
+
         public string StyleNum()
         {
             return ItemUtils.GetNumByStyle(_drItem, num);
@@ -44,16 +50,34 @@ namespace CasualGame
             return ItemUtils.GetMultNumByStyle(_drItem, num);
         }
 
-        public string GetSpritePath(int index = 0)
-        {
-            string assetPath = AtlasLoader.SpritePath + Constant.AtlasId.Item + "/" + GetIconName(index) + ".png";
-            return assetPath;
-        }
+        public string GetSpritePath() => BuildPath(GetIconName());
 
-        public string GetIconName(int index = 0)
+        /// <summary>单个图标：飞行特效、奖励飞入这类场景用，金币固定取单枚的那张。</summary>
+        public string GetSingleSpritePath() => BuildPath(GetIconName(true));
+
+        private static string BuildPath(string iconName) =>
+            AtlasLoader.SpritePath + Constant.AtlasId.Item + "/" + iconName + ".png";
+
+        /// <summary>
+        /// 图标名。金币按数量分档（1 枚 Coin_1、≤200 Coin_2、再多 Coin_3）；
+        /// forceFirst = true 时固定取配置里的第一张，不看数量。
+        /// </summary>
+        public string GetIconName(bool forceFirst = false)
         {
-            string[] iconNames = _drItem.Icons.Split(",");
-            return iconNames[index];
+            string[] iconNames = _drItem.Icons.Split(',');
+
+            int index = 0;
+            if (!forceFirst && id == (int)ItemType.Coin)
+            {
+                index = num switch
+                {
+                    <= 1 => 1,
+                    <= 200 => 2,
+                    _ => 3
+                } - 1;      // 配置里是 Coin_1..Coin_n，这里换成 0 基下标
+            }
+
+            return iconNames[Mathf.Clamp(index, 0, iconNames.Length - 1)];
         }
     }
 }

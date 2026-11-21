@@ -72,6 +72,8 @@ namespace CasualGame.CoffeeAway
 
         private void Win()
         {
+            // 顶部横条活动：通关记一次连赢
+            TopActivityRecorder.RecordWin();
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.WinUIForm);
             if (ProxyManager.UserProxy.GameLevel >= 89) // 循环
             {
@@ -165,7 +167,8 @@ namespace CasualGame.CoffeeAway
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.NewItemDialog, uiParams);
             }
 
-            await UniTask.WaitUntil(() => Framework.UIMgr.Instance.GetUIForm<UIGameForm>(UIFormType.UIGameForm) != null);
+            await UniTask.WaitUntil(() =>
+                Framework.UIMgr.Instance.GetUIForm<UIGameForm>(UIFormType.UIGameForm) != null);
             var form = Framework.UIMgr.Instance.GetUIForm<UIGameForm>(UIFormType.UIGameForm);
             form.UpdateVisual();
             form.SetBtnShow(level != 1);

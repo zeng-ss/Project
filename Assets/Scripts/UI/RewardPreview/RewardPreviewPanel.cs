@@ -138,7 +138,7 @@ namespace CasualGame
                 // 池子不负责激活（模板本身是关的），这里显式打开
                 cell.gameObject.SetActive(true);
                 cell.transform.localPosition = new Vector3((i - (rewards.Count - 1) * 0.5f) * step, 0f, 0f);
-                cell.SetData(rewards[i], _atlas, 0);
+                cell.SetData(rewards[i], _atlas);
                 _items.Add(cell);
             }
         }

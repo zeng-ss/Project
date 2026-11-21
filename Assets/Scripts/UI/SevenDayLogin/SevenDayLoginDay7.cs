@@ -59,7 +59,7 @@ namespace CasualGame
             _tween?.Kill(true);
             transform.localScale = Vector3.zero;
 
-            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetDelay(0.8f);
+            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetDelay(0.5f);
             sequence.Append(transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack));
 
             if (_claimable)

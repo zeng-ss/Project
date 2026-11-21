@@ -51,9 +51,6 @@ namespace CasualGame.CoffeeAway
 
             _mRewardCount = GameRoot.Config.GetGlobalInt("CoinPerLevel");
 
-            // 顶部横条活动：通关记一次连赢
-            TopActivityRecorder.RecordWin();
-
             claimBtn.onClick.RemoveAllListeners();
             lookAdBtn.onClick.RemoveAllListeners();
             claimBtn.onClick.AddListener(() => GetReward(_mRewardCount));
@@ -214,7 +211,9 @@ namespace CasualGame.CoffeeAway
                     await UniTask.Delay(300);
 
                     Close();
+                    // 先把下一局重置好，再回主界面看顶部活动的加头盔动画
                     CoffeeAwayGame.Instance.Restart();
+                    SceneHelper.LoadHomeScene(0);
                 });
         }
     }

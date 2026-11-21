@@ -59,8 +59,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a77ddb7ed41742f4bc1eb8960e3592b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AssetId: 0
-  PoolCount: 0
+  poolCount: 0
   m_Coin: {fileID: 9173152973469927980}
   m_Heart: {fileID: 784601226883397773}
 --- !u!1001 &1930153711058696202
@@ -151,6 +150,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5640519240825596518, guid: 3b658d261d23a408d94508c6c06be2d8, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 0a065271595927edb0e0ed24bf8afca0, type: 3}
     - target: {fileID: 7315216429516616231, guid: 3b658d261d23a408d94508c6c06be2d8, type: 3}
       propertyPath: m_Name
       value: Coin

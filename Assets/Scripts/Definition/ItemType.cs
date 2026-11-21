@@ -12,6 +12,8 @@
         Shuffle = 4, // CarSort 随机打乱道具
         ExpandRoad = 5, // CarSort 道路扩容道具
         EliminateColor = 6, // CarSort 消除颜色道具
+        Helmet = 7,
+        Cup = 8,
 
         //特殊玩法
         Hidden = 20, //问号

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Custom.Activity;
-using Spine.Unity;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +18,8 @@ namespace CasualGame
         [SerializeField] private TMP_Text progressTxt;
         [SerializeField] private Image progressFill;
         [SerializeField] private TMP_Text streakTxt;
+        [Tooltip("进度条满进度时的宽度；0 = 按 Bar 宽度自动算")]
+        [SerializeField] private float fillFullWidth;
 
         [Header("阶段列表")]
         [SerializeField] private LoopListBase loopList;
@@ -32,6 +33,7 @@ namespace CasualGame
         private static readonly int[] Multipliers = { 1, 5, 10, 50, 100 };
 
         private readonly List<TopActivityStageItemData> _items = new();
+        private float _fillHeight;
 
         protected override void OnOpen(object userData)
         {
@@ -39,6 +41,9 @@ namespace CasualGame
 
             closeBtn.onClick.RemoveAllListeners();
             closeBtn.onClick.AddListener(Close);
+
+            InitProgressBar();
+            Activity?.RefreshTimeState();
 
             BuildList();
             Refresh();
@@ -63,7 +68,7 @@ namespace CasualGame
             loopList.Init(_items, cellPrefab);
         }
 
-        private void Refresh()
+        public void Refresh()
         {
             TopActivity activity = Activity;
             if (activity == null) return;
@@ -73,7 +78,7 @@ namespace CasualGame
                 : "Starts in " + activity.GetNextRoundRemainTimeText();
 
             progressTxt.text = activity.AllDone ? "MAX" : $"{activity.Helmet}/{activity.NeedHelmet}";
-            progressFill.fillAmount = activity.AllDone ? 1f : activity.Progress;
+            SetProgress(activity.AllDone ? 1f : activity.Progress);
             //streakTxt.text = $"Win streak {activity.Streak}   x{activity.Multiplier}";
 
             foreach (TopActivityStageItemData item in _items)
@@ -83,6 +88,27 @@ namespace CasualGame
             }
 
             loopList.RefreshAllItems();
+        }
+
+        // ---------------- 进度条（改宽度，不用 fillAmount） ----------------
+
+        private void InitProgressBar()
+        {
+            RectTransform rect = progressFill.rectTransform;
+            _fillHeight = rect.sizeDelta.y;
+
+            if (fillFullWidth <= 0f)
+            {
+                var bar = rect.parent as RectTransform;
+                fillFullWidth = bar != null ? bar.rect.width - rect.anchoredPosition.x * 2f : rect.sizeDelta.x;
+            }
+
+            progressFill.fillAmount = 1f;
+        }
+
+        private void SetProgress(float progress)
+        {
+            progressFill.rectTransform.sizeDelta = new Vector2(fillFullWidth * Mathf.Clamp01(progress), _fillHeight);
         }
     }
 }
