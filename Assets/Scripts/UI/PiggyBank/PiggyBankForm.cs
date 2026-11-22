@@ -9,7 +9,7 @@ namespace CasualGame
     /// <summary>
     /// 档位数据来自 tbpiggybank.json（DRPiggyBank）。
     /// </summary>
-    public class PiggyBankForm : ScaleDialog
+    public class PiggyBankForm : ActivityChild<PiggyBankActivity>
     {
         [SerializeField] private RectTransform mProgressFill;
         [SerializeField] private TextMeshProUGUI mProgressTxt, mDescTxt;
@@ -17,7 +17,6 @@ namespace CasualGame
         [SerializeField] private Button mClaimBtn, mCloseBtn;
         private const int MaxFillSizeX = 548;
 
-        private static PiggyBankActivity Piggy => ActivityManager.GetActivity<PiggyBankActivity>();
 
         protected override void OnOpen(object userData)
         {
@@ -32,9 +31,9 @@ namespace CasualGame
 
         private void OnClickClaim()
         {
-            if (Piggy == null) return;
+            if (Activity == null) return;
 
-            int amount = Piggy.Claim();
+            int amount = Activity.Claim();
             if (amount <= 0) return;
 
             ItemData itemData = new ItemData((int)ItemType.Coin, amount);
@@ -47,17 +46,17 @@ namespace CasualGame
 
         private void Refresh()
         {
-            if (Piggy == null) return;
-            int cur = Piggy.CurrentCoinNum;
-            int cap = Piggy.Capacity;
+            if (Activity == null) return;
+            int cur = Activity.CurrentCoinNum;
+            int cap = Activity.Capacity;
             if (cap <= 0)
             {
                 Debug.LogError("有问题");
                 return;
             }
 
-            int tier = Piggy.TierIndex;
-            int tierCount = Piggy.TierCount;
+            int tier = Activity.TierIndex;
+            int tierCount = Activity.TierCount;
             mProgressTxt.text = $"{cur}/{cap}";
 
             mProgressFill.DOKill();
@@ -66,7 +65,7 @@ namespace CasualGame
                 .SetEase(Ease.OutCubic)
                 .SetUpdate(true);
 
-            bool canClaim = Piggy.CanClaim;
+            bool canClaim = Activity.CanClaim;
             mClaimBtn.gameObject.SetActive(canClaim);
             mDescTxt.text = canClaim
                 ? $"Coin Bank is full!\nClaim {cur} coins now."

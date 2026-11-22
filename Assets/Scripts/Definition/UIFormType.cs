@@ -21,6 +21,7 @@
         LuckyWheelForm = 11105,
         SevenDayLoginForm = 11106,
         CupUIForm = 11107,
-        TopActivityForm = 11108
+        TopActivityForm = 11108,
+        ExplainUIForm = 11109,
     }
 }

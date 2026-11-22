@@ -15,7 +15,7 @@ namespace CasualGame
     /// 每层播各自的 *_Idle_Special 动画，那个动画会把不属于自己的插槽隐藏掉。
     /// 奖励位来自 tbluckywheel.json（DRLuckyWheel），按 id 顺序顺时针排布。
     /// </summary>
-    public class LuckyWheelForm : ScaleDialog
+    public class LuckyWheelForm : ActivityChild<LuckyWheelActivity>
     {
         [Header("盘面")]
         [SerializeField] private RectTransform spinRoot;
@@ -48,13 +48,12 @@ namespace CasualGame
         private float _currentAngle;
         private bool _spinning;
 
-        private static LuckyWheelActivity Wheel => ActivityManager.GetActivity<LuckyWheelActivity>();
 
         protected override void OnOpen(object userData)
         {
             base.OnOpen(userData);
 
-            closeBtn.onClick.AddListener(Close);
+            BindClose(closeBtn);
             spinBtn.onClick.AddListener(OnClickSpin);
 
             SkeletonHelper.SetupSkeleton(bgSpine, "BG_Idle_Special");
@@ -126,9 +125,9 @@ namespace CasualGame
 
         private void OnClickSpin()
         {
-            if (_spinning || Wheel == null) return;
+            if (_spinning || Activity == null) return;
 
-            if (!Wheel.ConsumeSpin())
+            if (!Activity.ConsumeSpin())
             {
                 // 今天的次数用完了：收起按钮，提示明天再来
                 HideSpinButton();
@@ -139,7 +138,7 @@ namespace CasualGame
             resultTxt.gameObject.SetActive(false);
             SetSpinInteractable(false);
 
-            DRLuckyWheel reward = Wheel.Roll();
+            DRLuckyWheel reward = Activity.Roll();
             int index = Mathf.Max(0, _rewards.IndexOf(reward));
             float target = TargetAngle(index);
 
@@ -164,7 +163,7 @@ namespace CasualGame
 
         private void OnSpinComplete(DRLuckyWheel reward)
         {
-            Wheel.GrantReward(reward);
+            Activity.GrantReward(reward);
 
             foreach (var item in reward.RewardMap)
             {
@@ -188,10 +187,10 @@ namespace CasualGame
 
         private void Refresh()
         {
-            if (Wheel == null) return;
+            if (Activity == null) return;
 
-            int remain = Wheel.RemainSpins;
-            tipTxt.text = $"Today {remain}/{Wheel.MaxSpins}";
+            int remain = Activity.RemainSpins;
+            tipTxt.text = $"Today {remain}/{Activity.MaxSpins}";
 
             // 没次数时按钮先留着（点一下才收起并提示明天再来），所以只有转动中才不可点
             bool canSpin = remain > 0 && !_spinning;

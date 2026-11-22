@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class TopActivityForm : ScaleDialog
+    public class TopActivityForm : ActivityChild<TopActivity>
     {
         [Header("顶部")] [SerializeField] private TMP_Text timeTxt, progressTxt, redTxt;
         [SerializeField] private Image progressFill;
@@ -20,7 +20,6 @@ namespace CasualGame
         [SerializeField] private LoopListItemBase cellPrefab;
         [Header("按钮")] [SerializeField] private Button closeBtn;
 
-        private static TopActivity Activity => ActivityManager.GetActivity<TopActivity>();
 
         private readonly List<TopActivityStageItemData> _items = new();
         private float _fillHeight;
@@ -29,8 +28,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            closeBtn.onClick.RemoveAllListeners();
-            closeBtn.onClick.AddListener(Close);
+            BindClose(closeBtn);
 
             InitProgressBar();
             Activity?.RefreshTimeState();

@@ -28,14 +28,13 @@ namespace Framework
                 return;
             }
 
-            // 已经创建过（可能是隐藏状态）：直接复用，不重复加载
+            // 已经创建过：直接复用，不重复加载
             if (_forms.TryGetValue(formId, out UIFormBase exist) && exist != null)
             {
                 exist.transform.SetAsLastSibling();
                 ApplyDepth(exist, GetGroupNameOf(formId));
 
-                if (exist is UGuiForm existForm) existForm.SetParams(userData);
-                exist.Show();
+                exist.Open(userData);
                 return;
             }
 
@@ -90,8 +89,7 @@ namespace Framework
                 // 先设好层级再显示：即使面板 OnOpen 出错，层级也是对的
                 ApplyDepth(panel, groupName);
 
-                if (panel is UGuiForm guiForm) guiForm.SetParams(userData);
-                panel.Show();
+                panel.Open(userData);
             });
         }
 
@@ -119,10 +117,15 @@ namespace Framework
 
         private void CloseUIForm(int formId)
         {
-            if (!_forms.TryGetValue(formId, out UIFormBase panel)) return;
-            panel.Hide();
-            OpenNextQueued();
+            if (!_forms.TryGetValue(formId, out UIFormBase panel) || panel == null) return;
+            if (!panel.gameObject.activeSelf) return;
+
+            // 由面板自己走关闭流程（可能有淡出动画），隐藏完成后会回调 NotifyFormClosed
+            panel.Close();
         }
+
+        /// <summary>面板隐藏完成后回调，用来放行排队中的界面。</summary>
+        internal void NotifyFormClosed(UIFormBase panel) => OpenNextQueued();
 
         public void CloseUIForm(UIFormBase panel)
         {
@@ -216,7 +219,7 @@ namespace Framework
                 return null;
             }
 
-            panel.Show();
+            panel.Open(null);
 
             var canvas = obj.GetComponent<Canvas>();
             if (canvas != null)
@@ -258,12 +261,19 @@ namespace Framework
         /// <summary>关闭所有界面。destroy=false 只隐藏，true 销毁实例。</summary>
         private void CloseAllForms(bool destroy = false)
         {
+            _queue.Clear();
+
             foreach (var pair in new List<KeyValuePair<int, UIFormBase>>(_forms))
             {
                 if (pair.Value == null) continue;
 
-                if (destroy) Object.Destroy(pair.Value.gameObject);
-                else pair.Value.Hide();
+                if (destroy)
+                {
+                    Object.Destroy(pair.Value.gameObject);
+                    continue;
+                }
+
+                pair.Value.Close();
             }
 
             if (destroy) _forms.Clear();

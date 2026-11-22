@@ -56,7 +56,6 @@ namespace CasualGame
             }
 
             treasureGraphic.skeletonDataAsset = spineAsset;
-            //SkeletonHelper.SetupSkeleton(treasureGraphic, rank == 2 ? "Close_Full" : "Icon");
             SkeletonHelper.SetupSkeleton(treasureGraphic, "Icon");
 
             if (_showRewardPanelBtn == null) _showRewardPanelBtn = transform.GetChild(0).AddComponent<Button>();

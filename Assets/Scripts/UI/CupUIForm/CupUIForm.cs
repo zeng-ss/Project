@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class CupUIForm : ScaleDialog
+    public class CupUIForm : ActivityChild<CupActivity>
     {
         [Header("列表")] [SerializeField] private LoopListBase loopList;
         [SerializeField] private LoopListItemBase cellPrefab;
@@ -20,7 +20,6 @@ namespace CasualGame
 
         /// 滑入动画的起始横向偏移
         private const float SlideOffsetX = 1050;
-        private static CupActivity Cup => ActivityManager.GetActivity<CupActivity>();
 
         private readonly List<CupRankItemData> _items = new();
         private float _timer;
@@ -32,8 +31,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            closeBtn.onClick.RemoveAllListeners();
-            closeBtn.onClick.AddListener(Close);
+            BindClose(closeBtn);
 
             loopList.Scrolled -= RefreshMyRowVisible;
             loopList.Scrolled += RefreshMyRowVisible;
@@ -55,7 +53,7 @@ namespace CasualGame
         private void RefreshList()
         {
             _items.Clear();
-            _items.AddRange(Cup.BuildRankList());
+            _items.AddRange(Activity.BuildRankList());
             loopList.Init(_items, cellPrefab);
 
             CupRankItemData me = _items.FirstOrDefault(item => item.IsPlayer);
@@ -95,17 +93,17 @@ namespace CasualGame
 
         private void RefreshTime()
         {
-            if (Cup == null) return;
+            if (Activity == null) return;
 
-            if (Cup.IsActivated)
+            if (Activity.IsActivated)
             {
-                timeTxt.text = "Ends in " + Cup.GetRemainTimeText();
+                timeTxt.text = "Ends in " + Activity.GetRemainTimeText();
                 tipTxt.text = "Tap the chest to preview rank rewards";
             }
             else
             {
-                timeTxt.text = "Starts in " + Cup.GetNextRoundRemainTimeText();
-                tipTxt.text = "Cup is closed, come back later";
+                timeTxt.text = "Starts in " + Activity.GetNextRoundRemainTimeText();
+                tipTxt.text = "Activity is closed, come back later";
             }
         }
     }

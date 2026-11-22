@@ -6,11 +6,6 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    /// <summary>
-    /// 所有 UGUI 界面的基类。
-    /// 由 Framework.BasePanel 派生，保留原 UIFormLogic 的生命周期方法名，
-    /// 让各界面脚本的 override 不需要改动。
-    /// </summary>
     public abstract class UGuiForm : UIFormBase, IShowMaskInterface
     {
         private readonly List<IUGUIChild> _uguiChildren = new List<IUGUIChild>();
@@ -20,7 +15,7 @@ namespace CasualGame
         protected CanvasGroup MCanvasGroup;
         protected UGUIParams MParams;
         protected Transform Panel;
-        protected readonly AtlasLoader AtlasLoader = new AtlasLoader();
+        protected readonly AtlasLoader AtlasLoader = new();
 
         /// <summary>用于取消异步任务，界面关闭时自动取消。</summary>
         protected CancellationTokenSource CancellationTokenSource;
@@ -31,10 +26,6 @@ namespace CasualGame
         public bool ShowMask => showMask;
         public bool ShowCurrency => showCurrency;
 
-        public bool Visible => gameObject.activeSelf;
-
-        public Transform CachedTransform => transform;
-
         public virtual bool UIAnimationFinish { get; set; }
 
         public int OriginalDepth { get; private set; }
@@ -44,7 +35,6 @@ namespace CasualGame
 
         public int MaskDepth => MCachedCanvas != null ? MCachedCanvas.sortingOrder : 0;
 
-        /// <summary>界面类型，从预制体名字（如 UIMainForm#10001）里解析。</summary>
         public UIFormType UIType
         {
             get
@@ -122,17 +112,9 @@ namespace CasualGame
             CancellationTokenSource = null;
         }
 
-        #region 生命周期（签名与原 UIFormLogic 一致，供各界面 override）
+        #region 生命周期
 
         protected virtual void OnInit(object userData)
-        {
-        }
-
-        protected virtual void OnOpen(object userData)
-        {
-        }
-
-        protected virtual void OnClose(bool isShutdown, object userData)
         {
         }
 
@@ -151,15 +133,15 @@ namespace CasualGame
 
         #endregion
 
-        public override void Show()
+        public override void Open(object userData)
         {
-            base.Show();
-
+            MParams = userData as UGUIParams;
             CancellationTokenSource = new CancellationTokenSource();
             UIAnimationFinish = true;
 
             StopAllCoroutines();
-            OnOpen(MParams);
+
+            base.Open(userData);
 
             foreach (IUGUIChild child in _uguiChildren)
             {
@@ -173,11 +155,9 @@ namespace CasualGame
             CasualCurrencyGroup.OnDepthChanged(this);
         }
 
-        public override void Hide()
+        protected override void OnClose(bool isShutdown, object userData)
         {
-            if (IsClosing) return;
-
-            OnClose(false, MParams);
+            base.OnClose(isShutdown, userData);
 
             if (MParams != null)
             {
@@ -200,30 +180,6 @@ namespace CasualGame
 
             UGuiScreenMaskHelper.CloseUI(this);
             CasualCurrencyGroup.CloseUI(this);
-
-            base.Hide();
         }
-
-        /// <summary>打开时由 UIManager 塞入参数。</summary>
-        public void SetParams(object userData)
-        {
-            MParams = userData as UGUIParams;
-        }
-
-        public virtual void Close()
-        {
-            UIMgr.Instance.CloseUIForm(this);
-        }
-
-        public void PlayUISound(int uiSoundId)
-        {
-            PlaySoundManager.Instance.PlaySound(uiSoundId);
-        }
-
-        public void OpenUIForm(UIFormType formType)
-        {
-            UIMgr.Instance.OpenUIForm(formType);
-        }
-
     }
 }

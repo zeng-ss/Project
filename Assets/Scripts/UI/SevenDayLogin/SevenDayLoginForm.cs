@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class SevenDayLoginForm : ScaleDialog
+    public class SevenDayLoginForm : ActivityChild<SevenDayLoginActivity>
     {
         [Header("动态奖励格")] [SerializeField] private RectTransform content;
         private List<SevenDayLoginCellBase> _dayCells = new();
@@ -24,7 +24,6 @@ namespace CasualGame
         private const string CellPrefab = "Day1";
         private const string Day7Prefab = "Day7";
 
-        private static SevenDayLoginActivity Login => ActivityManager.GetActivity<SevenDayLoginActivity>();
 
         private bool _building;
 
@@ -37,8 +36,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            closeBtn.onClick.RemoveAllListeners();
-            closeBtn.onClick.AddListener(Close);
+            BindClose(closeBtn);
             claimBtn.onClick.RemoveAllListeners();
             claimBtn.onClick.AddListener(OnClickClaim);
             claimBtn.gameObject.SetActive(false);
@@ -87,9 +85,9 @@ namespace CasualGame
 
         private void OnClickClaim()
         {
-            if (Login == null) return;
+            if (Activity == null) return;
 
-            Dictionary<int, int> rewards = Login.Claim();
+            Dictionary<int, int> rewards = Activity.Claim();
             if (rewards == null || rewards.Count == 0)
             {
                 Refresh();
@@ -118,20 +116,20 @@ namespace CasualGame
 
         private void Refresh()
         {
-            if (Login == null) return;
+            if (Activity == null) return;
 
             foreach (var cell in _dayCells) cell.Refresh();
             _day7.Refresh();
 
-            bool canClaim = Login.CanClaimToday;
+            bool canClaim = Activity.CanClaimToday;
             claimBtn.gameObject.SetActive(canClaim);
             claimBtn.image.color = canClaim ? Color.white : new Color(0.7f, 0.7f, 0.7f, 1f);
-            claimTxt.text = Login.AllClaimed ? "All Claimed" : canClaim ? "Claim" : "Claimed";
+            claimTxt.text = Activity.AllClaimed ? "All Claimed" : canClaim ? "Claim" : "Claimed";
 
-            descTxt.text = Login.AllClaimed
+            descTxt.text = Activity.AllClaimed
                 ? "All 7 days claimed. Thanks for playing!"
                 : canClaim
-                    ? $"Day {Login.NextCanClaimDay} reward is ready!"
+                    ? $"Day {Activity.NextCanClaimDay} reward is ready!"
                     : "Already claimed today. Come back tomorrow!";
         }
 

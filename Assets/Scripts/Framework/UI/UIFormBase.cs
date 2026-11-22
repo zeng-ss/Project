@@ -3,39 +3,38 @@ using UnityEngine.UI;
 
 namespace Framework
 {
-    /// <summary>
-    /// 面板基类。预制体根节点上挂载具体面板脚本（继承本类）。
-    /// 提供显隐、关闭按钮、简单缩放动画。
-    /// </summary>
     public class UIFormBase : MonoBehaviour
     {
-        public bool IsClosing { get; private set; }
-
         protected virtual void Awake()
         {
             var closeBtn = transform.Find("CloseBtn")?.GetComponent<Button>();
-            if (closeBtn != null) closeBtn.onClick.AddListener(() => UIMgr.Instance.CloseUIForm(this));
+            if (closeBtn != null) closeBtn.onClick.AddListener(Close);
         }
 
-        public virtual void Show()
+        public virtual void Open(object userData)
         {
-            IsClosing = false;
             gameObject.SetActive(true);
             transform.localScale = Vector3.one;
+            OnOpen(userData);
         }
 
-        public virtual void Hide()
+        public virtual void Close()
         {
-            if (IsClosing) return;
-            IsClosing = true;
+            if (!gameObject.activeSelf) return;
+
+            OnClose(false, null);
             gameObject.SetActive(false);
-            IsClosing = false;
+
+            // 场景卸载/退出时 UIMgr 可能已经没了
+            if (UIMgr.Instance != null) UIMgr.Instance.NotifyFormClosed(this);
         }
 
-        public void HideImmediate()
+        protected virtual void OnOpen(object userData)
         {
-            IsClosing = false;
-            gameObject.SetActive(false);
+        }
+
+        protected virtual void OnClose(bool isShutdown, object userData)
+        {
         }
     }
 }

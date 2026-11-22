@@ -30,6 +30,9 @@ public abstract class ScaleDialog : UGuiForm
         base.OnOpen(userData);
         UIAnimationFinish = false;
 
+        // 上一次关闭动画没播完就被重新打开时，这个标记会一直是 true，之后再也关不掉
+        HasClickedClose = false;
+
         if (Panel && MCanvasGroup)
         {
             if (_sequence != null && _sequence.IsActive()) _sequence.Kill();
