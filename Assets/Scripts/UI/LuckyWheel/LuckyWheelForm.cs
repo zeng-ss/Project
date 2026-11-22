@@ -53,7 +53,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            BindClose(closeBtn);
+            BindBtn(closeBtn);
             spinBtn.onClick.AddListener(OnClickSpin);
 
             SkeletonHelper.SetupSkeleton(bgSpine, "BG_Idle_Special");

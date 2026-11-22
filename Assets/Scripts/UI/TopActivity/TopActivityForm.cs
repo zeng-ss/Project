@@ -18,7 +18,7 @@ namespace CasualGame
 
         [SerializeField] private LoopListBase loopList;
         [SerializeField] private LoopListItemBase cellPrefab;
-        [Header("按钮")] [SerializeField] private Button closeBtn;
+        [SerializeField] private Button closeBtn;
 
 
         private readonly List<TopActivityStageItemData> _items = new();
@@ -28,7 +28,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            BindClose(closeBtn);
+            BindBtn(closeBtn);
 
             InitProgressBar();
             Activity?.RefreshTimeState();

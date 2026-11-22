@@ -31,7 +31,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            BindClose(closeBtn);
+            BindBtn(closeBtn);
 
             loopList.Scrolled -= RefreshMyRowVisible;
             loopList.Scrolled += RefreshMyRowVisible;

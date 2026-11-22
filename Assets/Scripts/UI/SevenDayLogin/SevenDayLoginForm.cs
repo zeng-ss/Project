@@ -36,7 +36,7 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            BindClose(closeBtn);
+            BindBtn(closeBtn);
             claimBtn.onClick.RemoveAllListeners();
             claimBtn.onClick.AddListener(OnClickClaim);
             claimBtn.gameObject.SetActive(false);

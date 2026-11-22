@@ -1,19 +1,103 @@
-﻿using UnityEngine;
+﻿using DG.Tweening;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class ExplainUIForm : UGuiForm
+    public class ExplainUIForm : MonoBehaviour
     {
-        private const float UpDistance = 50;
+        private const float UpDistance = 50f;
         private const float FadeDuration = 0.5f;
-        private const float MoveDuration = 0.7f;
-        private const float ShowInterval = 0.2f;
+        private const float MoveDuration = 0.5f;
+        private const float ShowInterval = 0.2f; // 元素出现的间隔
 
-        private RectTransform _step1, _step2, _step3, _arrow1, _arrow2;
+        [SerializeField] private RectTransform step1, step2, step3, arrow1, arrow2, tapTxt;
+        [SerializeField] private Button tapBtn;
+        private CanvasGroup _step1Cg, _step2Cg, _step3Cg, _arrow1Cg, _arrow2Cg, _tapTxtCg;
 
-        protected override void OnOpen(object userData)
+        private Sequence _sequence;
+
+        // 记录初始位置
+        private Vector2 _step1Start, _step2Start, _step3Start, _arrow1Start, _arrow2Start, _tapStart;
+
+        private void Awake()
         {
-            base.OnOpen(userData);
+            _step1Cg = step1.GetComponent<CanvasGroup>();
+            _step2Cg = step2.GetComponent<CanvasGroup>();
+            _step3Cg = step3.GetComponent<CanvasGroup>();
+            _arrow1Cg = arrow1.GetComponent<CanvasGroup>();
+            _arrow2Cg = arrow2.GetComponent<CanvasGroup>();
+            _tapTxtCg = tapTxt.GetComponent<CanvasGroup>();
+
+            // 缓存初始位置
+            _step1Start = step1.anchoredPosition;
+            _step2Start = step2.anchoredPosition;
+            _step3Start = step3.anchoredPosition;
+            _arrow1Start = arrow1.anchoredPosition;
+            _arrow2Start = arrow2.anchoredPosition;
+            _tapStart = tapTxt.anchoredPosition;
+        }
+
+        protected void OnEnable()
+        {
+            tapBtn.onClick.AddListener(() => gameObject.SetActive(false));
+            PlayAnimation();
+        }
+
+        private void PlayAnimation()
+        {
+            _sequence?.Kill(true);
+            ResetUI();
+
+            _sequence = DOTween.Sequence();
+
+            // 定义一个辅助方法，用于将单个元素的动画插入到序列中
+            void AddElement(RectTransform rect, CanvasGroup cg, Vector2 startPos, float startTime)
+            {
+                var targetPos = startPos - new Vector2(0, UpDistance);
+                _sequence.Insert(startTime, rect.DOAnchorPos(targetPos, MoveDuration).SetEase(Ease.OutCubic));
+                _sequence.Insert(startTime, cg.DOFade(1f, FadeDuration));
+            }
+
+            // 计算每个元素开始的绝对时间点
+            float t1 = 0f; // step1 立即开始
+            float t2 = ShowInterval * 1; // arrow1 延迟 1 个间隔
+            float t3 = ShowInterval * 2; // step2 延迟 2 个间隔
+            float t4 = ShowInterval * 3; // arrow2 延迟 3 个间隔
+            float t5 = ShowInterval * 4; // step3 延迟 4 个间隔
+            float t6 = ShowInterval * 5;
+
+            // 按照顺序和计算好的时间插入动画
+            AddElement(step1, _step1Cg, _step1Start, t1);
+            AddElement(arrow1, _arrow1Cg, _arrow1Start, t2);
+            AddElement(step2, _step2Cg, _step2Start, t3);
+            AddElement(arrow2, _arrow2Cg, _arrow2Start, t4);
+            AddElement(step3, _step3Cg, _step3Start, t5);
+            AddElement(tapTxt, _tapTxtCg, _tapStart, t6);
+        }
+
+        private void ResetUI()
+        {
+            step1.anchoredPosition = _step1Start;
+            step2.anchoredPosition = _step2Start;
+            step3.anchoredPosition = _step3Start;
+            arrow1.anchoredPosition = _arrow1Start;
+            arrow2.anchoredPosition = _arrow2Start;
+            tapTxt.anchoredPosition = _tapStart;
+
+            // 设置透明度为 0
+            _step1Cg.alpha = 0f;
+            _step2Cg.alpha = 0f;
+            _step3Cg.alpha = 0f;
+            _arrow1Cg.alpha = 0f;
+            _arrow2Cg.alpha = 0f;
+            _tapTxtCg.alpha = 0f;
+        }
+
+        private void OnDisable()
+        {
+            tapBtn.onClick.RemoveAllListeners();
+            _sequence?.Kill(true);
         }
     }
 }
