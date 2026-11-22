@@ -21,7 +21,6 @@ namespace Framework
         private RectTransform Canvas { get; set; }
         public Canvas MainCanvas { get; private set; }
 
-        /// <summary>UI 相机（Overlay 模式下回退主相机）。</summary>
         public Camera UICamera => MainCanvas != null && MainCanvas.worldCamera != null
             ? MainCanvas.worldCamera
             : Camera.main;
@@ -51,7 +50,6 @@ namespace Framework
             _initialized = true;
         }
 
-        /// <summary>建一个分组 Canvas：独立排序、铺满父级。</summary>
         private void CreateGroup(string groupName, int order)
         {
             var obj = new GameObject(groupName, typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
@@ -71,7 +69,7 @@ namespace Framework
         }
 
         /// 取分组根节点，找不到回退 Default
-        public RectTransform GetGroupRoot(string groupName)
+        public RectTransform GetGroupRoot(string groupName = "Dialog")
         {
             if (!string.IsNullOrEmpty(groupName) && _groupRoots.TryGetValue(groupName, out RectTransform root))
             {
@@ -81,7 +79,6 @@ namespace Framework
             return _groupRoots.GetValueOrDefault("Default", Canvas);
         }
 
-        /// <summary>分组的基础 sortingOrder，找不到回退 Default。</summary>
         private int GetGroupOrder(string groupName)
         {
             foreach ((string name, int order) in GroupDefs)
@@ -92,7 +89,6 @@ namespace Framework
             return GroupDefs[0].Order;
         }
 
-        /// <summary>关服/切场景时销毁所有界面。</summary>
         public void DestroyAll()
         {
             CloseAllForms(true);

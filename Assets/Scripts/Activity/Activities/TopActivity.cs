@@ -6,13 +6,13 @@ namespace Custom.Activity
 {
     public class TopActivityData : ActivityData
     {
-        /// <summary>当前连赢次数，输一局清零。</summary>
+        /// 当前连赢次数
         public int Streak { get; set; }
 
-        /// <summary>当前阶段（对应 DRTopActivity.Stage），从 1 开始；大于最大阶段表示全部领完。</summary>
+        /// 当前阶段
         public int Stage { get; set; } = 1;
 
-        /// <summary>当前阶段已累计的头盔数。</summary>
+        /// 当前阶段已累计的头盔数
         public int HelmetNum { get; set; }
 
         public TopActivityData(int activityId) : base(activityId)
@@ -20,16 +20,10 @@ namespace Custom.Activity
         }
     }
 
-    /// <summary>
-    /// 顶部横条活动（Drive-In Cinema）：
-    /// 每通关一次加 1 个头盔，连赢会翻倍（2 连 x5、3 连 x10、4 连 x50、5 连及以上 x100），输了清零。
-    /// 头盔填满当前阶段的需求就领奖并进入下一阶段，阶段配置在 tbtopactivity.json。
-    /// 入口是主页顶部的横条，不在常规圆形按钮里。
-    /// </summary>
     public class TopActivity : HomeActivity<TopActivityData>
     {
-        /// <summary>连赢次数对应的头盔倍率。</summary>
-        public static int GetMultiplier(int streak) => streak switch
+        /// 连赢次数对应的头盔倍率
+        private static int GetMultiplier(int streak) => streak switch
         {
             >= 5 => 100,
             4 => 50,
@@ -40,7 +34,6 @@ namespace Custom.Activity
 
         public override ActivityType ActivityType => ActivityType.TopActivity;
 
-        /// <summary>挂到主页顶部横条（ActivityBar/TopRoot）。</summary>
         public override ActivityPos ActivityPos => ActivityPos.Top;
 
         public override bool ShowEntry => true;
@@ -63,9 +56,6 @@ namespace Custom.Activity
         private static readonly List<int> PendingGains = new();
 
         public static bool HasPendingGain => PendingGains.Count > 0;
-
-        /// <summary>队首还没在主页横条上播过的加头盔数量（最大就是 x100）。</summary>
-        public static int PendingGain => PendingGains.Count > 0 ? PendingGains[0] : 0;
 
         /// <summary>队列里所有还没播的加头盔总数：横条拿它换算出"动画开始前"的显示值。</summary>
         public static int PendingGainTotal
@@ -99,16 +89,7 @@ namespace Custom.Activity
 
         // ---------------- 连赢与头盔 ----------------
 
-        public int Streak => Data.Streak;
-
-        /// <summary>本次通关能拿到的头盔数（= 当前连赢倍率）。</summary>
-        public int Multiplier => GetMultiplier(Data.Streak);
-
-        /// <summary>
-        /// 记录一次通关：连赢 +1，按倍率加头盔。返回本次新增的头盔数（给主页动画用）。
-        /// 阶段是否已满由 UI 播完进度条后调 <see cref="TryClaim"/> 处理。
-        /// </summary>
-        public int AddWin()
+        public void AddWin()
         {
             CheckCycle();
             Data.Streak++;
@@ -116,7 +97,6 @@ namespace Custom.Activity
             Data.HelmetNum += gain;
             PendingGains.Add(gain);
             SaveImmediately();
-            return gain;
         }
 
         /// <summary>记录一次失败：连赢清零。</summary>
@@ -124,7 +104,6 @@ namespace Custom.Activity
         {
             CheckCycle();
             if (Data.Streak == 0) return;
-
             Data.Streak = 0;
             SaveImmediately();
         }
@@ -144,6 +123,7 @@ namespace Custom.Activity
         }
 
         public int Stage => Data.Stage;
+        public int Streak => Data.Streak;
 
         public int MaxStage
         {
@@ -183,10 +163,6 @@ namespace Custom.Activity
         /// <summary>当前阶段满了，可以领奖。</summary>
         public bool CanClaim => !AllDone && NeedHelmet > 0 && Data.HelmetNum >= NeedHelmet;
 
-        /// <summary>
-        /// 领当前阶段的奖励并进入下一阶段（多余的头盔会带到下一阶段）。
-        /// 没满返回 null。
-        /// </summary>
         public List<ItemData> TryClaim()
         {
             CheckCycle();
@@ -208,7 +184,7 @@ namespace Custom.Activity
         // 当前期号，用来判断是否换期
         private int CurrentCycle => ActivityInfo?.GetCurrentCycleNumber() ?? 0;
 
-        /// <summary>换期时清空连赢与进度。</summary>
+        /// 换期时清空连赢与进度
         private void CheckCycle()
         {
             int cycle = CurrentCycle;

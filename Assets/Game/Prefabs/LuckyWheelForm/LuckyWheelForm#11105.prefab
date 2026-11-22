@@ -676,7 +676,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasualGame.LuckyWheelForm
   showMask: 1
-  showCurrency: 0
+  showCurrency: 1
   spinRoot: {fileID: 6252122954758032718}
   iconRoot: {fileID: 1467549036721950346}
   bgSpine: {fileID: 6700353977522582553}

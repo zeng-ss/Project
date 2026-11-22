@@ -66,7 +66,7 @@ namespace CasualGame
 
         public Tween DoPunchScaleTxt()
         {
-            return m_txt.transform.DOPunchScale(Vector3.one * 0.15f, 0.35f, 5, 0.5f);
+            return m_txt.transform.DOPunchScale(Vector3.one * 0.5f, 0.5f, 5, 0.5f);
         }
 
         public void PlayTrailParticle()

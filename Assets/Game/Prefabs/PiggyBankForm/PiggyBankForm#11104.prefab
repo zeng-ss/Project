@@ -1328,7 +1328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasualGame.PiggyBankForm
   showMask: 1
-  showCurrency: 0
+  showCurrency: 1
   mProgressFill: {fileID: 5381485183606246151}
   mProgressTxt: {fileID: 5112122716534580844}
   mDescTxt: {fileID: 1814497644855010144}

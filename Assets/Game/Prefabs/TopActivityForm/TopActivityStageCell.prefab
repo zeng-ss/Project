@@ -36,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -302, y: 0}
-  m_SizeDelta: {x: 84, y: 84}
+  m_SizeDelta: {x: 120, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8909604048718968399
 CanvasRenderer:
@@ -66,8 +66,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 16f2456adafb0e2c2e25852fdb3acfb5, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: aa5d72283dea86cab305e4cbd36a1273, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -389,8 +389,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 128, y: 0}
-  m_SizeDelta: {x: 20, y: 0}
+  m_AnchoredPosition: {x: 128, y: 12.510002}
+  m_SizeDelta: {x: 20, y: 25.019999}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &2088574202808109218
 CanvasRenderer:
@@ -420,8 +420,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 62290c193437b74db38f622a03e1867d, type: 3}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: 996adb4e6e2aa00f30b45cd44d5cc81e, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -429,7 +429,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 17.92
 --- !u!1 &1129980827584840935
 GameObject:
   m_ObjectHideFlags: 0
@@ -863,10 +863,9 @@ MonoBehaviour:
   spine: {fileID: 35197189765514004}
   lockGo: {fileID: 8353177770446369035}
   checkGo: {fileID: 6700692848289479398}
-  glow: {fileID: 9032471180037400406}
-  circleLocked: {fileID: 21300000, guid: 05923aad8a525df4fa7787022987e60a, type: 3}
-  circleCurrent: {fileID: 21300000, guid: 694c7d4b66ccb1f4fa67429b5eee734e, type: 3}
-  circleDone: {fileID: 21300000, guid: 694c7d4b66ccb1f4fa67429b5eee734e, type: 3}
+  circleLocked: {fileID: 21300000, guid: aa5d72283dea86cab305e4cbd36a1273, type: 3}
+  circleCurrent: {fileID: 21300000, guid: cbf05739cf093b0765f951238e6fa320, type: 3}
+  circleDone: {fileID: 21300000, guid: cbf05739cf093b0765f951238e6fa320, type: 3}
 --- !u!1 &6700692848289479398
 GameObject:
   m_ObjectHideFlags: 0

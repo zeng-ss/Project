@@ -893,7 +893,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasualGame.CupUIForm
   showMask: 1
-  showCurrency: 0
+  showCurrency: 1
   loopList: {fileID: 460276699801001234}
   cellPrefab: {fileID: 4055688526733016629, guid: d2873e0a62e7c2748a4594993ab64557, type: 3}
   myCell: {fileID: 2154035787400308293}

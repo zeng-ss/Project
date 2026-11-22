@@ -51,7 +51,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasualGame.SevenDayLoginForm
   showMask: 1
-  showCurrency: 0
+  showCurrency: 1
   content: {fileID: 7381016460132745760}
   closeBtn: {fileID: 2421729079069688429}
   claimBtn: {fileID: 8858714040972718370}

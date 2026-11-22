@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -10,7 +9,7 @@ namespace CasualGame
 {
     public class RewardPreviewPanel : MonoBehaviour
     {
-        [Header("引用")] [SerializeField] private RectTransform panel, content, arrow;
+        [SerializeField] private RectTransform panel, content, arrowDown, arrowUp, arrowLeft;
         [SerializeField] private GameObject itemTemplate;
         [SerializeField] private Button block;
         [SerializeField] private CanvasGroup canvasGroup;
@@ -146,24 +145,98 @@ namespace CasualGame
         private void LayoutPanel(RectTransform target, float width)
         {
             var canvasRect = (RectTransform)transform.parent;
-
-            // target 可能缩放过，用包围盒算它占的范围
             Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(canvasRect, target);
-            float x = bounds.center.x;
-            float y = bounds.max.y + gap + _panelHeight * 0.5f;
 
-            float limit = canvasRect.rect.width * 0.5f - width * 0.5f - 16f;
-            x = Mathf.Clamp(x, -Mathf.Max(0f, limit), Mathf.Max(0f, limit));
+            // 画布的边界
+            float canvasHalfW = canvasRect.rect.width * 0.5f;
+            float canvasHalfH = canvasRect.rect.height * 0.5f;
+            float padding = 16f;
 
-            // 上面放不下就翻到宝箱下面
-            float topLimit = canvasRect.rect.height * 0.5f - _panelHeight - 16f;
-            if (y > topLimit) y = bounds.min.y - gap - _panelHeight * 0.5f;
+            // 最终计算出的面板中心点
+            Vector2 finalPos = Vector2.zero;
 
-            panel.anchoredPosition = new Vector2(x, y);
+            // 记录面板最终放在了哪边，方便最后控制箭头
+            // 0: 左, 1: 上, 2: 下
+            int placement;
 
-            // 面板被 clamp 到屏幕内后，箭头要跟着宝箱走，不能一直待在中间
-            float arrowX = Mathf.Clamp(bounds.center.x - x, -width * 0.5f + 40f, width * 0.5f - 40f);
-            arrow.anchoredPosition = new Vector2(arrowX, arrow.anchoredPosition.y);
+            // ================= 优先级 1：尝试放左边 =================
+            // 左侧需要的空间：面板宽度的一半 + 间隙 + 目标框的左边距离画布中心的距离
+            float needLeftSpace = width * 0.5f + gap;
+            // 目标框的左侧边缘坐标（相对于画布中心）
+            float targetLeftEdge = bounds.min.x;
+
+            // 检查左边是否超出画布，且垂直方向不会严重超出
+            if (targetLeftEdge - needLeftSpace >= -canvasHalfW + padding)
+            {
+                placement = 0;
+                // X 放在目标框左侧，Y 和目标框中心对齐
+                finalPos.x = targetLeftEdge - gap - width * 0.5f;
+                finalPos.y = bounds.center.y;
+            }
+            else
+            {
+                // ================= 优先级 2：尝试放上面 =================
+                // X 对齐目标框中心
+                float x = bounds.center.x;
+                float y = bounds.max.y + gap + _panelHeight * 0.5f;
+
+                // 检查上面是否放得下（水平也要限制在屏幕内）
+                float topLimit = canvasHalfH - _panelHeight - padding;
+                if (y <= topLimit)
+                {
+                    placement = 1;
+                    // 水平 clamp 防止左右出界
+                    float limitX = canvasHalfW - width * 0.5f - padding;
+                    finalPos.x = Mathf.Clamp(x, -Mathf.Max(0f, limitX), Mathf.Max(0f, limitX));
+                    finalPos.y = y;
+                }
+                else
+                {
+                    // ================= 优先级 3：尝试放下面 =================
+                    placement = 2;
+                    // X 仍然先对齐目标框中心并 clamp
+                    float limitX = canvasHalfW - width * 0.5f - padding;
+                    finalPos.x = Mathf.Clamp(x, -Mathf.Max(0f, limitX), Mathf.Max(0f, limitX));
+                    finalPos.y = bounds.min.y - gap - _panelHeight * 0.5f;
+
+                    // 如果你需要确保下面也不出界，可以在这里加个 Clamp 到底部
+                    // float bottomLimit = -canvasHalfH + _panelHeight * 0.5f + padding;
+                    // finalPos.y = Mathf.Max(finalPos.y, bottomLimit);
+                }
+            }
+
+            // 应用最终位置
+            panel.anchoredPosition = finalPos;
+
+            // ================= 箭头显示与定位控制 =================
+
+            // 1. 切换箭头显隐
+            arrowLeft.gameObject.SetActive(placement == 0);
+            arrowDown.gameObject.SetActive(placement == 1); // 面板在上面，箭头指下面
+            arrowUp.gameObject.SetActive(placement == 2); // 面板在下面，箭头指上面
+
+            // 2. 定位箭头 (使其指向宝箱)
+            if (placement == 0)
+            {
+                // 面板在左边：arrowLeft 的 X 在面板右侧边缘，Y 跟着目标框走
+                float arrowY = Mathf.Clamp(bounds.center.y - finalPos.y, -_panelHeight * 0.5f + 40f,
+                    _panelHeight * 0.5f - 40f);
+                // 注意：如果你的arrowLeft默认朝左，想让它朝右指着宝箱，可能需要翻转它的localScale.x = -1
+                // 这里假设美术给的图已经是对应方向的
+                arrowLeft.anchoredPosition = new Vector2(width * 0.5f, arrowY);
+            }
+            else if (placement == 1)
+            {
+                // 面板在上面：arrowDown 的 X 跟着目标框走，Y 在面板底部边缘
+                float arrowX = Mathf.Clamp(bounds.center.x - finalPos.x, -width * 0.5f + 40f, width * 0.5f - 40f);
+                arrowDown.anchoredPosition = new Vector2(arrowX, arrowDown.anchoredPosition.y);
+            }
+            else if (placement == 2)
+            {
+                // 面板在下面：arrowUp 的 X 跟着目标框走，Y 在面板顶部边缘
+                float arrowX = Mathf.Clamp(bounds.center.x - finalPos.x, -width * 0.5f + 40f, width * 0.5f - 40f);
+                arrowUp.anchoredPosition = new Vector2(arrowX, arrowUp.anchoredPosition.y);
+            }
         }
     }
 }

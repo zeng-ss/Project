@@ -21,8 +21,7 @@ namespace CasualGame
     public class TopActivityStageCell : LoopListItemBase
     {
         [Header("选择")] [SerializeField] private TMP_Text stageTxt;
-        [SerializeField] private Image circle;
-        [SerializeField] private Image card;
+        [SerializeField] private Image circle, card;
         [SerializeField] private RewardCell rewardCell;
         [SerializeField] private Button clickBtn;
         [SerializeField] private RectTransform spine;

@@ -6,31 +6,21 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    /// <summary>
-    /// 顶部横条活动面板（Drive-In Cinema）：
-    /// 上方是 TeamBattle 的 Spine 动画（直接挂在面板上，不走 Addressables）+ 当前头盔进度 + 倍率，
-    /// 下面是无限循环列表，一行一个阶段（左竖条 + 阶段圆，右边奖励卡片）。
-    /// </summary>
     public class TopActivityForm : ScaleDialog
     {
-        [Header("顶部")]
-        [SerializeField] private TMP_Text timeTxt;
-        [SerializeField] private TMP_Text progressTxt;
+        [Header("顶部")] [SerializeField] private TMP_Text timeTxt, progressTxt, redTxt;
         [SerializeField] private Image progressFill;
-        [SerializeField] private TMP_Text streakTxt;
-        [Tooltip("进度条满进度时的宽度；0 = 按 Bar 宽度自动算")]
-        [SerializeField] private float fillFullWidth;
+        [SerializeField] private RectTransform[] multiplierSlots;
+        [SerializeField] private RectTransform slotRed;
 
-        [Header("阶段列表")]
+        [Tooltip("进度条满进度时的宽度；0 = 按 Bar 宽度自动算")] [SerializeField]
+        private float fillFullWidth;
+
         [SerializeField] private LoopListBase loopList;
         [SerializeField] private LoopListItemBase cellPrefab;
-
-        [Header("按钮")]
-        [SerializeField] private Button closeBtn;
+        [Header("按钮")] [SerializeField] private Button closeBtn;
 
         private static TopActivity Activity => ActivityManager.GetActivity<TopActivity>();
-
-        private static readonly int[] Multipliers = { 1, 5, 10, 50, 100 };
 
         private readonly List<TopActivityStageItemData> _items = new();
         private float _fillHeight;
@@ -58,13 +48,9 @@ namespace CasualGame
         private void BuildList()
         {
             if (_items.Count > 0) return;
-
             List<DRTopActivity> stages = TopActivity.GetAllStages();
-            // 配置 1→8，面板从下往上，所以倒着摆（8 在最上面）
             stages.Reverse();
-
             foreach (DRTopActivity row in stages) _items.Add(new TopActivityStageItemData { Row = row });
-
             loopList.Init(_items, cellPrefab);
         }
 
@@ -73,13 +59,11 @@ namespace CasualGame
             TopActivity activity = Activity;
             if (activity == null) return;
 
-            timeTxt.text = activity.IsActivated
-                ? "Ends in " + activity.GetRemainTimeText()
-                : "Starts in " + activity.GetNextRoundRemainTimeText();
-
-            progressTxt.text = activity.AllDone ? "MAX" : $"{activity.Helmet}/{activity.NeedHelmet}";
+            timeTxt.text = activity.GetRemainTimeText();
+            progressTxt.text = activity.AllDone ? "All Finished!" : $"{activity.Helmet}/{activity.NeedHelmet}";
             SetProgress(activity.AllDone ? 1f : activity.Progress);
-            //streakTxt.text = $"Win streak {activity.Streak}   x{activity.Multiplier}";
+            redTxt.text = $"x{activity.Streak}";
+            slotRed.anchoredPosition = multiplierSlots[HomeTopBar.MultiplierIndex(activity.Streak)].anchoredPosition;
 
             foreach (TopActivityStageItemData item in _items)
             {
