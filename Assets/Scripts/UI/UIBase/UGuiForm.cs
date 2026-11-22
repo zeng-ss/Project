@@ -77,7 +77,7 @@ namespace CasualGame
 
             GameRoot.Config?.GetTable<DRUIForm>()?.GetDataById((int)UIType);
 
-            GetComponentsInChildren(true, _uguiChildren);
+            GetComponentsInChildren<IUGUIChild>(true, _uguiChildren);
             foreach (IUGUIChild child in _uguiChildren)
             {
                 child.OnInit();

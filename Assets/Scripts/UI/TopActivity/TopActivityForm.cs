@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class TopActivityForm : ActivityChild<TopActivity>
+    public class TopActivityForm : ActivityUIFormBase<TopActivity>
     {
         [Header("顶部")] [SerializeField] private TMP_Text timeTxt, progressTxt, redTxt;
         [SerializeField] private Image progressFill;
@@ -60,7 +60,7 @@ namespace CasualGame
             timeTxt.text = activity.GetRemainTimeText();
             progressTxt.text = activity.AllDone ? "All Finished!" : $"{activity.Helmet}/{activity.NeedHelmet}";
             SetProgress(activity.AllDone ? 1f : activity.Progress);
-            redTxt.text = $"x{activity.Streak}";
+            redTxt.text = activity.Streak <= 1 ? "x1" : $"x{activity.Streak}";
             slotRed.anchoredPosition = multiplierSlots[HomeTopBar.MultiplierIndex(activity.Streak)].anchoredPosition;
 
             foreach (TopActivityStageItemData item in _items)

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class SevenDayLoginForm : ActivityChild<SevenDayLoginActivity>
+    public class SevenDayLoginForm : ActivityUIFormBase<SevenDayLoginActivity>
     {
         [Header("动态奖励格")] [SerializeField] private RectTransform content;
         private List<SevenDayLoginCellBase> _dayCells = new();

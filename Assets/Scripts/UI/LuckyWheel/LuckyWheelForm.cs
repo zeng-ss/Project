@@ -15,7 +15,7 @@ namespace CasualGame
     /// 每层播各自的 *_Idle_Special 动画，那个动画会把不属于自己的插槽隐藏掉。
     /// 奖励位来自 tbluckywheel.json（DRLuckyWheel），按 id 顺序顺时针排布。
     /// </summary>
-    public class LuckyWheelForm : ActivityChild<LuckyWheelActivity>
+    public class LuckyWheelForm : ActivityUIFormBase<LuckyWheelActivity>
     {
         [Header("盘面")]
         [SerializeField] private RectTransform spinRoot;

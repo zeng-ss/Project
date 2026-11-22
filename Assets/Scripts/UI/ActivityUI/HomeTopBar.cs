@@ -410,6 +410,7 @@ namespace CasualGame
 
         public static int MultiplierIndex(int multiplier) => multiplier switch
         {
+            0 => 0,
             1 => 0,
             5 => 1,
             10 => 2,

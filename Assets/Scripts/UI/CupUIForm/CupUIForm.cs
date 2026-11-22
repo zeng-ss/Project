@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    public class CupUIForm : ActivityChild<CupActivity>
+    public class CupUIForm : ActivityUIFormBase<CupActivity>
     {
         [Header("列表")] [SerializeField] private LoopListBase loopList;
         [SerializeField] private LoopListItemBase cellPrefab;

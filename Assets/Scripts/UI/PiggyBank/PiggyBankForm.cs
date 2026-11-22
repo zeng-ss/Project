@@ -9,7 +9,7 @@ namespace CasualGame
     /// <summary>
     /// 档位数据来自 tbpiggybank.json（DRPiggyBank）。
     /// </summary>
-    public class PiggyBankForm : ActivityChild<PiggyBankActivity>
+    public class PiggyBankForm : ActivityUIFormBase<PiggyBankActivity>
     {
         [SerializeField] private RectTransform mProgressFill;
         [SerializeField] private TextMeshProUGUI mProgressTxt, mDescTxt;

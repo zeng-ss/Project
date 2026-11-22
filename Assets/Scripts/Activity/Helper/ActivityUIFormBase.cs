@@ -1,15 +1,10 @@
-//------------------------------------------------------------
-// File : ActivityChild.cs
-// Desc : 活动子面板基类
-//------------------------------------------------------------
-
 using CasualGame;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Custom.Activity
 {
-    public abstract class ActivityChild<T> : ScaleDialog where T : class, IActivity
+    public abstract class ActivityUIFormBase<T> : ScaleDialog where T : class, IActivity
     {
         [SerializeField] private ExplainUIForm explainUIForm;
         [SerializeField] private Button explainBtn;
