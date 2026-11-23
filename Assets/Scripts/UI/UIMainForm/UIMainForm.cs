@@ -23,6 +23,9 @@ namespace CasualGame
         [FormerlySerializedAs("m_ActivityBar")] [SerializeField]
         private HomeActivityBar mActivityBar;
 
+        [Tooltip("左上角头像")] [SerializeField] private Image mAvatar;
+        [SerializeField] private Button mAvatarBtn;
+
         protected override void Awake()
         {
             base.Awake();
@@ -36,6 +39,19 @@ namespace CasualGame
             mGameBtn.onClick.RemoveAllListeners();
             mGameBtn.onClick.AddListener(OnClick_GameBtn);
             mGameBtnText.text = LocalizationMgr.Instance.GetString("1") + " " + (ProxyManager.UserProxy.GameLevel + 1);
+
+            RefreshAvatar();
+            mAvatarBtn.onClick.RemoveAllListeners();
+            mAvatarBtn.onClick.AddListener(() => UIMgr.Instance.OpenUIForm(UIFormType.EditProfileForm));
+        }
+
+        /// <summary>按存档换左上角头像，编辑资料保存后也走这里。</summary>
+        public void RefreshAvatar()
+        {
+            AvatarCatalog catalog = AvatarCatalog.Instance;
+            int avatarId = ProxyManager.UserProxy.userModel.userAvatar;
+            Sprite sprite = catalog.GetAvatarSprite(avatarId) ?? catalog.GetAvatarSprite(catalog.DefaultAvatarId);
+            mAvatar.sprite = sprite;
         }
 
         private void OnClick_GameBtn()

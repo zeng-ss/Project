@@ -22,6 +22,6 @@
         SevenDayLoginForm = 11106,
         CupUIForm = 11107,
         TopActivityForm = 11108,
-        ExplainUIForm = 11109,
+        EditProfileForm = 11109,
     }
 }

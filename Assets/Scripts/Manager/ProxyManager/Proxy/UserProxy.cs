@@ -50,6 +50,16 @@ namespace CasualGame
             }
         }
 
+        public static int UserBadge
+        {
+            get => ProxyManager.UserProxy.userModel.userBadge;
+            set
+            {
+                ProxyManager.UserProxy.userModel.userBadge = value;
+                ProxyManager.UserProxy.Save();
+            }
+        }
+
 
         public static string UserName
         {

@@ -15,21 +15,17 @@ namespace CasualGame
         [SerializeField] private Color topRankColor = new(0.86f, 0.55f, 0.08f, 1f);
         [SerializeField] private Color normalRankColor = new(0.45f, 0.3f, 0.15f, 1f);
 
-        private AtlasLoader _atlas;
         private int _lastAvatarId;
         private float _rowWidth;
 
         protected override void Awake()
         {
             base.Awake();
-            _atlas = new AtlasLoader();
             _rowWidth = Rect.sizeDelta.x;
 
             // 宝箱骨架是 700 多的像素尺寸，缩到单元格大小
             if (rewardCell != null) rewardCell.transform.localScale = Vector3.one * 0.25f;
         }
-
-        private void OnDestroy() => _atlas?.Dispose();
 
         public override void OnRefresh(LoopListItemDataBase data)
         {
@@ -46,7 +42,8 @@ namespace CasualGame
             if (_lastAvatarId != item.AvatarId)
             {
                 _lastAvatarId = item.AvatarId;
-                _atlas.LoadSprite(avatar, $"Assets/Game/Sprites/Avatar/Avatar_{item.AvatarId:00}.png");
+                Sprite sprite = AvatarCatalog.Instance.GetAvatarSprite(item.AvatarId);
+                avatar.sprite = sprite;
             }
 
             if (item.Rank <= 10)

@@ -115,6 +115,9 @@ namespace Custom.Activity
             var list = new List<CupRankItemData>(RankCount);
             var random = new System.Random(CurrentCycle * 7919 + 12345);
             float hours = ElapsedHours;
+            // 机器人头像随机取玩家可选的头像，老板用的头像跟存档一致
+            AvatarCatalog catalog = AvatarCatalog.Instance;
+            int avatarCount = catalog != null ? catalog.Avatars.Count : 0;
 
             for (int i = 0; i < BotCount; i++)
             {
@@ -123,15 +126,16 @@ namespace Custom.Activity
                 list.Add(new CupRankItemData
                 {
                     Name = $"{BotPrefixes[i % BotPrefixes.Length]}{i + 1:00}",
-                    AvatarId = 1,
+                    AvatarId = avatarCount > 0 ? catalog.Avatars[random.Next(0, avatarCount)].id : 1,
                     CupNum = baseCup + Mathf.RoundToInt(rate * hours),
                 });
             }
 
+            string userName = ProxyManager.UserProxy.userModel.userName;
             list.Add(new CupRankItemData
             {
-                Name = "You",
-                AvatarId = 1,
+                Name = string.IsNullOrEmpty(userName) ? "You" : userName,
+                AvatarId = ProxyManager.UserProxy.userModel.userAvatar,
                 CupNum = Data.CurrentCupNum,
                 IsPlayer = true,
             });

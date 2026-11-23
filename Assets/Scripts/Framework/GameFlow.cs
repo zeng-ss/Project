@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using CasualGame;
 using Custom.Activity;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -79,6 +80,7 @@ namespace Framework
         {
             // 配置表
             GameRoot.Config.LoadAll();
+            AvatarCatalog.LoadInstanceAsync().Forget();
 
             // 资源 ID 表：音效、界面等都靠它把 id 映射成资源路径
             bool done = false;

@@ -45,6 +45,7 @@ namespace CasualGame
 
         public int userAvatar = 1;
         public int userAvatarFrame = 1;
+        public int userBadge;
         public string userName = "";
         public bool hasScore = false;
 
