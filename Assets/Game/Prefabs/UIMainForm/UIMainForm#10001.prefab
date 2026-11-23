@@ -729,8 +729,6 @@ MonoBehaviour:
   showCurrency: 1
   mGameBtn: {fileID: 4364070173602662020}
   mGameBtnText: {fileID: 6158419888531542393}
-  mCoin: {fileID: 0}
-  mEnergy: {fileID: 0}
   mActivityBar: {fileID: 2259323656684394350}
 --- !u!114 &5497268027315813085
 MonoBehaviour:
@@ -780,7 +778,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 750}
+  m_AnchoredPosition: {x: 0, y: 666}
   m_SizeDelta: {x: 1000, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4611344641700243530

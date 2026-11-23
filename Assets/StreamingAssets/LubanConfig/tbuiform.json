@@ -169,14 +169,5 @@
     "allowMultiInstance": false,
     "pauseCoveredUIForm": false,
     "mutex": true
-  },
-  {
-    "id": 11109,
-    "name": "ExplainUIForm",
-    "directoryName": "None",
-    "uIGroupName": "Dialog",
-    "allowMultiInstance": false,
-    "pauseCoveredUIForm": false,
-    "mutex": true
   }
 ]

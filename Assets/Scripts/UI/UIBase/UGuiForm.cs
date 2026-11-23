@@ -35,7 +35,7 @@ namespace CasualGame
 
         public int MaskDepth => MCachedCanvas != null ? MCachedCanvas.sortingOrder : 0;
 
-        public UIFormType UIType
+        protected UIFormType UIType
         {
             get
             {

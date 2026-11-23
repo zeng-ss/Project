@@ -20,11 +20,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 0a065271595927edb0e0ed24bf8afca0
-    m_Address: Coin_1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0db70ea3e5029436bba05a6a07aac569
     m_Address: TransitionForm#10098
     m_ReadOnly: 0
@@ -70,11 +65,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 435b784e441187cb46a63d381bb0a8a8
-    m_Address: Coin_2
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 441edb022d98904459f2bdd26c80402e
     m_Address: RewardPreviewPanel
     m_ReadOnly: 0
@@ -110,11 +100,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 873cf8c70b9dec12c9f900ce227a9102
-    m_Address: Coin_3
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9266aaf415ad2d842a9f6c4bfba82b17
     m_Address: HomeTopBar
     m_ReadOnly: 0
@@ -127,6 +112,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 99c8f3ea5cbcbea48a00a6bd54dfc70d
     m_Address: CupUIForm#11107
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2f534c5cbd8ea84dbddee12d53ae5a8
+    m_Address: ExplainUIForm#11109
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

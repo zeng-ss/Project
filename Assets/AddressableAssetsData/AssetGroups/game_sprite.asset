@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: game_sprite
   m_GUID: fd53c50ea7074ac44acc020ad6947464
   m_SerializeEntries:
+  - m_GUID: 0a065271595927edb0e0ed24bf8afca0
+    m_Address: Coin_1
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 10667561bcad74390addbff877d4e1e6
     m_Address: icon_expandroad
     m_ReadOnly: 0
@@ -47,6 +52,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3b28df7a8293a4fb18bc33cc64e2707e
     m_Address: DarkBlue
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 435b784e441187cb46a63d381bb0a8a8
+    m_Address: Coin_2
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -102,6 +112,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8432aadc0eabe4e30b765b121649852d
     m_Address: icon_undo
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 873cf8c70b9dec12c9f900ce227a9102
+    m_Address: Coin_3
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

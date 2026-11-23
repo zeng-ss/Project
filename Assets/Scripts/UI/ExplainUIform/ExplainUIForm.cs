@@ -1,6 +1,5 @@
 ﻿using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace CasualGame
@@ -13,14 +12,14 @@ namespace CasualGame
         [SerializeField] private float scaleDuration = 0.3f;
         [SerializeField] float showInterval = 0.2f;
 
-        [SerializeField] private RectTransform step1, step2, step3, arrow1, arrow2, tapTxt;
+        [SerializeField] private RectTransform step1, step2, step3, arrow1, arrow2, tapTxt, title;
         [SerializeField] private Button tapBtn;
-        private CanvasGroup _step1Cg, _step2Cg, _step3Cg, _arrow1Cg, _arrow2Cg, _tapTxtCg;
+        private CanvasGroup _step1Cg, _step2Cg, _step3Cg, _arrow1Cg, _arrow2Cg, _tapTxtCg, _titleCg;
 
         private Sequence _sequence;
 
         // 记录初始位置
-        private Vector2 _step1Start, _step2Start, _step3Start, _arrow1Start, _arrow2Start, _tapStart;
+        private Vector2 _step1Start, _step2Start, _step3Start, _arrow1Start, _arrow2Start, _tapStart, _titleStart;
 
         private void Awake()
         {
@@ -30,6 +29,7 @@ namespace CasualGame
             _arrow1Cg = arrow1.GetComponent<CanvasGroup>();
             _arrow2Cg = arrow2.GetComponent<CanvasGroup>();
             _tapTxtCg = tapTxt.GetComponent<CanvasGroup>();
+            _titleCg = title.GetComponent<CanvasGroup>();
 
             // 缓存初始位置
             _step1Start = step1.anchoredPosition;
@@ -38,6 +38,7 @@ namespace CasualGame
             _arrow1Start = arrow1.anchoredPosition;
             _arrow2Start = arrow2.anchoredPosition;
             _tapStart = tapTxt.anchoredPosition;
+            _titleStart = title.anchoredPosition;
         }
 
         protected void OnEnable()
@@ -69,15 +70,17 @@ namespace CasualGame
             float t4 = showInterval * 3;
             float t5 = showInterval * 4;
             float t6 = showInterval * 5;
+            float t7 = showInterval * 6;
 
             // 按照顺序和计算好的时间插入动画
-            AddElement(step1, _step1Cg, _step1Start, t1);
-            AddElement(arrow1, _arrow1Cg, _arrow1Start, t2);
-            AddElement(step2, _step2Cg, _step2Start, t3);
-            AddElement(arrow2, _arrow2Cg, _arrow2Start, t4);
-            AddElement(step3, _step3Cg, _step3Start, t5);
-            AddElement(tapTxt, _tapTxtCg, _tapStart, t6);
-            _sequence.InsertCallback(t6, () => tapBtn.interactable = true);
+            AddElement(title, _titleCg, _titleStart, t1);
+            AddElement(step1, _step1Cg, _step1Start, t2);
+            AddElement(arrow1, _arrow1Cg, _arrow1Start, t3);
+            AddElement(step2, _step2Cg, _step2Start, t4);
+            AddElement(arrow2, _arrow2Cg, _arrow2Start, t5);
+            AddElement(step3, _step3Cg, _step3Start, t6);
+            AddElement(tapTxt, _tapTxtCg, _tapStart, t7);
+            _sequence.InsertCallback(t7, () => tapBtn.interactable = true);
         }
 
         private void ResetUI()
@@ -88,6 +91,7 @@ namespace CasualGame
             arrow1.anchoredPosition = _arrow1Start;
             arrow2.anchoredPosition = _arrow2Start;
             tapTxt.anchoredPosition = _tapStart;
+            title.anchoredPosition = _titleStart;
 
             step1.localScale = Vector3.one * 0.6f;
             step2.localScale = Vector3.one * 0.6f;
@@ -95,14 +99,7 @@ namespace CasualGame
             arrow1.localScale = Vector3.one * 0.6f;
             arrow2.localScale = Vector3.one * 0.6f;
             tapTxt.localScale = Vector3.one * 0.6f;
-            /*
-            step1.localRotation = Quaternion.Euler(0f, 0f, 60f);
-            step2.localRotation = Quaternion.Euler(0f, 0f, 60f);
-            step3.localRotation = Quaternion.Euler(0f, 0f, 60f);
-            arrow1.localRotation = Quaternion.Euler(0f, 0f, 60f);
-            arrow2.localRotation = Quaternion.Euler(0f, 0f, 60f);
-            tapTxt.localRotation = Quaternion.Euler(0f, 0f, 60f);
-            */
+            title.localScale = Vector3.one * 0.6f;
 
             // 设置透明度为 0
             _step1Cg.alpha = 0f;
@@ -111,6 +108,7 @@ namespace CasualGame
             _arrow1Cg.alpha = 0f;
             _arrow2Cg.alpha = 0f;
             _tapTxtCg.alpha = 0f;
+            _titleCg.alpha = 0f;
 
             tapBtn.interactable = false;
         }
