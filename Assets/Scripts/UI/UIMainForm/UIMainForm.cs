@@ -3,7 +3,6 @@
 // Desc : 
 //------------------------------------------------------------
 
-using System.Collections.Generic;
 using UnityEngine;
 using Custom.Activity;
 using Framework;
@@ -107,6 +106,10 @@ namespace CasualGame
             {
                 FindAnyObjectByType<HomeTopBar>().Refresh();
             }*/
+            if (Input.GetKeyDown(KeyCode.M))
+            {
+                ActivityManager.Instance.ResetAll();
+            }
         }
 
         #endregion

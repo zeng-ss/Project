@@ -31,6 +31,11 @@ namespace Custom.Activity
         int RedPointCount();
 
         /// <summary>
+        /// 入口图标底下的进度 0~1：按时间开启的走时间进度，收集类活动走收集进度
+        /// </summary>
+        float EntryProgress { get; }
+
+        /// <summary>
         /// 获取主页icon
         /// </summary>
         /// <returns></returns>

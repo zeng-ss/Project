@@ -44,25 +44,30 @@ namespace Custom.Activity
 
         private void Update()
         {
-            float deltaTime = Time.deltaTime;
             float realTime = Time.unscaledDeltaTime;
 
             _updatePerSecond += realTime;
-            if (_updatePerSecond >= 1)
+            if (_updatePerSecond < 1) return;
+            _updatePerSecond = 0;
+
+            bool stateChanged = false;
+            foreach (var activity in _activities.Values)
             {
-                _updatePerSecond = 0;
-                foreach (var activity in _activities.Values)
+                bool wasActivated = activity.IsActivated;
+                try
                 {
-                    try
-                    {
-                        activity.UpdatePerSecond();
-                    }
-                    catch (Exception e)
-                    {
-                        Debug.LogError($"更新活动 {activity.ActivityType} 失败: {e.Message}");
-                    }
+                    activity.UpdatePerSecond();
                 }
+                catch (Exception e)
+                {
+                    Debug.LogError($"更新活动 {activity.ActivityType} 失败: {e.Message}");
+                }
+
+                if (wasActivated != activity.IsActivated) stateChanged = true;
             }
+
+            // 活动到点开/关，主界面入口要立刻跟着变
+            if (stateChanged) EventManager.NotifyEvent(Constant.Event.UpdateBtnActive);
         }
 
         /// <summary>
@@ -256,6 +261,28 @@ namespace Custom.Activity
                     homeActivity.CheckAutoPopup(backHome);
                 }
             }
+        }
+
+        /// <summary>
+        /// 清空所有活动的进度（连赢、阶段、次数、存钱罐、登录等），活动开关保持不变。
+        /// </summary>
+        public void ResetAll()
+        {
+            foreach (var activity in _activities.Values)
+            {
+                try
+                {
+                    activity.ResetProgress();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"重置活动 {activity.ActivityType} 失败: {e.Message}");
+                }
+            }
+
+            ProxyManager.UserProxy.SaveImmediately();
+            EventManager.NotifyEvent(Constant.Event.UpdateBtnActive);
+            Debug.Log("已清空所有活动进度");
         }
     }
 }

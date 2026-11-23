@@ -166,6 +166,21 @@ namespace Custom.Activity
         }
 
         /// <summary>
+        /// 本轮活动的时间进度 0~1（0 = 刚开启，1 = 要结束）；永久开启或不在开启窗口内返回 0。
+        /// 主页入口图标底下的 Fill 默认用它。
+        /// </summary>
+        public static float TimeProgress(DRActivityInfo info)
+        {
+            if (info == null || info.Duration <= 0) return 0f;
+
+            long total = (long)info.Duration * 3600L;
+            long remain = info.GetCurrentEndTimestamp();
+            if (total <= 0 || remain < 0) return 0f;
+
+            return Mathf.Clamp01(1f - remain / (float)total);
+        }
+
+        /// <summary>
         /// 判断是否满足时间条件
         /// </summary>
         /// <param name="dRActivityInfo"></param>

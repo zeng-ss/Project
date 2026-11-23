@@ -23,17 +23,5 @@ namespace Custom.Activity
         {
 
         }
-
-        public override void Activate()
-        {
-            Data.isEnabled = true;
-            Save();
-        }
-
-        public override void Close()
-        {
-            Data.isEnabled = false;
-            Save();
-        }
     }
 }

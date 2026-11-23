@@ -18,6 +18,7 @@ namespace CasualGame
         protected SkeletonGraphic IconSpine, FootSpine;
         protected GameObject RedDot, LockMask;
         protected TMP_Text NameTxt, LockLvTxt;
+        protected Image BgFill;
 
         protected IHomeActivity Activity;
 
@@ -36,6 +37,7 @@ namespace CasualGame
         {
             Button = GetComponent<Button>();
             Badge = (RectTransform)transform.Find("Badge");
+            BgFill = Badge.Find("Fill").GetComponent<Image>();
             FootSpine = transform.Find("Plate").GetComponent<SkeletonGraphic>();
             IconSpine = transform.Find("Plate/IconSpine").GetComponent<SkeletonGraphic>();
             RedDot = Badge.Find("RedDot").gameObject;
@@ -58,6 +60,7 @@ namespace CasualGame
         public void Refresh()
         {
             RedDot.SetActive(Activity.RedPointCount() > 0);
+            BgFill.fillAmount = Mathf.Clamp01(Activity.EntryProgress);
             int unlockLv = Activity.ActivityInfo.UnlockLv;
             bool locked = ProxyManager.UserProxy.GameLevel < unlockLv;
 

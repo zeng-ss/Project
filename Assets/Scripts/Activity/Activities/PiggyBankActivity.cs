@@ -74,6 +74,9 @@ namespace Custom.Activity
         /// <summary>只有存满才可领，也才亮红点。</summary>
         public override int RedPointCount() => Data.IsFull ? 1 : 0;
 
+        /// <summary>入口进度 = 罐子里已存金币 / 当前档位容量。</summary>
+        public override float EntryProgress => Capacity > 0 ? Mathf.Clamp01(CurrentCoinNum / (float)Capacity) : 0f;
+
         /// <summary>是否已存满、可以领取。</summary>
         public bool CanClaim => Data.IsFull;
 
@@ -83,13 +86,12 @@ namespace Custom.Activity
             if (Data.CurrentSortOrder <= 0) Data.CurrentSortOrder = 1;
         }
 
-        public override void Activate()
+        /// <summary>清空罐子里的金币，档位回到第一档。</summary>
+        public override void ResetProgress()
         {
-            Data.isEnabled = true;
-        }
-
-        public override void Close()
-        {
+            base.ResetProgress();
+            Data.CurrentCoinNum = 0;
+            Data.CurrentSortOrder = 1;
         }
 
         /// <summary>

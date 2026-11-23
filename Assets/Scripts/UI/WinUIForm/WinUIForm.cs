@@ -209,10 +209,7 @@ namespace CasualGame.CoffeeAway
                 {
                     ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Coin);
                     await UniTask.Delay(300);
-
                     Close();
-                    // 先把下一局重置好，再回主界面看顶部活动的加头盔动画
-                    CoffeeAwayGame.Instance.Restart();
                     SceneHelper.LoadHomeScene(0);
                 });
         }

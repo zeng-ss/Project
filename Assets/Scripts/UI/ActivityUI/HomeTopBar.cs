@@ -221,11 +221,9 @@ namespace CasualGame
             effect.ChangeSize(HelmetEffectSize);
             flying.anchoredPosition = Vector2.zero;
             flying.localScale = Vector3.one * 0.2f;
+            frame.anchoredPosition = new Vector2(-41, -35.4f);
 
             int slot = MultiplierIndex(multiplier);
-            // 倍率文字从上次播到的值线性涨到这次的值（x10 → x50）
-            int fromMultiplier = Mathf.Max(1, Activity.ShownMultiplier);
-
             // 档位框那里弹出来的 +N，会跳到头盔下面的数字上；两个位置都在这里一次算好
             Vector2 gainFrom = SlotShownPosition(slot);
             // 往下挪一点，别盖住档位条上"x5"那个字
@@ -244,7 +242,7 @@ namespace CasualGame
             {
                 SetProgress(need > 0 ? before / (float)need : 0f);
                 SetCountText(before, need);
-                frameTxt.text = "x" + fromMultiplier;
+                frameTxt.text = "x" + 0;
             });
 
             // 全局遮罩：盖住除横条外的所有东西，横条和头盔特效保持在它上面
@@ -268,13 +266,12 @@ namespace CasualGame
             _sequence.Append(frame.DOAnchorPosX(multiplierSlots[slot].anchoredPosition.x, 1f));
             _sequence.Join(frame.DOScale(Vector3.one * 1.15f, 0.2f));
             _sequence.Join(
-                DOTween.To(() => fromMultiplier, x => frameTxt.text = "x" + x, multiplier, 1f)
+                DOTween.To(() => 0, x => frameTxt.text = "x" + x, multiplier, 1f)
                     .SetEase(Ease.Linear)
             );
             _sequence.AppendCallback(() =>
             {
                 frameTxt.text = "x" + multiplier;
-                Activity.RecordShownMultiplier(multiplier);
                 gainText.gameObject.SetActive(true);
             });
 

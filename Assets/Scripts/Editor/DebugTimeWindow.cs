@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Custom.Activity;
 using UnityEditor;
 using UnityEngine;
 
@@ -45,6 +46,8 @@ namespace CasualGame.Editor
             DrawSpeed();
             EditorGUILayout.Space(8f);
             DrawOffset();
+            EditorGUILayout.Space(8f);
+            DrawActivities();
             EditorGUILayout.Space(8f);
             DrawSave();
 
@@ -173,6 +176,27 @@ namespace CasualGame.Editor
 
             TopActivityForm form = UnityEngine.Object.FindFirstObjectByType<TopActivityForm>();
             if (form != null) form.Refresh();
+        }
+
+        // ---------------- 活动进度 ----------------
+
+        private void DrawActivities()
+        {
+            EditorGUILayout.LabelField("活动进度", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox("清空连赢/阶段、转盘次数、存钱罐、七天登录等进度，活动开关保持不变。", MessageType.None);
+
+            if (!GUILayout.Button("清空所有活动进度", GUILayout.Height(26f))) return;
+
+            ActivityManager manager = UnityEngine.Object.FindFirstObjectByType<ActivityManager>();
+            if (manager == null)
+            {
+                _message = "ActivityManager 还没初始化，稍后再试";
+                return;
+            }
+
+            manager.ResetAll();
+            RefreshGameUI();
+            _message = "已清空所有活动进度";
         }
 
         // ---------------- 存档快照 ----------------

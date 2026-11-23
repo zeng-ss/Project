@@ -36,14 +36,51 @@ namespace Custom.Activity
         public abstract void Initial();
 
         /// <summary>
-        /// 激活
+        /// 激活：置为开启并立即存档；换期了先清掉上一期留下的进度。
         /// </summary>
-        public abstract void Activate();
+        public virtual void Activate()
+        {
+            if (Data.isEnabled) return;
+
+            Data.isEnabled = true;
+            ResetIfNewCycle();
+            SaveImmediately();
+        }
 
         /// <summary>
-        /// 关闭
+        /// 关闭：置为关闭、清空本期进度并立即存档。
         /// </summary>
-        public abstract void Close();
+        public virtual void Close()
+        {
+            Data.isEnabled = false;
+            ResetProgress();
+            SaveImmediately();
+        }
+
+        /// <summary>
+        /// 清空活动进度（只保留 activityId、开关、周期号这些基础字段）。
+        /// 子类清自己的字段时先调 base.ResetProgress()。不负责存档。
+        /// </summary>
+        public virtual void ResetProgress()
+        {
+            Data.popBit = 0;
+        }
+
+        /// <summary>
+        /// 换期了就清掉上一期留下的进度：应用没开着的时候 Close 来不及跑。
+        /// </summary>
+        protected void ResetIfNewCycle()
+        {
+            DRActivityInfo info = ActivityInfo;
+            // 永久开启的活动没有周期可换（Duration = -1 时取周期号会报错）
+            if (info == null || info.Duration == -1) return;
+
+            int cycle = GetCurrentCycleNumber();
+            if (cycle < 0 || Data.cycleNum == cycle) return;
+
+            Data.cycleNum = cycle;
+            ResetProgress();
+        }
 
         /// <summary>
         /// 新的一天

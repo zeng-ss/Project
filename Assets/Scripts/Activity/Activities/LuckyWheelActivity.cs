@@ -59,10 +59,12 @@ namespace Custom.Activity
 
         public override void Initial() => ResetIfNewDay();
 
-        public override void Activate() => Data.isEnabled = true;
-
-        public override void Close()
+        /// <summary>清空当日抽取次数和日期标记，下次进来又是一次新的。</summary>
+        public override void ResetProgress()
         {
+            base.ResetProgress();
+            Data.SpinsUsed = 0;
+            Data.LastResetDay = 0;
         }
 
         public override void ClickActivityUI()

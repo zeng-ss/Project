@@ -52,6 +52,16 @@ namespace Custom.Activity
 
         protected override TopActivityData CreateActivityData() => new((int)ActivityType);
 
+        /// <summary>清空连赢、阶段进度和待播队列。</summary>
+        public override void ResetProgress()
+        {
+            base.ResetProgress();
+            Data.Streak = 0;
+            Data.Stage = 1;
+            Data.HelmetNum = 0;
+            PendingGains.Clear();
+        }
+
         // 每次通关的倍率排队，横条一次播一次，避免几次连赢攒成 +150 这种超过上限的数字
         private static readonly List<int> PendingGains = new();
 
@@ -82,10 +92,6 @@ namespace Custom.Activity
 
         /// <summary>调试时间跳变后重算周期：换期就清空连赢与阶段进度。</summary>
         public void RefreshTimeState() => CheckCycle();
-
-        public override void Activate() => Data.isEnabled = true;
-
-        public override void Close() => Data.isEnabled = false;
 
         // ---------------- 连赢与头盔 ----------------
 
@@ -125,15 +131,6 @@ namespace Custom.Activity
         public int Stage => Data.Stage;
         public int Streak => Data.Streak;
 
-        /// <summary>
-        /// 横条上倍率文字上一次播到的值：横条拿它当这次 x10 → x50 补间的起点。
-        /// 和档位框停在哪个格子上一样是显示状态，不存档，每次运行都从 x1 开始。
-        /// </summary>
-        public int ShownMultiplier { get; private set; } = 1;
-
-        /// <summary>倍率文字补间结束后记一下，下次从这里继续涨。</summary>
-        public void RecordShownMultiplier(int multiplier) => ShownMultiplier = multiplier;
-
         public int MaxStage
         {
             get
@@ -165,6 +162,18 @@ namespace Custom.Activity
 
         /// <summary>当前阶段进度 0~1，主页横条用。</summary>
         public float Progress => NeedHelmet > 0 ? UnityEngine.Mathf.Clamp01(Data.HelmetNum / (float)NeedHelmet) : 0f;
+
+        /// <summary>入口进度 = 本阶段已收集头盔 / 目标；扣掉还没播动画的加成，跟顶部横条显示保持一致。</summary>
+        public override float EntryProgress
+        {
+            get
+            {
+                int need = NeedHelmet;
+                if (need <= 0) return 0f;
+
+                return UnityEngine.Mathf.Clamp01((Helmet - PendingGainTotal) / (float)need);
+            }
+        }
 
         /// <summary>还有奖励没领 / 动画没播：用来挡住"开始游戏"按钮。</summary>
         public bool HasPendingReward => HasPendingGain || CanClaim;
@@ -200,11 +209,7 @@ namespace Custom.Activity
             if (Data.cycleNum == cycle) return;
 
             Data.cycleNum = cycle;
-            Data.Streak = 0;
-            Data.Stage = 1;
-            Data.HelmetNum = 0;
-            ShownMultiplier = 1;
-            PendingGains.Clear();
+            ResetProgress();
             Save();
         }
     }

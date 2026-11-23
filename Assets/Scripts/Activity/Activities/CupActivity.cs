@@ -58,11 +58,15 @@ namespace Custom.Activity
 
         protected override CupActivityData CreateActivityData() => new((int)ActivityType);
 
+        /// <summary>清空本期的杯数与名次。</summary>
+        public override void ResetProgress()
+        {
+            base.ResetProgress();
+            Data.CurrentCupNum = 0;
+            Data.CurrentRank = 0;
+        }
+
         public override void Initial() => CheckCycle();
-
-        public override void Activate() => Data.isEnabled = true;
-
-        public override void Close() => Data.isEnabled = false;
 
         public override int RedPointCount() => 0;
 
@@ -85,8 +89,7 @@ namespace Custom.Activity
             if (Data.cycleNum == cycle) return;
 
             Data.cycleNum = cycle;
-            Data.CurrentCupNum = 0;
-            Data.CurrentRank = 0;
+            ResetProgress();
             Save();
         }
 

@@ -52,14 +52,14 @@ namespace Custom.Activity
 
         public override int RedPointCount() => CanClaimToday ? 1 : 0;
 
-        public override void Initial()
-        {
-        }
+        public override void Initial() => ResetIfNewCycle();
 
-        public override void Activate() => Data.isEnabled = true;
-
-        public override void Close()
+        /// <summary>清空领取进度，新一期从第一天重新开始。</summary>
+        public override void ResetProgress()
         {
+            base.ResetProgress();
+            Data.ClaimedDays = 0;
+            Data.LastClaimDay = 0;
         }
 
         public override void ClickActivityUI()
@@ -93,6 +93,7 @@ namespace Custom.Activity
         /// <summary>领今天的奖励，领不到返回 null。</summary>
         public Dictionary<int, int> Claim()
         {
+            ResetIfNewCycle();
             if (!CanClaimToday) return null;
 
             Dictionary<int, int> rewards = GetDayRewards(NextCanClaimDay);

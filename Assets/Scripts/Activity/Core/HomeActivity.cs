@@ -28,6 +28,11 @@ namespace Custom.Activity
         public virtual int RedPointCount() => 0;
 
         /// <summary>
+        /// 入口图标底下的进度 0~1：默认按本轮剩余时间算，收集类活动覆写成收集进度
+        /// </summary>
+        public virtual float EntryProgress => ActivityHelper.TimeProgress(ActivityInfo);
+
+        /// <summary>
         /// 获取图标名称
         /// </summary>
         public abstract string GetIconName();
