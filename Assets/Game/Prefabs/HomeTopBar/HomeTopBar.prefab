@@ -2261,6 +2261,7 @@ MonoBehaviour:
   - {fileID: 6279285268990681034}
   - {fileID: 8130719392905812530}
   rewardCell: {fileID: 3266603532803124011}
+  helmetBurstPrefab: {fileID: 1588895917880348136, guid: 9c70aeb74ef451a4593e1444bd6c3273, type: 3}
   fillFullWidth: 0
 --- !u!1 &6580326079415663010
 GameObject:

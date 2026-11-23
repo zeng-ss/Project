@@ -20,7 +20,7 @@ namespace CasualGame
         private const float TimeRefreshInterval = 60;
 
         /// 创建头盔时中间那个特效的尺寸
-        private const float HelmetEffectSize = 120;
+        private const float HelmetEffectSize = 180;
 
         /// 头盔特效弹出后的缩放
         private const float HelmetEffectScale = 1.1f;
@@ -36,6 +36,9 @@ namespace CasualGame
         [SerializeField] private RectTransform[] multiplierSlots;
         [SerializeField] private RewardCell rewardCell;
 
+        [Tooltip("生成头盔时背后的爆炸光效（UI 精灵表预制体）")] [SerializeField]
+        private GameObject helmetBurstPrefab;
+
         [Tooltip("进度条满进度时的宽度；0 = 按 Bar 宽度自动算")] [SerializeField]
         private float fillFullWidth;
 
@@ -43,6 +46,8 @@ namespace CasualGame
 
         private Sequence _sequence;
         private bool _playing;
+        private RawImage _burst;
+        private UiSpriteSheet _burstSheet;
 
         private static TopActivity Activity => ActivityManager.GetActivity<TopActivity>();
 
@@ -78,6 +83,7 @@ namespace CasualGame
             DebugTime.Changed -= RefreshTimeText;
             _sequence?.Kill();
             _sequence = null;
+            ReleaseBurst();
             UiMask.Hide(0f);
             _playing = false;
             button.interactable = true;
@@ -217,6 +223,8 @@ namespace CasualGame
             flying.localScale = Vector3.one * 0.2f;
 
             int slot = MultiplierIndex(multiplier);
+            // 倍率文字从上次播到的值线性涨到这次的值（x10 → x50）
+            int fromMultiplier = Mathf.Max(1, Activity.ShownMultiplier);
 
             // 档位框那里弹出来的 +N，会跳到头盔下面的数字上；两个位置都在这里一次算好
             Vector2 gainFrom = SlotShownPosition(slot);
@@ -225,12 +233,18 @@ namespace CasualGame
             Vector2 gainTo = flying.anchoredPosition + effect.TxtOffset * HelmetEffectScale;
             var gainText = SpawnGainText(gain, gainFrom);
 
+            // 背景爆炸：起始状态要在建 tween 之前摆好（DOTween 创建时就取起始值）
+            _burst = GetBurst();
+            _burst.rectTransform.localScale = Vector3.zero;
+            _burst.color = new Color(1f, 1f, 1f, 0f);
+
             _sequence = DOTween.Sequence();
             // 0. 回到"加之前"的进度和数字
             _sequence.AppendCallback(() =>
             {
                 SetProgress(need > 0 ? before / (float)need : 0f);
                 SetCountText(before, need);
+                frameTxt.text = "x" + fromMultiplier;
             });
 
             // 全局遮罩：盖住除横条外的所有东西，横条和头盔特效保持在它上面
@@ -240,22 +254,31 @@ namespace CasualGame
 
             // 1. 全屏遮罩淡入，头盔在屏幕中间弹出来
             _sequence.Append(mask.DOFade(DimAlpha, 0.12f).SetEase(Ease.OutQuad));
-            _sequence.Append(flying.DOScale(HelmetEffectScale, 0.5f).SetEase(Ease.OutBack));
+            _sequence.Append(flying.DOScale(HelmetEffectScale, 0.7f).SetEase(Ease.OutBack));
 
-            // 2. 倍率档位条滑出来，高亮当前档位
-            _sequence.Append(strip.DOAnchorPosY(StripShowY, 0.3f).SetEase(Ease.OutCubic));
-            _sequence.Join(stripGroup.DOFade(1f, 0.2f));
+            // 背后的爆炸光效跟着头盔一起炸开
+            _sequence.InsertCallback(0.12f, PlayBurst);
+            _sequence.Join(_burst.rectTransform.DOScale(Vector3.one * 0.8f, 0.7f).SetEase(Ease.OutCubic));
+            _sequence.Join(_burst.DOFade(1f, 0.3f));
 
-            _sequence.Append(frame.DOAnchorPosX(multiplierSlots[slot].anchoredPosition.x, 0.5f));
+            // 2. 倍率档位条滑出来
+            _sequence.Append(strip.DOAnchorPosY(StripShowY, 0.5f).SetEase(Ease.OutCubic));
+            _sequence.Join(stripGroup.DOFade(1f, 0.3f));
+
+            _sequence.Append(frame.DOAnchorPosX(multiplierSlots[slot].anchoredPosition.x, 1f));
+            _sequence.Join(frame.DOScale(Vector3.one * 1.15f, 0.2f));
+            _sequence.Join(
+                DOTween.To(() => fromMultiplier, x => frameTxt.text = "x" + x, multiplier, 1f)
+                    .SetEase(Ease.Linear)
+            );
             _sequence.AppendCallback(() =>
             {
                 frameTxt.text = "x" + multiplier;
+                Activity.RecordShownMultiplier(multiplier);
                 gainText.gameObject.SetActive(true);
             });
-            //_sequence.Insert(0.4f, multiplierSlots[slot].DOPunchScale(Vector3.one * 0.15f, 0.35f, 5, 0.5f));
-            //_sequence.InsertCallback(0.4f, () => HighlightSlot(slot));
 
-            _sequence.AppendInterval(0.2f);
+            _sequence.Append(frame.DOScale(Vector3.one, 0.2f));
             // 3. 档位框到位后弹一个 +N，跳到头盔下面的数字上，让玩家看到"正在加"
             _sequence.Append(gainText.Rect.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
             _sequence.Join(gainText.Txt.DOFade(1f, 0.2f));
@@ -275,6 +298,7 @@ namespace CasualGame
             // 5. 档位条收回去，头盔飞进左边图标
             _sequence.Append(strip.DOAnchorPosY(StripHideY, 0.3f).SetEase(Ease.InCubic));
             _sequence.Join(stripGroup.DOFade(0f, 0.2f));
+            _sequence.AppendCallback(FadeOutBurst);
             _sequence.Append(flying
                 .DOJumpAnchorPos(ToTopcoverLocal(helmetIcon, helmetIcon.rect.center), 45f, 1, 0.4f)
                 .SetEase(Ease.InCubic));
@@ -385,6 +409,49 @@ namespace CasualGame
 
             strip.anchoredPosition = hidden;
             return pos;
+        }
+
+        // ---------------- 头盔背景光效 ----------------
+
+        /// <summary>取（没有就建）背景光效，挂在 Topcover 上，返回时是隐藏状态。</summary>
+        private RawImage GetBurst()
+        {
+            if (_burst != null) return _burst;
+            if (helmetBurstPrefab == null || TopcoverForm.Instance == null) return null;
+
+            GameObject go = Instantiate(helmetBurstPrefab, TopcoverForm.Instance.Rect, false);
+            go.name = "HelmetBurst";
+
+            _burst = go.GetComponent<RawImage>();
+            _burstSheet = go.GetComponent<UiSpriteSheet>();
+
+            go.SetActive(false);
+            return _burst;
+        }
+
+        /// <summary>从头开始播一遍。</summary>
+        private void PlayBurst()
+        {
+            if (_burst == null) return;
+            _burst.gameObject.SetActive(true);
+            _burstSheet.Play();
+        }
+
+        /// <summary>淡出并隐藏，下次再播会从头开始。</summary>
+        private void FadeOutBurst()
+        {
+            if (_burst == null || !_burst.gameObject.activeSelf) return;
+            _burst.DOKill();
+            _burst.DOFade(0f, 0.25f).OnComplete(() => { _burst.gameObject.SetActive(false); });
+        }
+
+        private void ReleaseBurst()
+        {
+            if (_burst == null) return;
+
+            Destroy(_burst.gameObject);
+            _burst = null;
+            _burstSheet = null;
         }
 
         /// 从对象池拿一个 +N 文字

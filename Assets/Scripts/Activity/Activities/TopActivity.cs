@@ -125,6 +125,15 @@ namespace Custom.Activity
         public int Stage => Data.Stage;
         public int Streak => Data.Streak;
 
+        /// <summary>
+        /// 横条上倍率文字上一次播到的值：横条拿它当这次 x10 → x50 补间的起点。
+        /// 和档位框停在哪个格子上一样是显示状态，不存档，每次运行都从 x1 开始。
+        /// </summary>
+        public int ShownMultiplier { get; private set; } = 1;
+
+        /// <summary>倍率文字补间结束后记一下，下次从这里继续涨。</summary>
+        public void RecordShownMultiplier(int multiplier) => ShownMultiplier = multiplier;
+
         public int MaxStage
         {
             get
@@ -194,6 +203,7 @@ namespace Custom.Activity
             Data.Streak = 0;
             Data.Stage = 1;
             Data.HelmetNum = 0;
+            ShownMultiplier = 1;
             PendingGains.Clear();
             Save();
         }
