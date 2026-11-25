@@ -7,7 +7,6 @@ namespace CasualGame.CoffeeAway
         Exiting,
         OnRoad,
         Entering,
-        Teleporting // 传送
     }
 
     /// <summary>
@@ -49,11 +48,25 @@ namespace CasualGame.CoffeeAway
 
         public bool IsBlocked { get; set; }
 
+        /// 杯子上是否带钥匙
+        public bool CarriesKey { get; private set; }
+
+        /// 钥匙颜色
+        public ColorType KeyColor { get; private set; }
+
         #endregion
 
         public void Init(LevelBuilder.CarInfo carInfo)
         {
             ColorType = (ColorType)(carInfo.UnitData?.Id?.Color ?? 0);
+            CarriesKey = false;
+            KeyColor = ColorType.None;
+            if (carInfo.UnitData != null && carInfo.UnitData.TryGetKey(out ColorType keyColor))
+            {
+                CarriesKey = true;
+                KeyColor = keyColor;
+            }
+
             InitInternal(carInfo.UnitData?.GetVehicleType() ?? VehicleType.Normal);
         }
 
@@ -69,6 +82,7 @@ namespace CasualGame.CoffeeAway
             _vehicleType = vehicleType;
             ChangeState(VehicleState.InHolder);
             m_HideUnlock?.gameObject.SetActive(false);
+            if (CarriesKey) AttachKeyIcon();
         }
 
         // 换类型入口

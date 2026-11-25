@@ -12,6 +12,7 @@ namespace CasualGame.CoffeeAway
         private RoadNavigator _navigator;
         private float _speed;
         private Sequence m_Seq;
+        private Tween m_PopTween;
 
         private float _roadDistance; // 当前中心线距离
         private float _prevRoadDistance; // 上一步中心线距离
@@ -112,6 +113,30 @@ namespace CasualGame.CoffeeAway
             m_Seq.AppendCallback(() => transform.SetPositionAndRotation(position, rotation));
             m_Seq.Append(transform.DOScale(Vector3.one, half).SetEase(Ease.OutBack));
             m_Seq.OnComplete(() => onComplete?.Invoke());
+        }
+
+        /// <summary>
+        /// 容器内换格（隧道容器补位用）：直接瞬移到新格子，再从 0 放大到 1 弹出来。
+        /// 用独立 tween 字段，避免 Kill 到出场/消失序列。
+        /// </summary>
+        public void PopAt(Vector3 position, Quaternion rotation, float duration, Action onComplete = null)
+        {
+            m_PopTween?.Kill();
+            transform.SetPositionAndRotation(position, rotation);
+            transform.localScale = Vector3.zero;
+
+            // 弹出期间先别呼吸，否则两套缩放 tween 会打架
+            StopIdle();
+            _popping = true;
+
+            m_PopTween = transform.DOScale(Vector3.one, duration)
+                .SetEase(Ease.OutBack)
+                .OnComplete(() =>
+                {
+                    _popping = false;
+                    if (_wantIdle) DoIdle();
+                    onComplete?.Invoke();
+                });
         }
 
         public void SetMoveSpeed(float speed) => _speed = speed;

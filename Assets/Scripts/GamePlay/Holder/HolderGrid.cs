@@ -549,6 +549,49 @@ namespace CasualGame.CoffeeAway
             if (remain == 0) onComplete?.Invoke();
         }
 
+        /// <summary>
+        /// 整排向前补位（隧道容器用）：前排空出来后，后面的排依次往前挪一格。
+        /// 杯子的表现是"直接出现在新格子再从 0 放大"，不是平移过去的。
+        /// 目标排必须整排是空的才挪，避免覆盖已有杯子。
+        /// </summary>
+        public void MoveRowsForward(Action onComplete = null, float duration = 0.25f)
+        {
+            int moving = 0;
+            for (int r = Height - 2; r >= 0; r--)
+            {
+                bool targetEmpty = true;
+                for (int c = 0; c < Width; c++)
+                {
+                    if (Cells[c, r + 1] is null) continue;
+                    targetEmpty = false;
+                    break;
+                }
+
+                if (!targetEmpty) break;
+
+                for (int c = 0; c < Width; c++)
+                {
+                    Vehicle v = Cells[c, r];
+                    if (v is null) continue;
+
+                    Cells[c, r] = null;
+                    Cells[c, r + 1] = v;
+                    v.HolderColIndex = c;
+                    v.HolderRowIndex = r + 1;
+
+                    Vector3 pos = GetCellWorldPos(c, r + 1);
+                    var rot = Quaternion.Euler(0f, Info.DirectionValue ?? 0f, 0f);
+                    moving++;
+                    v.PopAt(pos, rot, duration, () =>
+                    {
+                        if (--moving <= 0) onComplete?.Invoke();
+                    });
+                }
+            }
+
+            if (moving == 0) onComplete?.Invoke();
+        }
+
         // 拿到容器内的所有的颜色类型
         public List<ColorType> GetColorsInHolder()
         {

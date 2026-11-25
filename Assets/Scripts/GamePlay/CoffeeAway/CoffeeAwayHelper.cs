@@ -81,6 +81,9 @@ namespace CasualGame.CoffeeAway
                     holderCtrl.PlaceVehicle(v, col, row, true);
                     allVehicles.Add(v);
                 }
+
+                // 摆完一整只容器后再刷一次显隐：隧道容器只留最前排，逐只摆放时前排还会变
+                if (holderCtrl is Tunnel) holderCtrl.RefreshHiddenVehicleDisplay();
             }
 
             return allVehicles;

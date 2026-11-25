@@ -25,6 +25,8 @@ namespace CasualGame
             TransitionForm.Open(hard, async () =>
             {
                 UIMgr.Instance.CloseUIForm(UIFormType.UIGameForm);
+                // 对局场景是 Additive 加载的，回主界面必须卸掉，否则下次进来还是上一局的残局（杯子还卡在路上）
+                GameFlow.Instance.UnloadScene(Constant.Scene.MyGame);
                 UIMgr.Instance.OpenUIForm(UIFormType.UIMainForm);
 
                 await UniTask.WaitUntil(() => UIMgr.Instance.GetUIForm<UIMainForm>(UIFormType.UIMainForm) != null);

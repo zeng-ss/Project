@@ -33,6 +33,9 @@ namespace CasualGame.CoffeeAway
 
             holder.PlaceVehicle(colorV, HolderColIndex, HolderRowIndex);
 
+            // 手上挂着锁链钥匙的话要交接给新杯子
+            TransferKeyTo(colorV);
+
             if (core != null)
             {
                 var vehicles = core.Vehicles;

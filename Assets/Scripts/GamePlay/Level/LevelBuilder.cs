@@ -214,7 +214,7 @@ namespace CasualGame.CoffeeAway
             if (levelData?.HolderDataList == null) return holders;
 
             // 把关卡用到的相近颜色统一重映射为差异明显的色板色，只改颜色字段
-            RemapLevelColors(levelData);
+            // RemapLevelColors(levelData);
 
             foreach (var hd in levelData.HolderDataList)
             {
@@ -342,7 +342,7 @@ namespace CasualGame.CoffeeAway
 
         #endregion
 
-        #region Color Remap
+        /*#region Color Remap
 
         // 全部可用色板 = 16 个杯子色。排除 Black：VehiclePool 的 index 0 是问号杯(HiddenCoffee)专用槽位，
         // 不是黑色普通杯，NormalCar 用 Black(0) 会 spawn 失败。原关卡若出现 Black(null) 也会被映射到色板色。
@@ -490,6 +490,6 @@ namespace CasualGame.CoffeeAway
             return Mathf.Sqrt(2f * dr * dr + 4f * dg * dg + 3f * db * db);
         }
 
-        #endregion
+        #endregion*/
     }
 }

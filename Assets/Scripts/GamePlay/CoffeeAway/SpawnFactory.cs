@@ -33,6 +33,8 @@ namespace CasualGame.CoffeeAway
         private const int RECEIPT_PRINTER_IDX = 8;
         private const int ROAD_SURFACE_IDX = 9;
         private const int Entrance_IDX = 10;
+        private const int PADLOCK_IDX = 11;
+        public const int PADLOCK_KEY_IDX = 12;
 
         #endregion
 
@@ -191,7 +193,7 @@ namespace CasualGame.CoffeeAway
                 HolderPrefabType.Standard => SpawnHolder<StandardHolder>(info, parent, STANDARD_HOLDER_IDX),
                 //HolderPrefabType.Expandable => SpawnHolder<ExpandableHolder>(info, parent, EXPANDABLE_HOLDER_IDX),
                 HolderPrefabType.Extra => SpawnHolder<ExtraHolder>(info, parent, EXTRA_HOLDER_IDX),
-                //HolderPrefabType.Tunnel => SpawnHolder<Tunnel>(info, parent, TUNNEL_IDX),
+                HolderPrefabType.Tunnel => SpawnHolder<Tunnel>(info, parent, TUNNEL_IDX),
                 //HolderPrefabType.OpenTunnel => SpawnHolder<OpenTunnel>(info, parent, OPEN_TUNNEL_IDX),
                 HolderPrefabType.Colored => SpawnColorHolder(info, parent),
                 _ => SpawnHolder<StandardHolder>(info, parent, STANDARD_HOLDER_IDX)
@@ -262,6 +264,9 @@ namespace CasualGame.CoffeeAway
                         break;
                     case HolderSpecialType.Container:
                         special = SpawnSpecial<ColorLockedHolderCtrl>(holder, CONTAINER_OBJ_IDX);
+                        break;
+                    case HolderSpecialType.Padlock:
+                        special = SpawnSpecial<PadlockHolderCtrl>(holder, PADLOCK_IDX);
                         break;
                     case HolderSpecialType.Colored:
                         // 颜色容器由 ColorHolderPool 的专用容器预制体承载，不在此挂覆盖物

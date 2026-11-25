@@ -70,22 +70,12 @@ namespace CasualGame.CoffeeAway
             InitLevel(ProxyManager.UserProxy.GameLevel + 1).Forget();
         }
 
-        private void Win()
+        private static void Win()
         {
             // 顶部横条活动：通关记一次连赢
             TopActivityRecorder.RecordWin();
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.WinUIForm);
-            if (ProxyManager.UserProxy.GameLevel >= 89) // 循环
-            {
-                int level = Random.Range(10, 91);
-                while (level == 70)
-                {
-                    level = Random.Range(10, 91);
-                }
-
-                ProxyManager.UserProxy.SetGameLevel(level);
-            }
-            else ProxyManager.UserProxy.AddGameLevel();
+            ProxyManager.UserProxy.AddGameLevel();
         }
 
         // 输入处理

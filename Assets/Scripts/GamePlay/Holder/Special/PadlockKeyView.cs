@@ -1,0 +1,76 @@
+using System;
+using DG.Tweening;
+using UnityEngine;
+
+namespace CasualGame.CoffeeAway
+{
+    /// <summary>
+    /// 钥匙表现：染色、待机自转、飞向锁、到达回调。
+    /// 挂在 PF_PadlockKey 预制体上。
+    /// </summary>
+    public class PadlockKeyView : AttachPoolPrefabBase
+    {
+        [SerializeField] private Renderer[] renderers;
+
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+        private MaterialPropertyBlock _mpb;
+        private Tween _idleTween;
+        private Tween _flyTween;
+
+        public void Setup(Color color)
+        {
+            if (renderers == null || renderers.Length == 0) renderers = GetComponentsInChildren<Renderer>(true);
+            _mpb ??= new MaterialPropertyBlock();
+
+            foreach (Renderer r in renderers)
+            {
+                if (r == null) continue;
+                r.GetPropertyBlock(_mpb);
+                _mpb.SetColor(ColorId, color);
+                _mpb.SetColor(BaseColorId, color);
+                r.SetPropertyBlock(_mpb);
+            }
+
+            var vector3 = transform.localPosition;
+            vector3.y = 3.3f;
+            transform.localPosition = vector3;
+            PlayIdleSpin();
+        }
+
+        private void PlayIdleSpin(float duration = 2.4f)
+        {
+            _idleTween?.Kill();
+            _idleTween = transform.DOLocalRotate(new Vector3(0f, 360f, 0f), duration, RotateMode.LocalAxisAdd)
+                .SetLoops(-1, LoopType.Restart)
+                .SetEase(Ease.Linear);
+        }
+
+        public void StopIdle()
+        {
+            _idleTween?.Kill();
+            _idleTween = null;
+        }
+
+        /// <summary>脱离杯子飞向挂锁，到达后回调（由调用方负责销毁自己）。</summary>
+        public void FlyTo(Vector3 worldPos, Action onArrive, float duration = 0.5f)
+        {
+            StopIdle();
+            _flyTween?.Kill();
+            transform.SetParent(null, true);
+
+            float scale = transform.localScale.x;
+            _flyTween = DOTween.Sequence()
+                .Append(transform.DOJump(worldPos, 1.8f, 1, duration).SetEase(Ease.InOutQuad))
+                .Join(transform.DOScale(scale * 0.75f, duration))
+                .OnComplete(() => onArrive?.Invoke());
+        }
+
+        private void OnDestroy()
+        {
+            _idleTween?.Kill();
+            _flyTween?.Kill();
+        }
+    }
+}

@@ -35,6 +35,11 @@ namespace CasualGame.CoffeeAway
             {
                 Win();
             }
+
+            if (Input.GetKeyDown(KeyCode.P))
+            {
+                ProxyManager.UserProxy.SetGameLevel(140);
+            }
         }
 
 #if UNITY_EDITOR

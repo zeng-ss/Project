@@ -73,7 +73,7 @@ namespace CasualGame.CoffeeAway
         #region Grid 透传
 
         // 加入 Vehicle
-        public void PlaceVehicle(Vehicle v, int col, int row, bool isInit = false) =>
+        public virtual void PlaceVehicle(Vehicle v, int col, int row, bool isInit = false) =>
             Grid.PlaceVehicle(v, col, row, isInit);
 
         // 获取网格指定格子的世界坐标
@@ -117,7 +117,7 @@ namespace CasualGame.CoffeeAway
         public void MoveRemainVehicleToBack(Action onComplete = null) => Grid.MoveRemainVehicleToBack(onComplete);
 
         // 获取前排相同颜色的车数量
-        public int GetFrontSameColorVehicleCount()
+        public virtual int GetFrontSameColorVehicleCount()
         {
             if (!CanTap()) return 0;
             return Grid.GetFrontSameColorVehicleCount();
@@ -134,12 +134,12 @@ namespace CasualGame.CoffeeAway
         }
 
         // 拿到需要弹出的 Vehicle 集合
-        public List<(Vehicle vehicle, int col, int row)> PeekExitVehicleCells() =>
+        public virtual List<(Vehicle vehicle, int col, int row)> PeekExitVehicleCells() =>
             AnySpecialBlocks(s => !s.CanPopExit()) ? new List<(Vehicle, int, int)>() : Grid.PeekExitVehicleCells();
 
         public Vehicle GetVehicleAt(int col, int row) => Grid?.GetVehicleAt(col, row);
 
-        public void RemoveVehicleFromGrid(Vehicle v) => Grid.RemoveVehicle(v);
+        public virtual void RemoveVehicleFromGrid(Vehicle v) => Grid.RemoveVehicle(v);
 
         // 车辆出去之后回调
         public void OnCarExited(Vehicle car, bool isLast)
@@ -151,7 +151,7 @@ namespace CasualGame.CoffeeAway
             }
         }
 
-        public void RefreshHiddenVehicleDisplay() => Grid.RefreshHiddenVehicleDisplay();
+        public virtual void RefreshHiddenVehicleDisplay() => Grid.RefreshHiddenVehicleDisplay();
 
         public bool ContainsVehicle(Vehicle v) => Grid?.ContainsVehicle(v) ?? false;
 

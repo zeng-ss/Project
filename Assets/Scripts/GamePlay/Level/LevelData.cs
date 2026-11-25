@@ -116,6 +116,22 @@ namespace CasualGame.CoffeeAway
 
             return VehicleType.Normal;
         }
+
+        /// <summary>杯子上是否带钥匙（type=5），以及钥匙颜色（state.ColorType）。</summary>
+        public bool TryGetKey(out ColorType keyColor)
+        {
+            keyColor = ColorType.None;
+            if (States == null) return false;
+
+            foreach (var state in States)
+            {
+                if (state.Type != (int)VehicleStateType.Key) continue;
+                keyColor = (ColorType)(state.ColorType ?? (int)ColorType.None);
+                return true;
+            }
+
+            return false;
+        }
     }
 
     // 车子基础标识数据，常规仅存储颜色

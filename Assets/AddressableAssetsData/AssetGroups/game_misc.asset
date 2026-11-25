@@ -480,11 +480,6 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4d10299f801a6a14d95432de2ba52444
-    m_Address: Tunnel
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4d2a5cb3e8a4ddc47b63b0c7a245002a
     m_Address: MAT_CAR_LP
     m_ReadOnly: 0
@@ -577,11 +572,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5e6258cd85354bb4abd8f2114f553c5c
     m_Address: StandardHolder
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5f166c5a37858c84393a864115e2271d
-    m_Address: TunnelHolder
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1437,11 +1427,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f8a6903902176f440b2efaddcbbe588d
     m_Address: Treasure1
-    m_ReadOnly: 0
-    m_SerializedLabels: []
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: f8c67e7ac56ff42c7857145de597eec9
-    m_Address: Road
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

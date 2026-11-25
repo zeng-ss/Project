@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace CasualGame.CoffeeAway
 {
@@ -28,10 +29,10 @@ namespace CasualGame.CoffeeAway
     /// </summary>
     public abstract class HolderSpecialCtrl : AttachPoolPrefabBase, ISpecialMachine
     {
-        [SerializeField] private Animator _animator;
+        [FormerlySerializedAs("_animator")] [SerializeField] private Animator animator;
 
-        protected Animator Animator => _animator;
-        protected AnimatorStateInfo AnimatorStateInfo => _animator.GetCurrentAnimatorStateInfo(0);
+        protected Animator Animator => animator;
+        protected AnimatorStateInfo AnimatorStateInfo => animator.GetCurrentAnimatorStateInfo(0);
         protected Holder selfHolder { get; private set; }
         protected GameUnitStateData Config { get; private set; }
 

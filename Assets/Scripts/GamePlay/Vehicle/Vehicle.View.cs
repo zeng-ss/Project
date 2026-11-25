@@ -13,6 +13,7 @@ namespace CasualGame.CoffeeAway
 
         private Tween m_IdleTween;
         private bool _wantIdle; // 进场动画期间前置车辆也需呼吸，但呼吸必须等进入容器动画完成后再启动
+        private bool _popping; // 补位弹出（0→1 放大）期间先不起呼吸
 
         public void SetFront(bool active)
         {
@@ -31,6 +32,8 @@ namespace CasualGame.CoffeeAway
 
         private void DoIdle()
         {
+            // 补位弹出（从 0 放大）期间不呼吸，等弹出播完再起
+            if (_popping) return;
             if (m_IdleTween != null && m_IdleTween.IsActive()) return;
             m_IdleTween = transform.DOScale(1.05f, 1f).SetLoops(-1, LoopType.Yoyo);
         }
@@ -65,6 +68,61 @@ namespace CasualGame.CoffeeAway
 
         public void RefreshRenderLayer() => ApplyRenderLayer();
 
+        #region 锁链钥匙
+
+        private PadlockKeyView _keyView;
+
+        public bool HasKey => _keyView != null;
+
+        private void AttachKeyIcon()
+        {
+            if (HasKey) SpawnFactory.HolderPool.DeSpawn(_keyView);
+            _keyView = SpawnFactory.HolderPool.Spawn<PadlockKeyView>(SpawnFactory.PADLOCK_KEY_IDX, transform);
+            _keyView.Setup(SpawnFactory.GetColor(KeyColor));
+        }
+
+        public void ReleaseKey(Vector3 targetPosition, System.Action onArrive)
+        {
+            if (!HasKey) return;
+
+            PadlockKeyView key = _keyView;
+            _keyView = null;
+            key.FlyTo(targetPosition, () =>
+            {
+                onArrive?.Invoke();
+                if (key != null) SpawnFactory.HolderPool.DeSpawn(key);
+            });
+        }
+
+        /// <summary>问号杯揭开换成新对象时，把钥匙状态和图标交接过去，别让玩家丢钥匙。</summary>
+        protected void TransferKeyTo(Vehicle other)
+        {
+            if (other == null) return;
+
+            other.CarriesKey = CarriesKey;
+            other.KeyColor = KeyColor;
+            if (CarriesKey && HasKey)
+            {
+                other.AttachKeyIcon();
+                SpawnFactory.HolderPool.DeSpawn(_keyView);
+            }
+        }
+
+        #endregion
+
+        public void SetVisible(bool visible)
+        {
+            _cachedRenderers ??= GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer r in _cachedRenderers)
+            {
+                // 粒子（解锁特效）不参与显隐
+                if (r is ParticleSystemRenderer) continue;
+                r.enabled = visible;
+            }
+        }
+
+        private Renderer[] _cachedRenderers;
+
         private void ApplyRenderLayer()
         {
             int layer = CoffeeAwayGame.Instance?.Core?.GetVehicleRenderLayer(this)
@@ -89,8 +147,15 @@ namespace CasualGame.CoffeeAway
             StopIdle();
             _wantIdle = false;
             transform.DOKill(true);
+            m_PopTween?.Kill();
+            m_PopTween = null;
+            _popping = false;
             transform.localScale = Vector3.one;
             m_HideUnlock?.gameObject.SetActive(false);
+            // 回收时把显隐恢复，否则在隧道里被藏起来的杯子复用到普通容器会一直看不见
+            SetVisible(true);
+            // 钥匙图标不能跟着复用走
+            if (HasKey) SpawnFactory.HolderPool.DeSpawn(_keyView);
         }
     }
 }

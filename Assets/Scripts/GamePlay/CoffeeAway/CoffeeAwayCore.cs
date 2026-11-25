@@ -143,9 +143,20 @@ namespace CasualGame.CoffeeAway
             // 登记为待出场队列，由 ProcessPendingExits 逐辆放行
             _pendingExits[holder] = vehicleCells;
             foreach (var vehicle in vehicleCells) vehicle.ReserveRoadPosition(holder.RoadConnectionDistance);
+
+            // 带钥匙的杯子被点出去：钥匙脱离杯子飞向对应的锁
+            foreach (var vehicle in vehicleCells) ReleaseKeyOf(vehicle);
+
             CoffeeAwayGame.Instance.ShouldBackReduceEnergy();
 
             if (_vehicleMgr.IsCapacityFull()) _isRoadFullPending = true;
+        }
+
+        private void ReleaseKeyOf(Vehicle vehicle)
+        {
+            if (!vehicle.CarriesKey || !vehicle.HasKey) return;
+            PadlockHolderCtrl padlock = PadlockHolderCtrl.FindByColor(this, vehicle.KeyColor);
+            vehicle.ReleaseKey(padlock.KeyPointPosition, () => padlock.ReceiveKey(vehicle.KeyColor));
         }
 
         // 刷新道路红/正常色

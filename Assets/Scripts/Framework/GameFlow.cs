@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
 using UnityEngine.SceneManagement;
 
 namespace Framework
@@ -24,6 +25,9 @@ namespace Framework
         public bool IsBooting { get; private set; }
 
         private MonoBehaviour _runner;
+
+        // 对局场景（Additive 加载）的句柄，回主界面时要卸掉，否则下次进来还是上一局的残局
+        private AsyncOperationHandle<SceneInstance> _gameSceneHandle;
 
         /// <summary>由 GameRoot 在 Awake 里调用一次。</summary>
         public void Boot(MonoBehaviour runner)
@@ -145,9 +149,45 @@ namespace Framework
                 yield break;
             }
 
+            if (sceneName == Constant.Scene.MyGame) _gameSceneHandle = handle;
+
             CurrentSceneName = sceneName;
             Resources.UnloadUnusedAssets();
             onComplete?.Invoke();
+        }
+
+        /// <summary>
+        /// 卸载 Additive 加载的对局场景。回主界面时调用，保证下次进对局是全新的一关
+        /// （否则容器/道路上的杯子会保留上一局的中间状态）。
+        /// </summary>
+        public void UnloadScene(string sceneName, Action onComplete = null)
+        {
+            if (CurrentSceneName != sceneName)
+            {
+                onComplete?.Invoke();
+                return;
+            }
+
+            if (_runner == null)
+            {
+                onComplete?.Invoke();
+                return;
+            }
+
+            _runner.StartCoroutine(UnloadSceneRoutine(onComplete));
+        }
+
+        private IEnumerator UnloadSceneRoutine(Action onComplete)
+        {
+            if (_gameSceneHandle.IsValid())
+            {
+                var handle = Addressables.UnloadSceneAsync(_gameSceneHandle);
+                yield return handle;
+                _gameSceneHandle = default;
+            }
+
+            CurrentSceneName = string.Empty;
+            Resources.UnloadUnusedAssets();
             onComplete?.Invoke();
         }
     }
