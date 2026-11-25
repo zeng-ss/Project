@@ -1,8 +1,12 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace CasualGame.CoffeeAway
 {
+    /// <summary>
+    /// 锁链容器特殊玩法（关卡 states 里 type = 6）：锁着时容器不能点/不能出/不能进；
+    /// 带钥匙的杯子（gameUnits[].States type=5）出场后钥匙飞到锁上，播消失动画，播完解锁。
+    /// 这里只负责"锁"本身，按颜色找锁的逻辑在 HolderManager。
+    /// </summary>
     public class PadlockHolderCtrl : HolderSpecialCtrl
     {
         [Tooltip("钥匙飞向的位置（挂锁中心）。留空则用本体上方一点")] [SerializeField]
@@ -28,6 +32,9 @@ namespace CasualGame.CoffeeAway
         private ColorType _color = ColorType.None;
 
         private MaterialPropertyBlock _mpb;
+
+        /// <summary>锁的颜色：钥匙颜色要一致才能开。</summary>
+        public ColorType LockColor => _color;
 
         public bool IsLocked => _locked || _unlocking;
 
@@ -213,43 +220,6 @@ namespace CasualGame.CoffeeAway
             selfHolder?.RemoveSpecial(this);
             // 锁是从 HolderPool 里取的，解锁后要还回池，不能 Destroy（否则下一次没模板可用）
             SpawnFactory.HolderPool.DeSpawn(this);
-        }
-
-        #endregion
-
-        #region 关卡开局挂钥匙 / 按颜色找锁
-
-        /// <summary>关卡里所有锁。</summary>
-        private static List<PadlockHolderCtrl> Collect(CoffeeAwayCore core, List<Holder> lockedHolders = null)
-        {
-            List<PadlockHolderCtrl> padlocks = new();
-            if (core?.Holders == null) return padlocks;
-
-            foreach (Holder holder in core.Holders)
-            {
-                if (holder.SpecialHolders == null) continue;
-                foreach (ISpecialMachine special in holder.SpecialHolders)
-                {
-                    if (special is not PadlockHolderCtrl padlock) continue;
-                    padlocks.Add(padlock);
-                    lockedHolders?.Add(holder);
-                }
-            }
-
-            return padlocks;
-        }
-
-        /// <summary>按颜色找还锁着的锁（钥匙颜色要能对上）。</summary>
-        public static PadlockHolderCtrl FindByColor(CoffeeAwayCore core, ColorType color)
-        {
-            foreach (PadlockHolderCtrl padlock in Collect(core))
-            {
-                if (!padlock._locked) continue;
-                if (color != ColorType.None && padlock._color != ColorType.None && padlock._color != color) continue;
-                return padlock;
-            }
-
-            return null;
         }
 
         #endregion

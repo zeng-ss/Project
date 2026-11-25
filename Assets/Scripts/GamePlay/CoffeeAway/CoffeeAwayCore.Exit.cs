@@ -26,6 +26,8 @@ namespace CasualGame.CoffeeAway
                     queue.RemoveAt(0);
                     car.ExitedFromHolder = holder;
                     car.OriginHolder = holder;
+                    // 杯子真正离场时才把头顶的钥匙放出去（点选时只是排队，避免没出场就飞走）
+                    ReleaseKeyOf(car);
                     _vehicleMgr.StartSingleExit(car, holder.RoadConnectionDistance,
                         c => holder.OnCarExited(c, queue.Count == 0));
                 }

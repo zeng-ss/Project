@@ -144,18 +144,19 @@ namespace CasualGame.CoffeeAway
             _pendingExits[holder] = vehicleCells;
             foreach (var vehicle in vehicleCells) vehicle.ReserveRoadPosition(holder.RoadConnectionDistance);
 
-            // 带钥匙的杯子被点出去：钥匙脱离杯子飞向对应的锁
-            foreach (var vehicle in vehicleCells) ReleaseKeyOf(vehicle);
-
             CoffeeAwayGame.Instance.ShouldBackReduceEnergy();
 
             if (_vehicleMgr.IsCapacityFull()) _isRoadFullPending = true;
         }
 
+        // 带钥匙的杯子真正离开容器时，钥匙脱离杯子飞向同色的锁
         private void ReleaseKeyOf(Vehicle vehicle)
         {
-            if (!vehicle.CarriesKey || !vehicle.HasKey) return;
-            PadlockHolderCtrl padlock = PadlockHolderCtrl.FindByColor(this, vehicle.KeyColor);
+            if (vehicle == null || !vehicle.CarriesKey || !vehicle.HasKey) return;
+
+            PadlockHolderCtrl padlock = _holderMgr.FindLockedPadlock(vehicle.KeyColor);
+            if (padlock == null) return;
+
             vehicle.ReleaseKey(padlock.KeyPointPosition, () => padlock.ReceiveKey(vehicle.KeyColor));
         }
 

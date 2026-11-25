@@ -36,12 +36,9 @@ namespace CasualGame.CoffeeAway
             // 手上挂着锁链钥匙的话要交接给新杯子
             TransferKeyTo(colorV);
 
-            if (core != null)
-            {
-                var vehicles = core.Vehicles;
-                int idx = vehicles.IndexOf(this);
-                if (idx >= 0) vehicles[idx] = colorV;
-            }
+            var vehicles = core.Vehicles;
+            int idx = vehicles.IndexOf(this);
+            if (idx >= 0) vehicles[idx] = colorV;
 
             colorV.ShowUnlock();
             SpawnFactory.VehiclePool.DeSpawn(this);

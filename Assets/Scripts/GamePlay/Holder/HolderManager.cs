@@ -235,5 +235,39 @@ namespace CasualGame.CoffeeAway
         }
 
         #endregion
+
+        #region Padlock
+
+        /// <summary>本关所有锁链容器（锁链特殊玩法）。</summary>
+        public List<PadlockHolderCtrl> CollectPadlocks()
+        {
+            var padlocks = new List<PadlockHolderCtrl>();
+            foreach (var holder in _holders)
+            {
+                if (holder.SpecialHolders == null) continue;
+                foreach (var special in holder.SpecialHolders)
+                {
+                    if (special is PadlockHolderCtrl padlock) padlocks.Add(padlock);
+                }
+            }
+
+            return padlocks;
+        }
+
+        /// <summary>按钥匙颜色找还锁着的锁（颜色没配就随便给一把）。</summary>
+        public PadlockHolderCtrl FindLockedPadlock(ColorType keyColor)
+        {
+            foreach (var padlock in CollectPadlocks())
+            {
+                if (!padlock.IsLocked) continue;
+                if (keyColor != ColorType.None && padlock.LockColor != ColorType.None &&
+                    padlock.LockColor != keyColor) continue;
+                return padlock;
+            }
+
+            return null;
+        }
+
+        #endregion
     }
 }

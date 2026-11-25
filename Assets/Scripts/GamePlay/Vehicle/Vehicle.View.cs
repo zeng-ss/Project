@@ -76,9 +76,25 @@ namespace CasualGame.CoffeeAway
 
         private void AttachKeyIcon()
         {
-            if (HasKey) SpawnFactory.HolderPool.DeSpawn(_keyView);
+            // 先把自己旧的那把还回池，保证一个杯子只挂一把
+            ClearKeyIcon();
+
             _keyView = SpawnFactory.HolderPool.Spawn<PadlockKeyView>(SpawnFactory.PADLOCK_KEY_IDX, transform);
-            _keyView.Setup(SpawnFactory.GetColor(KeyColor));
+            _keyView?.Setup(SpawnFactory.GetColor(KeyColor));
+        }
+
+        /// <summary>
+        /// 把钥匙还回池（只会还一次）：之前解绑时没有把 _keyView 置空，
+        /// 同一个钥匙会被重复塞进池里，之后两次 Spawn 拿到同一把，
+        /// 结果就是"问号杯上没有钥匙"和"没点出去钥匙就自己飞走"。
+        /// </summary>
+        private void ClearKeyIcon()
+        {
+            if (!HasKey) return;
+
+            PadlockKeyView key = _keyView;
+            _keyView = null;
+            if (key != null) SpawnFactory.HolderPool.DeSpawn(key);
         }
 
         public void ReleaseKey(Vector3 targetPosition, System.Action onArrive)
@@ -101,11 +117,11 @@ namespace CasualGame.CoffeeAway
 
             other.CarriesKey = CarriesKey;
             other.KeyColor = KeyColor;
-            if (CarriesKey && HasKey)
-            {
-                other.AttachKeyIcon();
-                SpawnFactory.HolderPool.DeSpawn(_keyView);
-            }
+            if (!CarriesKey) return;
+
+            // 新杯子重建图标（重新走池），旧杯子的直接回收
+            other.AttachKeyIcon();
+            ClearKeyIcon();
         }
 
         #endregion
@@ -155,7 +171,7 @@ namespace CasualGame.CoffeeAway
             // 回收时把显隐恢复，否则在隧道里被藏起来的杯子复用到普通容器会一直看不见
             SetVisible(true);
             // 钥匙图标不能跟着复用走
-            if (HasKey) SpawnFactory.HolderPool.DeSpawn(_keyView);
+            ClearKeyIcon();
         }
     }
 }

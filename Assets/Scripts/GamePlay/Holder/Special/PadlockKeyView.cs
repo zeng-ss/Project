@@ -53,6 +53,17 @@ namespace CasualGame.CoffeeAway
             _idleTween = null;
         }
 
+        // 回池时把动画和姿势清干净，下次复用才不会是歪的/缩放的
+        public override void DeSpawn()
+        {
+            base.DeSpawn();
+            StopIdle();
+            _flyTween?.Kill();
+            _flyTween = null;
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = Vector3.one;
+        }
+
         /// <summary>脱离杯子飞向挂锁，到达后回调（由调用方负责销毁自己）。</summary>
         public void FlyTo(Vector3 worldPos, Action onArrive, float duration = 0.5f)
         {
