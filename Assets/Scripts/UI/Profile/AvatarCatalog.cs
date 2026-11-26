@@ -20,16 +20,12 @@ namespace CasualGame
         }
 
         [SerializeField] private List<Entry> avatars = new();
-        [SerializeField] private List<Entry> badges = new();
 
         public IReadOnlyList<Entry> Avatars => avatars;
-        public IReadOnlyList<Entry> Badges => badges;
 
         public Entry GetAvatar(int id) => Find(avatars, id);
-        public Entry GetBadge(int id) => Find(badges, id);
 
         public Sprite GetAvatarSprite(int id) => GetAvatar(id)?.sprite;
-        public Sprite GetBadgeSprite(int id) => GetBadge(id)?.sprite;
 
         public int DefaultAvatarId => avatars.Count > 0 ? avatars[0].id : 0;
 
