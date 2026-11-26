@@ -210,7 +210,7 @@ namespace CasualGame.CoffeeAway
                     ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Coin);
                     await UniTask.Delay(300);
                     Close();
-                    SceneHelper.LoadHomeScene(0);
+                    SceneHelper.LoadHomeScene();
                 });
         }
     }

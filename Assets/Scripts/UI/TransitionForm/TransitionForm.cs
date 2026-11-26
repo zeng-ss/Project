@@ -2,6 +2,7 @@
 // File : TransitionForm.cs
 // Desc : 
 //------------------------------------------------------------
+
 using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -12,8 +13,8 @@ namespace CasualGame
     public class TransitionForm : UGuiForm
     {
         // AutoBindFieldInfo
-        [Header("PrefabBinderTool")]
-        [SerializeField] private UnityEngine.CanvasGroup m_Bg;
+        [Header("PrefabBinderTool")] [SerializeField]
+        private UnityEngine.CanvasGroup m_Bg;
 
         [SerializeField] private UnityEngine.UI.RawImage m_RawImage;
 
@@ -31,10 +32,9 @@ namespace CasualGame
         private readonly int m_StartDescKey = 1035;
         private readonly int m_EndDescKey = 1064;
 
-        public static void Open(int hard, Func<UniTask> onOpenAction)
+        public static void StartOpen(Func<UniTask> onOpenAction)
         {
             UGUIParams param = UGUIParams.Create();
-            param.AddValue("Hard", hard);
             param.AddValue("OnOpenAction", onOpenAction);
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.TransitionForm, param);
         }
@@ -62,10 +62,7 @@ namespace CasualGame
             m_Bg.alpha = 0f;
             m_Sequence = DOTween.Sequence();
             m_Sequence.Append(m_Bg.DOFade(1f, fadeDuration).SetEase(Ease.OutQuad));
-            m_Sequence.OnComplete(() =>
-            {
-                RunOpenAction().Forget();
-            });
+            m_Sequence.OnComplete(() => { RunOpenAction().Forget(); });
             _time = 0f;
 
             m_UvRect = m_RawImage.uvRect;
@@ -136,10 +133,7 @@ namespace CasualGame
             m_Sequence = DOTween.Sequence();
             m_Bg.alpha = 1f;
             m_Sequence.Append(m_Bg.DOFade(0f, fadeDuration));
-            m_Sequence.OnComplete(() =>
-            {
-                Close();
-            });
+            m_Sequence.OnComplete(() => { Close(); });
         }
     }
 }

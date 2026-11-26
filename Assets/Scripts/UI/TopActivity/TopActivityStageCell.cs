@@ -42,7 +42,8 @@ namespace CasualGame
             base.Awake();
             clickBtn.onClick.AddListener(() =>
             {
-                if (_items == null || _items.Count <= 1) return;
+                if (_items is not { Count: > 1 }) return;
+                PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
                 RewardPreviewPanel.Show(spine, _items);
             });
         }

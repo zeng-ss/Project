@@ -87,6 +87,7 @@ namespace CasualGame
         {
             if (Activity == null) return;
 
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             Dictionary<int, int> rewards = Activity.Claim();
             if (rewards == null || rewards.Count == 0)
             {

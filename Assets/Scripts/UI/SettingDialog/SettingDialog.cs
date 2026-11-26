@@ -104,13 +104,9 @@ namespace CasualGame.CoffeeAway
                 Close();
                 return;
             }
-            else
-            {
-                EnergyManager.AddEnergy(1);
-            }
 
-            //PuzzleTracking.Level.LoseLevel();
-            SceneHelper.LoadHomeScene(0);
+            EnergyManager.AddEnergy(1);
+            SceneHelper.LoadHomeScene();
             Close();
         }
 

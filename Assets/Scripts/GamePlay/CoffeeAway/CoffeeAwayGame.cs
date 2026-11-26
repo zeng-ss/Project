@@ -209,10 +209,10 @@ namespace CasualGame.CoffeeAway
             _core.Reset();
         }
 
-        public void Restart()
+        public async UniTask Restart()
         {
             Clear();
-            InitLevel(ProxyManager.UserProxy.GameLevel + 1).Forget();
+            await InitLevel(ProxyManager.UserProxy.GameLevel + 1);
         }
 
         #endregion

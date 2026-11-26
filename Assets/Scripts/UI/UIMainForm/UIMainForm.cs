@@ -42,7 +42,7 @@ namespace CasualGame
 
             RefreshAvatar();
             mAvatarBtn.onClick.RemoveAllListeners();
-            mAvatarBtn.onClick.AddListener(() => UIMgr.Instance.OpenUIForm(UIFormType.EditProfileForm));
+            mAvatarBtn.onClick.AddListener(OnClick_AvatarBtn);
         }
 
         /// <summary>按存档换左上角头像，编辑资料保存后也走这里。</summary>
@@ -58,7 +58,7 @@ namespace CasualGame
         {
             // 头盔活动有奖励待领（或还有加头盔动画没播完）时先不开始游戏，把动画/奖励走完
             TopActivity top = ActivityManager.GetActivity<TopActivity>();
-            if (top != null && top.HasPendingReward)
+            if (top.HasPendingReward)
             {
                 mActivityBar.PlayTopBarGain();
                 return;
@@ -74,11 +74,10 @@ namespace CasualGame
             SceneHelper.LoadGameScene();
         }
 
-        private void OnClick_SettingBtn()
+        private void OnClick_AvatarBtn()
         {
-            UGUIParams @params = UGUIParams.Create();
-            @params.AddValue("FromHome", true);
-            Framework.UIMgr.Instance.OpenUIForm(UIFormType.SettingDialog, @params);
+            UIMgr.Instance.OpenUIForm(UIFormType.EditProfileForm);
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
         }
 
         #region Test

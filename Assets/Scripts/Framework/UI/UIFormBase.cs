@@ -1,3 +1,4 @@
+using CasualGame;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,6 +23,7 @@ namespace Framework
         {
             if (!gameObject.activeSelf) return;
 
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             OnClose(false, null);
             gameObject.SetActive(false);
 

@@ -127,6 +127,7 @@ namespace CasualGame
         {
             if (_spinning || Activity == null) return;
 
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             if (!Activity.ConsumeSpin())
             {
                 // 今天的次数用完了：收起按钮，提示明天再来

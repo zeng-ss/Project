@@ -33,6 +33,7 @@ namespace CasualGame
         {
             if (Activity == null) return;
 
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             int amount = Activity.Claim();
             if (amount <= 0) return;
 

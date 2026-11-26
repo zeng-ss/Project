@@ -187,7 +187,11 @@ namespace CasualGame
             countTxt.text = $"{Mathf.Clamp(Mathf.RoundToInt(helmet), 0, need)}/{need}";
         }
 
-        private void OnClick() => UIMgr.Instance.OpenUIForm(UIFormType.TopActivityForm);
+        private void OnClick()
+        {
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
+            UIMgr.Instance.OpenUIForm(UIFormType.TopActivityForm);
+        }
 
         /// 有还没播的加头盔就播一次
         public void PlayPendingGain()

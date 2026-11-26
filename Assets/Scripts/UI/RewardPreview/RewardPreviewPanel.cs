@@ -53,6 +53,7 @@ namespace CasualGame
 
             Canvas canvas = target.GetComponentInParent<Canvas>();
             if (canvas == null) return;
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             ShowAsync(target, rewards, canvas).Forget();
         }
 

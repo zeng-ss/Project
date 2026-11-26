@@ -101,6 +101,7 @@ namespace CasualGame
 
         private void OnPick(int id)
         {
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             _avatarId = id;
             foreach (ProfileAvatarCell cell in _cells) cell.SetSelected(cell.Id == id);
             RefreshPreview();
@@ -110,6 +111,7 @@ namespace CasualGame
 
         private void OnSave()
         {
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             string userName = nameInput.text?.Trim();
             if (string.IsNullOrEmpty(userName)) userName = DefaultName;
 

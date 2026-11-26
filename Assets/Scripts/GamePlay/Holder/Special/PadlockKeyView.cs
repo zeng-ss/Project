@@ -64,8 +64,7 @@ namespace CasualGame.CoffeeAway
             transform.localScale = Vector3.one;
         }
 
-        /// <summary>脱离杯子飞向挂锁，到达后回调（由调用方负责销毁自己）。</summary>
-        public void FlyTo(Vector3 worldPos, Action onArrive, float duration = 0.5f)
+        public void FlyTo(Vector3 worldPos, Action onArrive, float duration = 2f)
         {
             StopIdle();
             _flyTween?.Kill();
@@ -73,8 +72,9 @@ namespace CasualGame.CoffeeAway
 
             float scale = transform.localScale.x;
             _flyTween = DOTween.Sequence()
-                .Append(transform.DOJump(worldPos, 1.8f, 1, duration).SetEase(Ease.InOutQuad))
-                .Join(transform.DOScale(scale * 0.75f, duration))
+                .Append(transform.DOJump(worldPos, 5f, 1, duration).SetEase(Ease.Linear))
+                .Join(transform.DOScale(scale * 2f, duration / 2))
+                .Insert(duration / 2, transform.DOScale(scale, duration / 2))
                 .OnComplete(() => onArrive?.Invoke());
         }
 

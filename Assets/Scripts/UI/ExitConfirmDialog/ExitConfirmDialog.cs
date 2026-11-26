@@ -27,6 +27,7 @@ namespace CasualGame
             base.OnInit(userData);
             BindPeekMask();
         }
+
         protected override void OnOpen(object userData)
         {
             base.OnOpen(userData);
@@ -41,6 +42,7 @@ namespace CasualGame
                 m_BtnTxt.text = LocalizationMgr.Instance.GetString("102");
                 _shouldOpenSettingDialog = false;
             }
+
             m_ConfirmBtn.onClick.RemoveAllListeners();
             m_CloseBtn.onClick.RemoveAllListeners();
             m_ConfirmBtn.onClick.AddListener(OnClick_ConfirmBtn);
@@ -63,22 +65,27 @@ namespace CasualGame
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             if (_isBackHome)
             {
-                SceneHelper.LoadHomeScene(0);
+                SceneHelper.LoadHomeScene();
                 _shouldOpenSettingDialog = false;
             }
             else
             {
-                if (EnergyManager.CanUseEnergy(1))
+                if (EnergyManager.CanUseEnergy())
                 {
-                    CoffeeAwayGame.Instance.Restart();
                     EnergyManager.UseEnergy(1);
-                    Close();
+                    TransitionForm.StartOpen(() =>
+                    {
+                        Close();
+                        return CoffeeAwayGame.Instance.Restart();
+                    });
                     return;
                 }
+
                 //体力不足
                 UGUIParams @params = UGUIParams.Create().AddValue("fromHome", false);
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.GetLifeDialog, @params);
             }
+
             Close();
         }
 

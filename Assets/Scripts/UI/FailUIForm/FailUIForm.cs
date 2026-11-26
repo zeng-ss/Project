@@ -95,14 +95,17 @@ namespace CasualGame.CoffeeAway
 
         private void RestartGame()
         {
-            //这才是真正的输掉比赛
-            if (EnergyManager.CanUseEnergy(1))
+            if (EnergyManager.CanUseEnergy())
             {
-                CoffeeAwayGame.Instance.Restart();
                 EnergyManager.UseEnergy(1);
-                Close();
+                TransitionForm.StartOpen(() =>
+                {
+                    Close();
+                    return CoffeeAwayGame.Instance.Restart();
+                });
                 return;
             }
+
             UGUIParams @params = UGUIParams.Create().AddValue("fromHome", false);
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.GetLifeDialog, @params);
             Close();

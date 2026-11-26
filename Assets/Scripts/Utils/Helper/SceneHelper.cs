@@ -13,8 +13,7 @@ namespace CasualGame
 {
     public static class SceneHelper
     {
-        /// <summary>回主界面（Home 没有独立场景，只切界面）。</summary>
-        public static void LoadHomeScene(int hard, Action onCompleteAction = null)
+        public static void LoadHomeScene(Action onCompleteAction = null)
         {
             if (IsHomeScene())
             {
@@ -22,7 +21,7 @@ namespace CasualGame
                 return;
             }
 
-            TransitionForm.Open(hard, async () =>
+            TransitionForm.StartOpen(async () =>
             {
                 UIMgr.Instance.CloseUIForm(UIFormType.UIGameForm);
                 // 对局场景是 Additive 加载的，回主界面必须卸掉，否则下次进来还是上一局的残局（杯子还卡在路上）
@@ -35,7 +34,6 @@ namespace CasualGame
             });
         }
 
-        /// <summary>进对局界面：加载 MyGame 场景并打开对局 UI。</summary>
         public static void LoadGameScene(Action onCompleteAction = null)
         {
             if (IsGamePlayScene())
@@ -44,13 +42,11 @@ namespace CasualGame
                 return;
             }
 
-            TransitionForm.Open(0, async () =>
+            TransitionForm.StartOpen(async () =>
             {
                 UIMgr.Instance.CloseUIForm(UIFormType.UIMainForm);
-                GameFlow.Instance.SwitchScene(Constant.Scene.MyGame, () =>
-                {
-                    UIMgr.Instance.OpenUIForm(UIFormType.UIGameForm);
-                });
+                GameFlow.Instance.SwitchScene(Constant.Scene.MyGame,
+                    () => { UIMgr.Instance.OpenUIForm(UIFormType.UIGameForm); });
 
                 await UniTask.WaitUntil(() => CoffeeAwayGame.Instance != null);
 

@@ -87,7 +87,10 @@ namespace CasualGame.CoffeeAway
                 uiParams.AddValue("is_back_home", false);
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.ExitConfirmDialog, uiParams);
             }
-            else CoffeeAwayGame.Instance.Restart();
+            else
+            {
+                TransitionForm.StartOpen(() => CoffeeAwayGame.Instance.Restart());
+            }
         }
 
         private void ClearPropBtns()

@@ -126,6 +126,7 @@ namespace CasualGame
         private void OnClick()
         {
             if (LockMask.activeSelf) return;
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             Activity.ClickActivityUI();
         }
 

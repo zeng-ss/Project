@@ -2,6 +2,7 @@
 // File : GetLifeDialog.cs
 // Desc : 
 //------------------------------------------------------------
+
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
@@ -39,6 +40,7 @@ namespace CasualGame
                 m_TimeText.text = LocalizationMgr.Instance.GetString("Full");
                 return;
             }
+
             m_TimeText.text = TimeUtils.TimeFormat(remain, TimeFormatType.MM_SS, "{0}:{1}", true, false);
         }
 
@@ -55,7 +57,8 @@ namespace CasualGame
             }
             else
             {
-                Framework.UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast, UGUIParams.Create().AddValue("Toast", LocalizationMgr.Instance.GetString("58")));
+                UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast,
+                    UGUIParams.Create().AddValue("Toast", LocalizationMgr.Instance.GetString("58")));
             }
         }
 
@@ -71,11 +74,11 @@ namespace CasualGame
                 if (fromHome)
                     SceneHelper.LoadGameScene();
                 else
-                    CoffeeAwayGame.Instance.Restart();
+                    TransitionForm.StartOpen(() => CoffeeAwayGame.Instance.Restart());
             }
             else if (!fromHome)
             {
-                SceneHelper.LoadHomeScene(0);
+                SceneHelper.LoadHomeScene();
             }
         }
     }
