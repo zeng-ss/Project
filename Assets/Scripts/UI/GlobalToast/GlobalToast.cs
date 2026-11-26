@@ -1,8 +1,6 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UI;
 using System;
 
 namespace CasualGame
@@ -10,7 +8,9 @@ namespace CasualGame
     public class GlobalToast : UGuiForm
     {
         #region SerializeField
+
         [SerializeField] private TMPro.TextMeshProUGUI m_Toast;
+
         #endregion
 
         protected override void OnOpen(object userData)
@@ -26,18 +26,13 @@ namespace CasualGame
                 }
             });
             m_Toast.text = MParams.GetStringParams("Toast");
-            StartCoroutine(DelayAction(2, () =>
-            {
-                Close();
-            }));
+            StartCoroutine(DelayAction(2, Close));
         }
 
-        protected IEnumerator DelayAction(float delay, System.Action action)
+        private static IEnumerator DelayAction(float delay, Action action)
         {
             yield return YieldHepler.WaitForSeconds(delay);
-
             action();
         }
-
     }
 }

@@ -97,12 +97,12 @@ namespace CasualGame
 
             if (Activity.IsActivated)
             {
-                timeTxt.text = "Ends in " + Activity.GetRemainTimeText();
+                timeTxt.text = Activity.GetRemainTimeText();
                 tipTxt.text = "Tap the chest to preview rank rewards";
             }
             else
             {
-                timeTxt.text = "Starts in " + Activity.GetNextRoundRemainTimeText();
+                timeTxt.text = Activity.GetNextRoundRemainTimeText();
                 tipTxt.text = "Activity is closed, come back later";
             }
         }

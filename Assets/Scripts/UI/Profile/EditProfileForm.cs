@@ -102,7 +102,6 @@ namespace CasualGame
         private void OnPick(int id)
         {
             _avatarId = id;
-            // 选中框只跟着当前页签走
             foreach (ProfileAvatarCell cell in _cells) cell.SetSelected(cell.Id == id);
             RefreshPreview();
         }
