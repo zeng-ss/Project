@@ -30,8 +30,6 @@ namespace Custom.Activity
 
         public override string GetIconName() => "icon_calendar";
 
-        public override string GetEntranceName() => "Login Pass";
-
         public override int GetTextKey() => 0;
 
         protected override UIFormType HomeClickForm => UIFormType.SevenDayLoginForm;

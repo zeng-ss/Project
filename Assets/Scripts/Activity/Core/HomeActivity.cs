@@ -45,17 +45,21 @@ namespace Custom.Activity
         /// <summary>
         /// 获取入口名称
         /// </summary>
-        public virtual string GetEntranceName() => string.Empty;
+        public virtual string GetEntranceName() => IsActivated ? GetRemainTimeText() : GetNextRoundRemainTimeText();
 
         /// <summary>
         /// 生成入口
         /// </summary>
-        public virtual void OnSpawnEntrance(HomePanelEntrance entrance) { }
+        public virtual void OnSpawnEntrance(HomePanelEntrance entrance)
+        {
+        }
 
         /// <summary>
         /// 销毁入口
         /// </summary>
-        public virtual void OnDespawnEntrance(HomePanelEntrance entrance) { }
+        public virtual void OnDespawnEntrance(HomePanelEntrance entrance)
+        {
+        }
 
         /// <summary>
         /// 默认点击打开的界面
@@ -67,16 +71,31 @@ namespace Custom.Activity
         /// </summary>
         public virtual void ClickActivityUI()
         {
+            if (!ActivityInfo.IsLevelCondition(ProxyManager.UserProxy.GameLevel + 1))
+            {
+                Framework.UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast,
+                    UGUIParams.Create().AddValue("Toast",
+                        LocalizationMgr.Instance.GetString("655", ActivityInfo.UnlockLv)));
+            }
+
+            if (!IsActivated)
+            {
+                Framework.UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast,
+                    UGUIParams.Create().AddValue("Toast", $"The event will start in {GetRemainTimeText()}."));
+                return;
+            }
+
             UIFormType form = HomeClickForm;
-            if (form != UIFormType.Undefined)
-                Framework.UIMgr.Instance.OpenUIForm(form);
+            if (form != UIFormType.Undefined) Framework.UIMgr.Instance.OpenUIForm(form);
         }
 
         /// <summary>
         /// 检查自动弹窗
         /// </summary>
         /// <param name="backHome"></param>
-        public virtual void CheckAutoPopup(BackHomeType backHome) { }
+        public virtual void CheckAutoPopup(BackHomeType backHome)
+        {
+        }
 
         /// <summary>
         /// 是否需要刷新时间

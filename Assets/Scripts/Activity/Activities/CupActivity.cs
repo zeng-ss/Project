@@ -48,8 +48,6 @@ namespace Custom.Activity
 
         public override int ShowPriority => 40;
 
-        public override string GetEntranceName() => "Coffee's Cup";
-
         public override int GetTextKey() => 0;
 
         public override string GetIconName() => string.Empty;

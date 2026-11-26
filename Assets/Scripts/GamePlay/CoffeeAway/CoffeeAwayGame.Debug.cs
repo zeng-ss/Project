@@ -38,7 +38,7 @@ namespace CasualGame.CoffeeAway
 
             if (Input.GetKeyDown(KeyCode.P))
             {
-                ProxyManager.UserProxy.SetGameLevel(140);
+                ProxyManager.UserProxy.SetGameLevel(5);
             }
         }
 
