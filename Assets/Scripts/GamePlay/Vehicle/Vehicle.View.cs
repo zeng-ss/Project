@@ -62,7 +62,7 @@ namespace CasualGame.CoffeeAway
             transform.DOKill(true);
             transform.DOScale(Vector3.zero, 0.2f).SetEase(Ease.InBack).OnComplete(() =>
             {
-                SpawnFactory.VehiclePool.DeSpawn(this);
+                SpawnFactory.DespawnVehicle(this);
             });
         }
 

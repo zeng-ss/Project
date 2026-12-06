@@ -84,8 +84,14 @@ namespace CasualGame.CoffeeAway
         public void Tick(float deltaTime)
         {
             UpdateCarFollowing();
-            foreach (var v in Vehicles) v.ManualTick(deltaTime);
-            foreach (var v in Vehicles.Where(v => v.State == VehicleState.OnRoad))
+            // 玩法车（冰冻杯）回收时是直接销毁组件的，列表里可能残留已销毁引用，先跳过
+            foreach (var v in Vehicles)
+            {
+                if (v == null) continue;
+                v.ManualTick(deltaTime);
+            }
+
+            foreach (var v in Vehicles.Where(v => v != null && v.State == VehicleState.OnRoad))
             {
                 CheckPortal(v);
             }

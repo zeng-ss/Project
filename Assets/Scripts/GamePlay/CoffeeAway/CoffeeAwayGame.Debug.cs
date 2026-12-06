@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace CasualGame.CoffeeAway
@@ -22,13 +23,13 @@ namespace CasualGame.CoffeeAway
             {
                 if (ProxyManager.UserProxy.GameLevel < 1) return;
                 ProxyManager.UserProxy.SetGameLevel(ProxyManager.UserProxy.GameLevel - 1);
-                Restart();
+                Restart().Forget();
             }
 
             if (Input.GetKeyDown(KeyCode.RightArrow))
             {
                 ProxyManager.UserProxy.AddGameLevel();
-                Restart();
+                Restart().Forget();
             }
 
             if (Input.GetKeyDown(KeyCode.Space))
@@ -38,7 +39,9 @@ namespace CasualGame.CoffeeAway
 
             if (Input.GetKeyDown(KeyCode.P))
             {
-                ProxyManager.UserProxy.SetGameLevel(5);
+                // 调试：直接跳到冰冻玩法关（161），进游戏后按 P 重开
+                ProxyManager.UserProxy.SetGameLevel(160);
+                Restart().Forget();
             }
         }
 

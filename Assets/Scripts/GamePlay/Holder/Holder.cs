@@ -73,8 +73,11 @@ namespace CasualGame.CoffeeAway
         #region Grid 透传
 
         // 加入 Vehicle
-        public virtual void PlaceVehicle(Vehicle v, int col, int row, bool isInit = false) =>
+        public virtual void PlaceVehicle(Vehicle v, int col, int row, bool isInit = false)
+        {
             Grid.PlaceVehicle(v, col, row, isInit);
+            v.OnPlacedInHolder(this, col, row);
+        }
 
         // 获取网格指定格子的世界坐标
         public Vector3 GetCellWorldPos(int col, int row) => Grid.GetCellWorldPos(col, row);
@@ -277,22 +280,44 @@ namespace CasualGame.CoffeeAway
         public override void DeSpawn()
         {
             _remainEnteringCount = 0;
-            if (SpecialHolders is null) return;
-            foreach (var s in SpecialHolders.Where(s => s is not null))
+
+            if (SpecialHolders != null)
             {
-                // 有模型
-                if (s is HolderSpecialCtrl ctrl)
+                foreach (var s in SpecialHolders.Where(s => s is not null))
                 {
-                    SpawnFactory.HolderPool.DeSpawn(ctrl);
+                    // 有模型
+                    if (s is HolderSpecialCtrl ctrl)
+                    {
+                        SpawnFactory.HolderPool.DeSpawn(ctrl);
+                    }
+                    else
+                    {
+                        // 无模型
+                        s.DeSpawn();
+                    }
                 }
-                else
-                {
-                    // 无模型
-                    s.DeSpawn();
-                }
+
+                SpecialHolders = null;
             }
 
-            SpecialHolders = null;
+            // 冰块是挂在容器下的池对象，回收时一定要还池，否则会跟着容器带到下一关
+            ReleaseIceRowViews();
+        }
+
+        // 容器回收时把身上的冰块（HolderPool 的 IceBlockRowView）还池，避免带到下一关
+        private void ReleaseIceRowViews()
+        {
+            if (SpawnFactory.HolderPool == null) return;
+
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                Transform child = transform.GetChild(i);
+                if (!child.name.StartsWith("IceRow_")) continue;
+
+                var view = child.GetComponent<IceBlockRowView>();
+                if (view != null) SpawnFactory.HolderPool.DeSpawn(view);
+                else Destroy(child.gameObject);
+            }
         }
     }
 }

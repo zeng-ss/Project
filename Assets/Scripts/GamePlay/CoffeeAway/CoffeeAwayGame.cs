@@ -198,7 +198,7 @@ namespace CasualGame.CoffeeAway
             _roadSurfaces.Clear();
             foreach (var entrance in _entrances) SpawnFactory.HolderPool.DeSpawn(entrance);
             _entrances.Clear();
-            foreach (var vehicle in _core.Vehicles) SpawnFactory.VehiclePool.DeSpawn(vehicle);
+            foreach (var vehicle in _core.Vehicles) SpawnFactory.DespawnVehicle(vehicle);
             foreach (var holder in _core.Holders) holder.DeSpawnToSourcePool();
             if (_receiptPrinter is not null)
             {

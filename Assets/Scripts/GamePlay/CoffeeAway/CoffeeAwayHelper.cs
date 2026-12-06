@@ -64,18 +64,8 @@ namespace CasualGame.CoffeeAway
                     int row = carData.IndexInHolder / info.Width;
 
                     string carName = $"Coffee_{h}_{c}_C{carData.UnitData?.Id?.Color ?? 0}";
-                    Vehicle v = null;
-                    switch (carData.UnitData?.GetVehicleType())
-                    {
-                        case VehicleType.Normal:
-                            v = SpawnFactory.SpawnVehicle<NormalCoffee>(carData, info.DirectionValue, carName,
-                                holderCtrl.transform);
-                            break;
-                        case VehicleType.Hidden:
-                            v = SpawnFactory.SpawnVehicle<HiddenCoffee>(carData, info.DirectionValue, carName,
-                                holderCtrl.transform);
-                            break;
-                    }
+                    Vehicle v = SpawnFactory.SpawnVehicleByType(carData, info.DirectionValue, carName,
+                        holderCtrl.transform);
 
                     if (v is null) return null;
                     holderCtrl.PlaceVehicle(v, col, row, true);

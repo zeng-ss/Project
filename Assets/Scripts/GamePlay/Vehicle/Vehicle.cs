@@ -54,9 +54,15 @@ namespace CasualGame.CoffeeAway
         /// 钥匙颜色
         public ColorType KeyColor { get; private set; }
 
+        /// <summary>是否被冰冻：冰冻杯覆盖，冰冻期间不能点出、不能被进入。</summary>
+        public virtual bool IsFrozen => false;
+
+        /// <summary>是否来自 VehiclePool：运行时搭建的玩法车（冰冻杯）不是池对象，回收时直接销毁。</summary>
+        public virtual bool IsPooled => true;
+
         #endregion
 
-        public void Init(LevelBuilder.CarInfo carInfo)
+        public virtual void Init(LevelBuilder.CarInfo carInfo)
         {
             ColorType = (ColorType)(carInfo.UnitData?.Id?.Color ?? 0);
             CarriesKey = false;
@@ -83,6 +89,16 @@ namespace CasualGame.CoffeeAway
             ChangeState(VehicleState.InHolder);
             m_HideUnlock?.gameObject.SetActive(false);
             if (CarriesKey) AttachKeyIcon();
+        }
+
+        /// <summary>任意容器完成一次（填满同色）时广播，特殊玩法车自行响应。</summary>
+        public virtual void OnContainerCompleted()
+        {
+        }
+
+        /// <summary>被放进容器格子后回调（Level 构建 / 问号杯替换 / 从道路进入都会走这里）。</summary>
+        public virtual void OnPlacedInHolder(Holder holder, int col, int row)
+        {
         }
 
         // 换类型入口

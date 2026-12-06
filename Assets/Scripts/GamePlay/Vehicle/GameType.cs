@@ -38,13 +38,8 @@ namespace CasualGame.CoffeeAway
         None = -1,
         Normal = 0,
         Hidden = 1, // ？车
-    }
-
-    // 单个咖啡杯上的玩法类型：对应关卡 JSON 里 gameUnits[].States 每个元素的 type 字段
-    public enum VehicleStateType
-    {
-        Hidden = 1, // 问号杯
         Key = 5, // 携带钥匙，ColorType 就是钥匙颜色
+        Ice = 7
     }
 
     // 容器特殊玩法类型：对应关卡 JSON 里 HolderData.states 数组每个元素的 type 字段

@@ -373,7 +373,17 @@ namespace CasualGame.CoffeeAway
         }
 
         // 广播：任意容器完成时，通知所有容器的特殊玩法组件
-        public void NotifyContainersCompleted() => _holderMgr.NotifyContainersCompleted();
+        public void NotifyContainersCompleted()
+        {
+            _holderMgr.NotifyContainersCompleted();
+
+            // 冰冻玩法：每完成一个容器，所有冰冻杯的次数 -1
+            foreach (var vehicle in _vehicleMgr.Vehicles)
+            {
+                if (vehicle == null) continue;
+                vehicle.OnContainerCompleted();
+            }
+        }
 
         #endregion
 

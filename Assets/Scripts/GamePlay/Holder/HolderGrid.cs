@@ -165,9 +165,28 @@ namespace CasualGame.CoffeeAway
         #region Front Match
 
         // 前排是否可接受该颜色
+        // 这一排里有冰冻杯（冰冻期间它和它后面的都出不去、也进不来）
+        private bool RowHasFrozen(int row)
+        {
+            for (int c = 0; c < Width; c++)
+            {
+                if (Cells[c, row] != null && Cells[c, row].IsFrozen) return true;
+            }
+
+            return false;
+        }
+
+        // 最前面那排是否被冰冻杯占着（占着就整只容器拒收、不可点）
+        private bool FrontRowHasFrozen()
+        {
+            var front = GetFrontState();
+            return front.Item1.HasValue && RowHasFrozen(front.Item1.Value);
+        }
+
         public bool CanAcceptAtFront(ColorType colorType)
         {
             if (!HasEmptySlot()) return false;
+            if (FrontRowHasFrozen()) return false;
             var front = GetFrontState();
             return (front.Item2 == null || front.Item2.Value == colorType) && !HasNeedMoveVehicle();
         }
@@ -206,6 +225,7 @@ namespace CasualGame.CoffeeAway
             int count = 0;
             for (int r = Height - 1; r >= 0; r--)
             {
+                if (RowHasFrozen(r)) break; // 冰冻杯挡路，它和它后面都不算可点
                 ColorType? rowColor = GetRowColor(r, out _);
                 if (rowColor == null) continue;
                 firstColor ??= rowColor;
@@ -236,6 +256,7 @@ namespace CasualGame.CoffeeAway
                     if (rowColor != frontColor) inFront = false;
                 }
 
+                if (inFront && RowHasFrozen(r)) inFront = false;
                 bool rowFront = inFront && !completed;
                 for (int c = 0; c < Width; c++)
                 {
@@ -258,6 +279,7 @@ namespace CasualGame.CoffeeAway
 
             for (int r = state.Item1.Value; r >= 0; r--)
             {
+                if (RowHasFrozen(r)) break; // 冰冻杯：本排和后面都不能被点出去
                 ColorType? rowColor = GetRowColor(r, out _);
                 if (rowColor == null) continue;
                 if (rowColor != state.Item2.Value) break;
