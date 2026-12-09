@@ -333,7 +333,7 @@ namespace CasualGame.CoffeeAway
                     break;
             }
 
-            return new Vector3(wx, 0, wz) + OrigionPos;
+            return new Vector3(wx, -0.2f, wz) + OrigionPos;
         }
 
         // 前对齐：把最前排车贴到容器前脸，后面的车往容器内部排。

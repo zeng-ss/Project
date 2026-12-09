@@ -25,9 +25,9 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Alpha: 0.1
+    - _Alpha: 0.25
     - _RimPower: 2.2
-    - _RimStrength: 0.8
+    - _RimStrength: 0
     - _StripeDensity: 21.36
     - _StripeSpeed: 30
     - _StripeStrength: 0.22

@@ -5,9 +5,9 @@ Shader "Casual/IceBlock"
     {
         _Color ("Ice Color", Color) = (0.42, 0.74, 1.0, 1)
         _RimColor ("Rim Color", Color) = (0.85, 0.97, 1.0, 1)
-        _Alpha ("Base Alpha", Range(0, 1)) = 0.46
+        _Alpha ("Base Alpha", Range(0, 1)) = 0.25
         _RimPower ("Rim Power", Range(1, 8)) = 2.2
-        _RimStrength ("Rim Strength", Range(0, 1)) = 0.8
+        _RimStrength ("Rim Strength", Range(0, 1)) = 0
         _StripeColor ("Stripe Color", Color) = (0.75, 0.92, 1.0, 1)
         _StripeStrength ("Stripe Strength", Range(0, 1)) = 0.22
         _StripeDensity ("Stripe Density", Float) = 7.0
