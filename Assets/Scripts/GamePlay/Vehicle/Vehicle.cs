@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace CasualGame.CoffeeAway
 {
     public enum VehicleState
@@ -14,21 +17,20 @@ namespace CasualGame.CoffeeAway
     /// </summary>
     public partial class Vehicle : AttachPoolPrefabBase
     {
-        private VehicleType _vehicleType;
-
         #region public
 
         // ---- 数据 ----
-        public VehicleType VehicleType => _vehicleType;
         public ColorType ColorType { get; private set; }
         public int HolderRowIndex { get; set; }
         public int HolderColIndex { get; set; }
         public VehicleState State => CurrentState;
 
         // ---- 移动数据 ----
-        public float RoadDistance => _roadDistance;
-        public float PrevRoadDistance => _prevRoadDistance;
-        public float? OccupyDistance => _occupyDistance;
+        public float RoadDistance { get; private set; }
+
+        public float PrevRoadDistance { get; private set; }
+
+        public float? OccupyDistance { get; private set; }
 
         public Holder ExitedFromHolder { get; set; }
 
@@ -48,68 +50,110 @@ namespace CasualGame.CoffeeAway
 
         public bool IsBlocked { get; set; }
 
-        /// 杯子上是否带钥匙
-        public bool CarriesKey { get; private set; }
+        // ---- 玩法：Trait 组合，一个玩法一个类，按关卡 states 装配 ----
 
-        /// 钥匙颜色
-        public ColorType KeyColor { get; private set; }
+        private List<VehicleTrait> _traits;
 
-        /// <summary>是否被冰冻：冰冻杯覆盖，冰冻期间不能点出、不能被进入。</summary>
-        public virtual bool IsFrozen => false;
+        public bool BlocksExit => AnyTrait(t => t.BlocksExit);
 
-        /// <summary>是否来自 VehiclePool：运行时搭建的玩法车（冰冻杯）不是池对象，回收时直接销毁。</summary>
-        public virtual bool IsPooled => true;
+        public bool BlocksEnter => AnyTrait(t => t.BlocksEnter);
+
+        /// 这一格点不出去（问号杯等）
+        public bool BlocksTap => AnyTrait(t => t.BlocksTap);
+
+        public void AddTrait(VehicleTrait trait)
+        {
+            if (trait == null) return;
+            (_traits ??= new List<VehicleTrait>()).Add(trait);
+        }
+
+        public T GetTrait<T>() where T : VehicleTrait
+        {
+            if (_traits == null) return null;
+
+            foreach (var trait in _traits)
+            {
+                if (trait is T match) return match;
+            }
+
+            return null;
+        }
+
+        private bool AnyTrait(Func<VehicleTrait, bool> predicate)
+        {
+            if (_traits == null) return false;
+            foreach (VehicleTrait trait in _traits)
+            {
+                if (predicate(trait)) return true;
+            }
+
+            return false;
+        }
 
         #endregion
 
-        public virtual void Init(LevelBuilder.CarInfo carInfo)
+        public void Init(LevelBuilder.CarInfo carInfo)
         {
             ColorType = (ColorType)(carInfo.UnitData?.Id?.Color ?? 0);
-            CarriesKey = false;
-            KeyColor = ColorType.None;
-            if (carInfo.UnitData != null && carInfo.UnitData.TryGetKey(out ColorType keyColor))
-            {
-                CarriesKey = true;
-                KeyColor = keyColor;
-            }
-
-            InitInternal(carInfo.UnitData?.GetVehicleType() ?? VehicleType.Normal);
+            InitInternal();
+            VehicleTraitRegistry.AttachFromStates(this, carInfo.UnitData?.States);
         }
 
         // 问号杯揭开时以真实颜色预制体重新初始化
         public void InitAsReplacement(ColorType color)
         {
             ColorType = color;
-            InitInternal(VehicleType.Normal);
+            InitInternal();
         }
 
-        private void InitInternal(VehicleType vehicleType)
+        private void InitInternal()
         {
-            _vehicleType = vehicleType;
             ChangeState(VehicleState.InHolder);
             m_HideUnlock?.gameObject.SetActive(false);
-            if (CarriesKey) AttachKeyIcon();
         }
 
-        /// <summary>任意容器完成一次（填满同色）时广播，特殊玩法车自行响应。</summary>
-        public virtual void OnContainerCompleted()
+        public void OnContainerCompleted()
         {
+            if (_traits == null) return;
+            foreach (var trait in _traits) trait.OnContainerCompleted();
         }
 
-        /// <summary>被放进容器格子后回调（Level 构建 / 问号杯替换 / 从道路进入都会走这里）。</summary>
-        public virtual void OnPlacedInHolder(Holder holder, int col, int row)
+        public void OnPlacedInHolder()
         {
+            if (_traits == null) return;
+            foreach (var trait in _traits) trait.OnPlaced();
         }
 
-        // 换类型入口
-        public virtual void SetVehicleType(VehicleType type)
+        /// <summary>到了容器前排：通知所有玩法（问号杯在这里换模型）。</summary>
+        public void Reveal()
         {
-            _vehicleType = type;
+            if (_traits == null || _traits.Count == 0) return;
+
+            // 揭开过程中可能整体回池（traits 被清空），先拍快照
+            VehicleTrait[] snapshot = _traits.ToArray();
+            foreach (VehicleTrait trait in snapshot) trait.OnReveal();
+        }
+
+        /// <summary>交接玩法（问号杯揭开时把钥匙等挂到新杯子上）。</summary>
+        public void TransferTraitsTo(Vehicle other, VehicleTrait except = null)
+        {
+            if (other == null || _traits == null) return;
+
+            foreach (VehicleTrait trait in _traits)
+            {
+                if (trait == except) continue;
+                trait.TransferTo(other);
+            }
         }
 
         public override void DeSpawn()
         {
-            _vehicleType = VehicleType.Normal;
+            if (_traits != null)
+            {
+                foreach (var trait in _traits) trait.OnDespawn();
+                _traits.Clear();
+            }
+
             ResetView();
             Reset();
             RefreshRenderLayer();

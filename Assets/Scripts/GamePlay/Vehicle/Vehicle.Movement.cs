@@ -14,15 +14,11 @@ namespace CasualGame.CoffeeAway
         private Sequence m_Seq;
         private Tween m_PopTween;
 
-        private float _roadDistance; // 当前中心线距离
-        private float _prevRoadDistance; // 上一步中心线距离
-        private float? _occupyDistance;
-
 
         // 预约道路位置：排队等待移出
         public void ReserveRoadPosition(float distance)
         {
-            _occupyDistance = distance;
+            OccupyDistance = distance;
             ChangeState(VehicleState.WaitingExit);
         }
 
@@ -35,10 +31,10 @@ namespace CasualGame.CoffeeAway
             if (!IsState(VehicleState.WaitingExit)) return;
 
             _navigator = navigator;
-            _roadDistance = startDistance;
-            _prevRoadDistance = startDistance;
+            RoadDistance = startDistance;
+            PrevRoadDistance = startDistance;
             _speed = moveSpeed;
-            _occupyDistance = null;
+            OccupyDistance = null;
             ChangeState(VehicleState.Exiting);
             PlaySoundManager.Instance.PlaySound(Constant.Audio.CoffeeGoOut);
 
@@ -95,7 +91,7 @@ namespace CasualGame.CoffeeAway
         // 传送
         public void StartTeleport(float newDistance, Vector3 newPos, Vector3 newDir)
         {
-            _roadDistance = newDistance;
+            RoadDistance = newDistance;
             // 保留 _prevRoadDistance：传送门把车从终点跳到起点时，本帧 CheckHolderEntry 仍需用原环绕段
             // 检测"传送门起点位置"的容器入口穿越；若这里重置为 newDistance，那段入口会永久丢失，车永远进不去
             transform.position = newPos;
@@ -157,10 +153,10 @@ namespace CasualGame.CoffeeAway
         {
             if (!IsState(VehicleState.OnRoad) || _navigator == null) return;
 
-            _prevRoadDistance = _roadDistance;
-            _roadDistance = _navigator.AdvanceDistance(_roadDistance, _speed * deltaTime);
-            transform.position = _navigator.GetPosition(_roadDistance);
-            var dir = _navigator.GetDirection(_roadDistance);
+            PrevRoadDistance = RoadDistance;
+            RoadDistance = _navigator.AdvanceDistance(RoadDistance, _speed * deltaTime);
+            transform.position = _navigator.GetPosition(RoadDistance);
+            var dir = _navigator.GetDirection(RoadDistance);
             if (dir != Vector3.zero) transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
         }
 
@@ -169,7 +165,7 @@ namespace CasualGame.CoffeeAway
         {
             transform.DOKill(true);
             _navigator = null;
-            _occupyDistance = null;
+            OccupyDistance = null;
             ExitedFromHolder = null;
             OriginHolder = null;
             IsBlocked = false;
@@ -181,7 +177,7 @@ namespace CasualGame.CoffeeAway
             m_Seq?.Kill(true);
             transform.DOKill(true);
             _navigator = null;
-            _occupyDistance = null;
+            OccupyDistance = null;
             ExitedFromHolder = null;
             OriginHolder = null;
             IsBlocked = false;
@@ -195,7 +191,7 @@ namespace CasualGame.CoffeeAway
             m_Seq?.Kill(true);
             transform.DOKill(true);
             _navigator = null;
-            _occupyDistance = null;
+            OccupyDistance = null;
             ExitedFromHolder = null;
             OriginHolder = null;
             IsBlocked = false;
@@ -205,7 +201,7 @@ namespace CasualGame.CoffeeAway
         public void PrepareForUndoEnter()
         {
             _navigator = null;
-            _occupyDistance = null;
+            OccupyDistance = null;
             ExitedFromHolder = null;
             OriginHolder = null;
             IsBlocked = false;

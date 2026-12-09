@@ -32,14 +32,14 @@ namespace CasualGame.CoffeeAway
         Colored = 5 // 颜色容器：ColorHolderPool 按颜色索引生成专用预制体，门禁只接收指定颜色
     }
 
-    // 可移动物体类型
+    // 杯子用哪套模型（具体玩法由 VehicleTrait 组合承担，不再靠类型区分）
     public enum VehicleType
     {
         None = -1,
         Normal = 0,
-        Hidden = 1, // ？车
-        Key = 5, // 携带钥匙，ColorType 就是钥匙颜色
-        Ice = 7
+        Hidden = 1, // ？车：专用问号模型，揭开时替换成真实颜色
+        Key = 5, // 历史值：玩法已迁到 KeyTrait，这里只对齐关卡 type
+        Ice = 7 // 历史值：玩法已迁到 IceTrait
     }
 
     // 容器特殊玩法类型：对应关卡 JSON 里 HolderData.states 数组每个元素的 type 字段

@@ -68,64 +68,6 @@ namespace CasualGame.CoffeeAway
 
         public void RefreshRenderLayer() => ApplyRenderLayer();
 
-        #region 锁链钥匙
-
-        private PadlockKeyView _keyView;
-
-        public bool HasKey => _keyView != null;
-
-        private void AttachKeyIcon()
-        {
-            // 先把自己旧的那把还回池，保证一个杯子只挂一把
-            ClearKeyIcon();
-
-            _keyView = SpawnFactory.HolderPool.Spawn<PadlockKeyView>(SpawnFactory.PADLOCK_KEY_IDX, transform);
-            _keyView?.Setup(SpawnFactory.GetColor(KeyColor));
-        }
-
-        /// <summary>
-        /// 把钥匙还回池（只会还一次）：之前解绑时没有把 _keyView 置空，
-        /// 同一个钥匙会被重复塞进池里，之后两次 Spawn 拿到同一把，
-        /// 结果就是"问号杯上没有钥匙"和"没点出去钥匙就自己飞走"。
-        /// </summary>
-        private void ClearKeyIcon()
-        {
-            if (!HasKey) return;
-
-            PadlockKeyView key = _keyView;
-            _keyView = null;
-            if (key != null) SpawnFactory.HolderPool.DeSpawn(key);
-        }
-
-        public void ReleaseKey(Vector3 targetPosition, System.Action onArrive)
-        {
-            if (!HasKey) return;
-
-            PadlockKeyView key = _keyView;
-            _keyView = null;
-            key.FlyTo(targetPosition, () =>
-            {
-                onArrive?.Invoke();
-                if (key != null) SpawnFactory.HolderPool.DeSpawn(key);
-            });
-        }
-
-        /// <summary>问号杯揭开换成新对象时，把钥匙状态和图标交接过去，别让玩家丢钥匙。</summary>
-        protected void TransferKeyTo(Vehicle other)
-        {
-            if (other == null) return;
-
-            other.CarriesKey = CarriesKey;
-            other.KeyColor = KeyColor;
-            if (!CarriesKey) return;
-
-            // 新杯子重建图标（重新走池），旧杯子的直接回收
-            other.AttachKeyIcon();
-            ClearKeyIcon();
-        }
-
-        #endregion
-
         public void SetVisible(bool visible)
         {
             _cachedRenderers ??= GetComponentsInChildren<Renderer>(true);
@@ -170,8 +112,7 @@ namespace CasualGame.CoffeeAway
             m_HideUnlock?.gameObject.SetActive(false);
             // 回收时把显隐恢复，否则在隧道里被藏起来的杯子复用到普通容器会一直看不见
             SetVisible(true);
-            // 钥匙图标不能跟着复用走
-            ClearKeyIcon();
+
         }
     }
 }

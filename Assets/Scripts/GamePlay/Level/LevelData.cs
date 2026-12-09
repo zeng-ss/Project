@@ -102,61 +102,6 @@ namespace CasualGame.CoffeeAway
     {
         [JsonProperty("ID")] public GameUnitIdData Id;
         [JsonProperty("States")] public List<GameUnitStateData> States;
-
-        /// <summary>
-        /// 从 States 解析杯子玩法类型，优先级：冰冻(7) &gt; 钥匙(5) &gt; 问号(1) &gt; 普通。
-        /// </summary>
-        public VehicleType GetVehicleType()
-        {
-            if (States == null || States.Count == 0) return VehicleType.Normal;
-
-            if (HasState(VehicleType.Ice)) return VehicleType.Ice;
-            if (HasState(VehicleType.Key)) return VehicleType.Key;
-            if (HasState(VehicleType.Hidden)) return VehicleType.Hidden;
-            return VehicleType.Normal;
-        }
-
-        // 是否有某个玩法状态（type 或 ID.stateType 命中都算）
-        private bool HasState(VehicleType type)
-        {
-            int id = (int)type;
-            foreach (var state in States)
-            {
-                if (state.Type == id || state.Id?.StateType == id) return true;
-            }
-
-            return false;
-        }
-
-        /// <summary>冰冻杯剩余次数（type=7 的 Durability），不是冰冻杯返回 0。</summary>
-        public int GetFreezeCount()
-        {
-            if (States == null) return 0;
-
-            foreach (var state in States)
-            {
-                if (state.Type != (int)VehicleType.Ice) continue;
-                return Mathf.Max(1, state.Durability ?? 1);
-            }
-
-            return 0;
-        }
-
-        /// <summary>杯子上是否带钥匙（type=5），以及钥匙颜色（state.ColorType）。</summary>
-        public bool TryGetKey(out ColorType keyColor)
-        {
-            keyColor = ColorType.None;
-            if (States == null) return false;
-
-            foreach (var state in States)
-            {
-                if (state.Type != (int)VehicleType.Key) continue;
-                keyColor = (ColorType)(state.ColorType ?? (int)ColorType.None);
-                return true;
-            }
-
-            return false;
-        }
     }
 
     // 车子基础标识数据，常规仅存储颜色

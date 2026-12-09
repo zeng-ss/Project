@@ -29,6 +29,8 @@ namespace CasualGame.CoffeeAway
         public int ConveyorCapacity => _vehicleMgr.ConveyorCapacity;
         public int CarsOnRoad => _vehicleMgr.CarsOnRoad;
         public List<Holder> Holders => _holderMgr.Holders;
+
+        public HolderManager HolderMgr => _holderMgr;
         public List<Vehicle> Vehicles => _vehicleMgr.Vehicles;
         public Random Rng { get; } = new();
 
@@ -152,12 +154,13 @@ namespace CasualGame.CoffeeAway
         // 带钥匙的杯子真正离开容器时，钥匙脱离杯子飞向同色的锁
         private void ReleaseKeyOf(Vehicle vehicle)
         {
-            if (vehicle == null || !vehicle.CarriesKey || !vehicle.HasKey) return;
+            KeyTrait key = vehicle?.GetTrait<KeyTrait>();
+            if (key == null || !key.HasIcon) return;
 
-            PadlockHolderCtrl padlock = _holderMgr.FindLockedPadlock(vehicle.KeyColor);
+            PadlockHolderCtrl padlock = _holderMgr.FindLockedPadlock(key.KeyColor);
             if (padlock == null) return;
 
-            vehicle.ReleaseKey(padlock.KeyPointPosition, () => padlock.ReceiveKey(vehicle.KeyColor));
+            key.Release(padlock.KeyPointPosition, () => padlock.ReceiveKey(key.KeyColor));
         }
 
         // 刷新道路红/正常色

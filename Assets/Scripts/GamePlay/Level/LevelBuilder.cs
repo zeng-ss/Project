@@ -344,7 +344,7 @@ namespace CasualGame.CoffeeAway
 
         /*#region Color Remap
 
-        // 全部可用色板 = 16 个杯子色。排除 Black：VehiclePool 的 index 0 是问号杯(HiddenCoffee)专用槽位，
+        // 全部可用色板 = 16 个杯子色。排除 Black：VehiclePool 的 index 0 是问号杯(HiddenTrait.PrefabIndex)专用槽位，
         // 不是黑色普通杯，NormalCar 用 Black(0) 会 spawn 失败。原关卡若出现 Black(null) 也会被映射到色板色。
         private static readonly ColorType[] s_ColorPalette =
         {

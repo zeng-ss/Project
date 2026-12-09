@@ -76,7 +76,7 @@ namespace CasualGame.CoffeeAway
         public virtual void PlaceVehicle(Vehicle v, int col, int row, bool isInit = false)
         {
             Grid.PlaceVehicle(v, col, row, isInit);
-            v.OnPlacedInHolder(this, col, row);
+            v.OnPlacedInHolder();
         }
 
         // 获取网格指定格子的世界坐标
@@ -298,25 +298,6 @@ namespace CasualGame.CoffeeAway
                 }
 
                 SpecialHolders = null;
-            }
-
-            // 冰块是挂在容器下的池对象，回收时一定要还池，否则会跟着容器带到下一关
-            ReleaseIceRowViews();
-        }
-
-        // 容器回收时把身上的冰块（HolderPool 的 IceBlockRowView）还池，避免带到下一关
-        private void ReleaseIceRowViews()
-        {
-            if (SpawnFactory.HolderPool == null) return;
-
-            for (int i = transform.childCount - 1; i >= 0; i--)
-            {
-                Transform child = transform.GetChild(i);
-                if (!child.name.StartsWith("IceRow_")) continue;
-
-                var view = child.GetComponent<IceBlockRowView>();
-                if (view != null) SpawnFactory.HolderPool.DeSpawn(view);
-                else Destroy(child.gameObject);
             }
         }
     }

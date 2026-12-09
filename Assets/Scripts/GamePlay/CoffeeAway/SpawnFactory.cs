@@ -35,13 +35,12 @@ namespace CasualGame.CoffeeAway
         private const int Entrance_IDX = 10;
         private const int PADLOCK_IDX = 11;
         public const int PADLOCK_KEY_IDX = 12;
-        public const int ICE_BLOCK_IDX = 13; // 冰冻块（一排一块）：场景 HolderPool 第 13 项
+        public const int ICE_BLOCK_IDX = 13; // 单向冰块（挂在杯子下）：场景 HolderPool 第 13 项
 
         #endregion
 
         #region vehicle_pool_idx
 
-        private const int BLACK_INX = 0;
         private const int BLUE_INX = 1;
         private const int BROWN_INX = 2;
         private const int CYAN_INX = 3;
@@ -94,111 +93,23 @@ namespace CasualGame.CoffeeAway
         #region Spawn Coffee
 
         /// <summary>
-        /// 按类型从池创建 Vehicle；隐藏杯使用问号专用预制体（index 0），普通杯使用对应颜色预制体
+        /// 按关卡数据生成杯子：玩法自己声明要不要专用模型（问号杯 = 池 index 0），
+        /// 其余都是同色杯，具体玩法由 VehicleTrait 在 Init 时装配。
         /// </summary>
-        public static T SpawnVehicle<T>(LevelBuilder.CarInfo carInfo, float? yaw, string carName, Transform parent)
-            where T : Vehicle
-        {
-            // 隐藏杯：用问号专用预制体（index 0）遮盖真实颜色，揭开时再替换为对应颜色预制体
-            if (carInfo.UnitData?.GetVehicleType() == VehicleType.Hidden)
-            {
-                var hidden = VehiclePool.Spawn<HiddenCoffee>(BLACK_INX, parent);
-                if (hidden is null)
-                {
-                    Log.Error("[SpawnFactory] Failed to spawn hidden coffee from pool.");
-                    return null;
-                }
-
-                hidden.name = carName;
-                hidden.transform.position = carInfo.WorldPos;
-                if (yaw.HasValue) hidden.transform.rotation = Quaternion.Euler(0f, yaw.Value, 0f);
-                hidden.Init(carInfo);
-                return hidden as T;
-            }
-
-            var v = VehiclePool.Spawn<T>(carInfo.UnitData?.Id?.Color ?? 0, parent);
-            return SetupVehicle(v, carInfo, yaw, carName) as T;
-        }
-
-        /// <summary>按玩法类型生成杯子：冰冻杯运行时搭建，其余走各自的对象池。</summary>
         public static Vehicle SpawnVehicleByType(LevelBuilder.CarInfo carInfo, float? yaw, string carName,
             Transform parent)
         {
-            switch (carInfo.UnitData?.GetVehicleType() ?? VehicleType.Normal)
-            {
-                case VehicleType.Ice:
-                    return SpawnIceVehicle(carInfo, yaw, carName, parent);
-                case VehicleType.Hidden:
-                    return SpawnVehicle<HiddenCoffee>(carInfo, yaw, carName, parent);
-                default:
-                    return SpawnVehicle<NormalCoffee>(carInfo, yaw, carName, parent);
-            }
+            int prefabIndex = VehicleTraitRegistry.GetPrefabIndex(carInfo.UnitData?.States);
+            int poolIndex = prefabIndex >= 0 ? prefabIndex : carInfo.UnitData?.Id?.Color ?? 0;
+
+            Vehicle v = VehiclePool.Spawn<Vehicle>(poolIndex, parent);
+            return SetupVehicle(v, carInfo, yaw, carName);
         }
 
-        // 冰冻杯：仍然是池里的普通杯，按类型挂上 IceCoffee 组件；冰块由 IceCoffee 自己从 HolderPool 取
-        private static Vehicle SpawnIceVehicle(LevelBuilder.CarInfo carInfo, float? yaw, string carName,
-            Transform parent)
-        {
-            int color = carInfo.UnitData?.Id?.Color ?? 0;
-            Vehicle cup = VehiclePool.Spawn<Vehicle>(color, parent);
-            if (cup == null)
-            {
-                Log.Error($"[SpawnFactory] 冰冻杯取不到颜色 {color} 的杯子。");
-                return null;
-            }
-
-            cup.name = carName;
-            cup.transform.position = carInfo.WorldPos;
-            cup.transform.rotation = Quaternion.Euler(0f, yaw ?? 0f, 0f);
-
-            // 同一个 GameObject、同一份池对象：先把普通杯组件拆干净，再挂冰冻杯组件
-            // （AttachPoolPrefabBase 带 [DisallowMultipleComponent]，普通杯还在时挂不上）
-            GameObject go = cup.gameObject;
-            int poolIndex = cup.Index;
-            var normal = cup.GetComponent<NormalCoffee>();
-            if (normal != null) Object.DestroyImmediate(normal);
-
-            var ice = go.AddComponent<IceCoffee>();
-            if (ice == null)
-            {
-                // 极端情况：组件加不上就当普通杯用，至少不影响关卡能跑
-                Log.Error("[SpawnFactory] AddComponent<IceCoffee> 失败，降级为普通杯。");
-                var fallback = go.AddComponent<NormalCoffee>();
-                fallback.Index = poolIndex;
-                fallback.Init(carInfo);
-                return fallback;
-            }
-
-            ice.Index = poolIndex;
-            ice.Init(carInfo);
-            return ice;
-        }
-
-        /// <summary>回收：冰冻杯先换回普通杯组件再还池，其它池对象直接还池。</summary>
+        /// 回收：所有杯子都是池对象，玩法 Trait 在 Vehicle.DeSpawn 里自己清理
         public static void DespawnVehicle(Vehicle v)
         {
             if (v == null) return;
-
-            if (!v.IsPooled)
-            {
-                Object.Destroy(v.gameObject);
-                return;
-            }
-
-            if (v is IceCoffee ice)
-            {
-                int index = v.Index;
-                GameObject go = v.gameObject;
-
-                ice.ReleaseRowViewIfEmpty();
-                Object.DestroyImmediate(ice);
-
-                var normal = go.AddComponent<NormalCoffee>();
-                normal.Index = index;
-                VehiclePool.DeSpawn(normal);
-                return;
-            }
-
             VehiclePool.DeSpawn(v);
         }
 

@@ -100,7 +100,7 @@ namespace CasualGame.CoffeeAway
                 for (int c = 0; c < Width; c++)
                 {
                     Vehicle v = Cells[c, r];
-                    v?.SetVehicleType(VehicleType.Normal);
+                    v?.Reveal();
                 }
             }
 
@@ -165,28 +165,36 @@ namespace CasualGame.CoffeeAway
         #region Front Match
 
         // 前排是否可接受该颜色
-        // 这一排里有冰冻杯（冰冻期间它和它后面的都出不去、也进不来）
-        private bool RowHasFrozen(int row)
+        private bool RowBlocksExit(int row)
         {
             for (int c = 0; c < Width; c++)
             {
-                if (Cells[c, row] != null && Cells[c, row].IsFrozen) return true;
+                if (Cells[c, row] != null && Cells[c, row].BlocksExit) return true;
             }
 
             return false;
         }
 
-        // 最前面那排是否被冰冻杯占着（占着就整只容器拒收、不可点）
-        private bool FrontRowHasFrozen()
+        private bool RowBlocksEnter(int row)
+        {
+            for (int c = 0; c < Width; c++)
+            {
+                if (Cells[c, row] != null && Cells[c, row].BlocksEnter) return true;
+            }
+
+            return false;
+        }
+
+        private bool FrontRowBlocksEnter()
         {
             var front = GetFrontState();
-            return front.Item1.HasValue && RowHasFrozen(front.Item1.Value);
+            return front.Item1.HasValue && RowBlocksEnter(front.Item1.Value);
         }
 
         public bool CanAcceptAtFront(ColorType colorType)
         {
             if (!HasEmptySlot()) return false;
-            if (FrontRowHasFrozen()) return false;
+            if (FrontRowBlocksEnter()) return false;
             var front = GetFrontState();
             return (front.Item2 == null || front.Item2.Value == colorType) && !HasNeedMoveVehicle();
         }
@@ -195,7 +203,7 @@ namespace CasualGame.CoffeeAway
         {
             for (int c = Width - 1; c >= 0; c--)
             {
-                if (Cells[c, row])
+                if (Cells[c, row] != null)
                 {
                     vehicle = Cells[c, row];
                     return Cells[c, row].ColorType;
@@ -225,7 +233,7 @@ namespace CasualGame.CoffeeAway
             int count = 0;
             for (int r = Height - 1; r >= 0; r--)
             {
-                if (RowHasFrozen(r)) break; // 冰冻杯挡路，它和它后面都不算可点
+                if (RowBlocksExit(r)) break; // 有玩法挡住出路，它和它后面都不算可点
                 ColorType? rowColor = GetRowColor(r, out _);
                 if (rowColor == null) continue;
                 firstColor ??= rowColor;
@@ -256,14 +264,14 @@ namespace CasualGame.CoffeeAway
                     if (rowColor != frontColor) inFront = false;
                 }
 
-                if (inFront && RowHasFrozen(r)) inFront = false;
+                if (inFront && RowBlocksExit(r)) inFront = false;
                 bool rowFront = inFront && !completed;
                 for (int c = 0; c < Width; c++)
                 {
                     Vehicle v = Cells[c, r];
                     if (v is null) continue;
                     // 与 PeekExitVehicleCells 一致：问号车及其右侧不再算前排
-                    if (rowFront && v.VehicleType == VehicleType.Hidden) rowFront = false;
+                    if (rowFront && v.BlocksTap) rowFront = false;
                     v.SetFront(rowFront);
                 }
             }
@@ -279,7 +287,7 @@ namespace CasualGame.CoffeeAway
 
             for (int r = state.Item1.Value; r >= 0; r--)
             {
-                if (RowHasFrozen(r)) break; // 冰冻杯：本排和后面都不能被点出去
+                if (RowBlocksExit(r)) break; // 挡住出路：本排和后面都不能被点出去
                 ColorType? rowColor = GetRowColor(r, out _);
                 if (rowColor == null) continue;
                 if (rowColor != state.Item2.Value) break;
@@ -288,8 +296,8 @@ namespace CasualGame.CoffeeAway
                     Vehicle v = Cells[c, r];
                     if (v is not null)
                     {
-                        // 遇到问好车立马跳过
-                        if (v.VehicleType == VehicleType.Hidden) break;
+                        // 这一格点不出去（问号杯等），同排右侧也跟着停
+                        if (v.BlocksTap) break;
                         result.Add((v, c, r));
                     }
                 }
@@ -674,8 +682,7 @@ namespace CasualGame.CoffeeAway
             {
                 for (int c = 0; c < Width; c++)
                 {
-                    if (Cells[c, r]?.VehicleType == VehicleType.Hidden)
-                        return true;
+                    if (Cells[c, r] != null && Cells[c, r].BlocksTap) return true;
                 }
             }
 

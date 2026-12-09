@@ -29,6 +29,49 @@ namespace CasualGame.CoffeeAway
                 else
                     h.SetFrontOutLine();
             }
+
+            // 关卡装配时 HolderManager 还是空的，装完之后统一刷新一次冰块的数字合并
+            RefreshIceNumbers();
+        }
+
+        // 遍历所有容器格子，让冰冻杯重新算一遍数字位置（成对时挪到一起）
+        private void RefreshIceNumbers()
+        {
+            foreach (var holder in _holders)
+            {
+                for (int r = 0; r < holder.Info.Height; r++)
+                {
+                    for (int c = 0; c < holder.Info.Width; c++)
+                    {
+                        holder.GetVehicleAt(c, r)?.GetTrait<IceTrait>()?.RefreshNumberPlacement();
+                    }
+                }
+            }
+        }
+
+        /// 这只杯子在哪个容器里
+        public Holder FindHolderOf(Vehicle vehicle)
+        {
+            if (vehicle == null) return null;
+
+            foreach (var holder in _holders)
+            {
+                if (holder.ContainsVehicle(vehicle)) return holder;
+            }
+
+            return null;
+        }
+
+        /// 同一容器同一排的另一只杯子
+        public Vehicle GetRowNeighbor(Vehicle vehicle)
+        {
+            Holder holder = FindHolderOf(vehicle);
+            if (holder == null) return null;
+
+            int other = holder.Info.Width - 1 - vehicle.HolderColIndex;
+            if (other == vehicle.HolderColIndex) return null;
+
+            return holder.GetVehicleAt(other, vehicle.HolderRowIndex);
         }
 
         // 每帧统一驱动各容器的通关检测
