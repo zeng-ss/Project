@@ -336,9 +336,12 @@ namespace CasualGame.CoffeeAway
             return new Vector3(wx, 0, wz) + OrigionPos;
         }
 
-        // Standard/Extra 共享标准前脸(+6.15)，车块需前对齐到标准 2×4 前排；Expandable/Tunnel 等前脸不同，保持居中
+        // 前对齐：把最前排车贴到容器前脸，后面的车往容器内部排。
+        // Tunnel 也必须前对齐——它只有 4 排左右的可见深度，深隧道（比如 8 排）居中排会把前排推到洞口外面 4 个单位，
+        // 杯子看起来浮在隧道外面。Expandable 前脸更长，仍保持居中。
         public static bool IsFrontAlignedHolder(HolderPrefabType type) =>
-            type is HolderPrefabType.Standard or HolderPrefabType.Extra or HolderPrefabType.Colored;
+            type is HolderPrefabType.Standard or HolderPrefabType.Extra or HolderPrefabType.Colored
+                or HolderPrefabType.Tunnel;
 
         #endregion
 
