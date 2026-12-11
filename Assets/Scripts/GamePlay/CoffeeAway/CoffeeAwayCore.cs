@@ -155,7 +155,7 @@ namespace CasualGame.CoffeeAway
         private void ReleaseKeyOf(Vehicle vehicle)
         {
             KeyTrait key = vehicle?.GetTrait<KeyTrait>();
-            if (key == null || !key.HasIcon) return;
+            if (key is not { HasIcon: true }) return;
 
             PadlockHolderCtrl padlock = _holderMgr.FindLockedPadlock(key.KeyColor);
             if (padlock == null) return;
@@ -170,6 +170,7 @@ namespace CasualGame.CoffeeAway
         {
             if (_vehicleMgr.IsFastForward) return;
             if (!IsShouldUpdateMoveSpeed()) return;
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.WillWin);
             _vehicleMgr.SetFastForward(true);
         }
 

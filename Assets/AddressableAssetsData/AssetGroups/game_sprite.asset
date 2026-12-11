@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: game_sprite
   m_GUID: fd53c50ea7074ac44acc020ad6947464
   m_SerializeEntries:
+  - m_GUID: 06bf7486de9e43e7a8f27a4562f1fb7e
+    m_Address: UI_Icon_Feature_FrozenCup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0a065271595927edb0e0ed24bf8afca0
     m_Address: Coin_1
     m_ReadOnly: 0
@@ -140,6 +145,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad15983650c146d292725c6a04c97a99
+    m_Address: UI_Icon_Feature_TunnelCup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad6440b6919f74b249b5f045f88bbbf6
     m_Address: Purple
     m_ReadOnly: 0
@@ -162,6 +172,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c50031968360c4a6689e3943dbc7b0df
     m_Address: icon_Night
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d5793a31294740a1a8e91750649c8b66
+    m_Address: UI_Icon_Feature_PadlockCup
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

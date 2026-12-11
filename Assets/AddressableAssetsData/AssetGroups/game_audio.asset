@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: game_audio
   m_GUID: 89b05453c8bb4184b86b2c861d49b0bc
   m_SerializeEntries:
+  - m_GUID: 041b44c9bef1f4d43b0e9d4bdb1ad34b
+    m_Address: CF_SFX_Undo#60078
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 06d67250ad1994ea0953f16c4aa2620f
     m_Address: curtain#2510
     m_ReadOnly: 0
@@ -62,6 +67,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4210ca62aaa3d4b27870dd84a1e4f248
     m_Address: wrong#60075
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45e1390344d5a214288d4a3ce5b2bb2d
+    m_Address: CF_SFX_FrozenPop#60077
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -130,6 +140,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8e01b4bcd03d1ce4ca9893a8f8d42ae9
+    m_Address: CF_SFX_LastSort#60080
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 98365e41c464d1a41970603f5adb131f
     m_Address: sfx_game_booster_broom#51007
     m_ReadOnly: 0
@@ -190,6 +205,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d2d3f843e38db1d4d977a3410a2223fb
+    m_Address: CF_SFX_ButtonClick#2501
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d34a57defe3f4d646af5b80c12754ce2
     m_Address: sfx_game_booster_hammer#51008
     m_ReadOnly: 0
@@ -215,6 +235,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f2694624052bc944d8c9b7deea8cefa5
+    m_Address: CF_SFX_AnimatedCoinsSpawn#60076
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f5eb353d360eb470f882713140684ef5
     m_Address: Puntuation Sound#51010
     m_ReadOnly: 0
@@ -222,6 +247,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fa3121ea1610a4e4483073e302ca2f3f
     m_Address: sfx_EpSwitch#2520
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe2c9d1a15c978043bd8fab46417d376
+    m_Address: CF_SFX_LevelFail#60079
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

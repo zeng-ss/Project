@@ -22,8 +22,8 @@ public abstract class ScaleDialog : UGuiForm
     {
     }
 
-    private const float OpenDuration = 0.4f;
-    private const float CloseDuration = 0.2f;
+    private const float OpenDuration = 0.05f;
+    private const float CloseDuration = 0.12f;
 
     protected override void OnOpen(object userData)
     {
@@ -38,10 +38,16 @@ public abstract class ScaleDialog : UGuiForm
             if (_sequence != null && _sequence.IsActive()) _sequence.Kill();
             _sequence = DOTween.Sequence();
             MCanvasGroup.alpha = 0f;
-
-            Panel.transform.localScale = Vector3.one * 0.5f;
-            _sequence.Append(Panel.transform.DOScale(Vector3.one, OpenDuration).SetEase(Ease.OutBack))
-                .Join(MCanvasGroup.DOFade(1f, OpenDuration).OnComplete(OnCompleteScale));
+            // MCanvasGroup.alpha = 0f;
+            //
+            // Panel.transform.localScale = Vector3.one * 0.5f;
+            // _sequence.Append(Panel.transform.DOScale(Vector3.one, OpenDuration).SetEase(Ease.OutBack))
+            //     .Join(MCanvasGroup.DOFade(1f, OpenDuration).OnComplete(OnCompleteScale));
+            Panel.transform.localScale = Vector3.one;
+            _sequence.Append(Panel.transform.DOScale(Vector3.one * 0.96f, OpenDuration));
+            _sequence.Join(MCanvasGroup.DOFade(1f, OpenDuration).SetEase(Ease.OutCirc));
+            _sequence.Append(Panel.transform.DOScale(Vector3.one, OpenDuration));
+            //.Join(MCanvasGroup.DOFade(1f, OpenDuration).OnComplete(OnCompleteScale));
         }
         else
         {
@@ -59,6 +65,7 @@ public abstract class ScaleDialog : UGuiForm
     public override void Close()
     {
         if (HasClickedClose) return;
+        PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
         HasClickedClose = true;
         if (Panel && MCanvasGroup)
         {

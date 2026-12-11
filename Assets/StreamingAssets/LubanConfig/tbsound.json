@@ -999,5 +999,70 @@
     "dopplerLevel": 1,
     "pitch": 1,
     "loop": false
+  },
+  {
+    "id": 60076,
+    "assetId": 60076,
+    "soundGroup": "Sound",
+    "spatialBlend": 0,
+    "time": 0,
+    "volume": 1,
+    "priority": 0,
+    "maxDistance": 100,
+    "dopplerLevel": 1,
+    "pitch": 1,
+    "loop": false
+  },
+  {
+    "id": 60077,
+    "assetId": 60077,
+    "soundGroup": "Sound",
+    "spatialBlend": 0,
+    "time": 0,
+    "volume": 1,
+    "priority": 0,
+    "maxDistance": 100,
+    "dopplerLevel": 1,
+    "pitch": 1,
+    "loop": false
+  },
+  {
+    "id": 60078,
+    "assetId": 60078,
+    "soundGroup": "Sound",
+    "spatialBlend": 0,
+    "time": 0,
+    "volume": 1,
+    "priority": 0,
+    "maxDistance": 100,
+    "dopplerLevel": 1,
+    "pitch": 1,
+    "loop": false
+  },
+  {
+    "id": 60079,
+    "assetId": 60079,
+    "soundGroup": "Sound",
+    "spatialBlend": 0,
+    "time": 0,
+    "volume": 1,
+    "priority": 0,
+    "maxDistance": 100,
+    "dopplerLevel": 1,
+    "pitch": 1,
+    "loop": false
+  },
+  {
+    "id": 60080,
+    "assetId": 60080,
+    "soundGroup": "Sound",
+    "spatialBlend": 0,
+    "time": 0,
+    "volume": 1,
+    "priority": 0,
+    "maxDistance": 100,
+    "dopplerLevel": 1,
+    "pitch": 1,
+    "loop": false
   }
 ]

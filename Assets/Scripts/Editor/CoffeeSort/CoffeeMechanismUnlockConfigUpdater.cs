@@ -28,9 +28,8 @@ namespace CasualGame.EditorTools
 
             var firstAppearance = new Dictionary<ItemType, CoffeeMechanismUnlockConfig.Entry>();
 
-            for (int i = 0; i < levelIds.Count; i++)
+            foreach (var levelId in levelIds)
             {
-                int levelId = levelIds[i];
                 string levelPath = LevelData.GetLevelAssetPath(levelId);
                 TextAsset levelAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(levelPath);
                 if (levelAsset == null)
@@ -152,15 +151,8 @@ namespace CasualGame.EditorTools
             int? stateType,
             IDictionary<ItemType, CoffeeMechanismUnlockConfig.Entry> firstAppearance)
         {
-            ItemType mechanism = ItemType.None;
-            if (!CoffeeMechanismUnlockRegistry.TryGetMechanismFromHolderState(type, out mechanism)
-                && !CoffeeMechanismUnlockRegistry.TryGetMechanismFromVehicleState(type, stateType, out mechanism))
-            {
-                return;
-            }
-
-            if (!CoffeeMechanismUnlockRegistry.IsMechanismFeature(mechanism)
-                || firstAppearance.ContainsKey(mechanism))
+            if (!CoffeeMechanismUnlockRegistry.TryGetMechanismFromState(type, out var mechanism)) return;
+            if (!CoffeeMechanismUnlockRegistry.IsMechanismFeature(mechanism) || firstAppearance.ContainsKey(mechanism))
             {
                 return;
             }

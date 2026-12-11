@@ -70,5 +70,23 @@
     "name": "Cup",
     "icons": "Cup",
     "style": 2
+  },
+  {
+    "id": 24,
+    "name": "Tunnel",
+    "icons": "UI_Icon_Feature_TunnelCup",
+    "style": 4
+  },
+  {
+    "id": 25,
+    "name": "Padlock",
+    "icons": "UI_Icon_Feature_PadlockCup",
+    "style": 4
+  },
+  {
+    "id": 26,
+    "name": "Ice",
+    "icons": "UI_Icon_Feature_FrozenCup",
+    "style": 4
   }
 ]

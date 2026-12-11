@@ -53,6 +53,7 @@ namespace CasualGame.CoffeeAway
         {
             if (FrozenCount <= 0) return;
 
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.IceBlock);
             FrozenCount--;
             if (FrozenCount > 0)
             {

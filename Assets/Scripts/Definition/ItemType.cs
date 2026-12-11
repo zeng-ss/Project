@@ -20,5 +20,8 @@
         Glass = 21, //玻璃
         Container = 22, //集装箱
         Colored = 23, //颜色托盘
+        Tunnel = 24, // 隧道
+        Padlock = 25,
+        Ice = 26,
     }
 }

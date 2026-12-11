@@ -38,11 +38,9 @@ namespace CasualGame.CoffeeAway
                 remaining--;
                 if (remaining > 0) return;
 
-                foreach (var holder in affectedHolders)
-                    holder.RefreshHiddenVehicleDisplay();
+                foreach (var holder in affectedHolders) holder.RefreshHiddenVehicleDisplay();
 
-                if (IsHighlightActive)
-                    RefreshAllRenderLayers();
+                if (IsHighlightActive) RefreshAllRenderLayers();
             }
 
             foreach (var entry in record.Cars)
@@ -52,8 +50,7 @@ namespace CasualGame.CoffeeAway
         {
             var vehicle = entry.Vehicle;
             var destHolder = GetVehicleDestinationHolder(vehicle);
-            if (destHolder != null)
-                affected.Add(destHolder);
+            if (destHolder != null) affected.Add(destHolder);
 
             DetachVehicleLogicForUndo(vehicle);
 

@@ -114,7 +114,6 @@ namespace CasualGame.CoffeeAway
             _isLoading = true;
             IsLevelComplete = false;
             _roadView?.SetRoadColor(false);
-            FindFirstObjectByType<UGuiScreenMaskHelper>()?.gameObject.SetActive(false);
             _levelData = await CoffeeAwayHelper.LoadLevel(level);
             if (_levelData == null)
             {

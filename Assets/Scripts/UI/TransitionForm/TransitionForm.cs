@@ -43,7 +43,6 @@ namespace CasualGame
         {
             base.OnOpen(userData);
 
-            // PlaySoundManager.Instance.PlaySound(Constant.Audio.Loading);
             m_OnOpenAction = MParams.GetAnyParams<Func<UniTask>>("OnOpenAction");
             m_IsOpen = false;
             m_LoadComplete = false;

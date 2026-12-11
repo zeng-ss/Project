@@ -47,9 +47,7 @@ namespace CasualGame
                 UIMgr.Instance.CloseUIForm(UIFormType.UIMainForm);
                 GameFlow.Instance.SwitchScene(Constant.Scene.MyGame,
                     () => { UIMgr.Instance.OpenUIForm(UIFormType.UIGameForm); });
-
                 await UniTask.WaitUntil(() => CoffeeAwayGame.Instance != null);
-
                 onCompleteAction?.Invoke();
             });
         }

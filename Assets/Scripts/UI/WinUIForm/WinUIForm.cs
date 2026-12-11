@@ -24,9 +24,8 @@ namespace CasualGame.CoffeeAway
         [SerializeField] private Image newShipImage;
         [SerializeField] private RectTransform titleObj, progressObj, progressBar;
         [SerializeField] private List<RewardCell> rewardCells;
-        [SerializeField] private UIParticle rewardsParticle, fireworkParticle, winParticle;
-        [SerializeField] private VerticalLayoutGroup verticalLayoutGroup;
-        [SerializeField] private SkeletonGraphic skeletonGraphic;
+        [SerializeField] private UIParticle rewardsParticle, fireworkParticle;
+        //[SerializeField] private VerticalLayoutGroup verticalLayoutGroup;
 
         // "动画参数"
         private const float TitleTargetY = 403f; // 标题的移动位置
@@ -75,11 +74,7 @@ namespace CasualGame.CoffeeAway
             _tweens.Add(seq);
 
             seq.Append(titleObj.DOAnchorPosY(TitleTargetY, ShowDuration).SetEase(Ease.Linear));
-            seq.InsertCallback(ShowDuration, () =>
-            {
-                fireworkParticle.GetComponent<CanvasGroup>().DOFade(0, 1f);
-                winParticle.GetComponent<CanvasGroup>().DOFade(0, 1f);
-            });
+            seq.InsertCallback(ShowDuration, () => { fireworkParticle.GetComponent<CanvasGroup>().DOFade(0, 1f); });
             if (progressObj.gameObject.activeSelf)
             {
                 seq.AppendInterval(ShowDuration);
@@ -117,16 +112,11 @@ namespace CasualGame.CoffeeAway
             CoffeeMechanismUnlockRegistry.GetNextFutureTypeFromLevel(level, out var unlockType);
             if (unlockType == ItemType.None)
             {
-                verticalLayoutGroup.spacing = 200;
-                verticalLayoutGroup.padding = new RectOffset(0, 0, 100, 0);
                 progressObj.gameObject.SetActive(false);
                 return;
             }
 
-            verticalLayoutGroup.spacing = 120;
-            verticalLayoutGroup.padding = new RectOffset(0, 0, 0, 0);
             progressObj.gameObject.SetActive(true);
-
             // 拿到下一个解锁关卡
             int nextFutureLevel = CoffeeMechanismUnlockRegistry.GetUnlockLevelForItem(unlockType);
             // 拿到前一关解锁的关卡
@@ -163,8 +153,6 @@ namespace CasualGame.CoffeeAway
             // 显示礼花和胜利背景特效
             fireworkParticle.GetComponent<CanvasGroup>().alpha = 1;
             fireworkParticle.Play();
-            winParticle.GetComponent<CanvasGroup>().alpha = 1;
-            winParticle.Play();
 
             // 重置所有 UI
             rewardsParticle.gameObject.SetActive(false);
@@ -179,18 +167,6 @@ namespace CasualGame.CoffeeAway
             lookAdBtn.transform.localScale = Vector3.zero;
             claimBtn.gameObject.SetActive(false);
             claimBtn.transform.localScale = Vector3.zero;
-
-            // 骨架未配置或动画名不存在时安全跳过，避免 NRE
-            if (skeletonGraphic != null && skeletonGraphic.Skeleton != null && skeletonGraphic.AnimationState != null)
-            {
-                var skeletonData = skeletonGraphic.Skeleton.Data;
-                if (skeletonData != null && skeletonData.Animations.Count > 0)
-                {
-                    skeletonGraphic.AnimationState.ClearTracks();
-                    skeletonGraphic.Skeleton.SetToSetupPose();
-                    skeletonGraphic.AnimationState.SetAnimation(0, skeletonData.Animations.Items[0].Name, true);
-                }
-            }
         }
 
 

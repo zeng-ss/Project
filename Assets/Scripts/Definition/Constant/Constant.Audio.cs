@@ -33,6 +33,11 @@ namespace CasualGame
             public const int Land = 2540;
             public const int HiddenDisappear = 2541;
             public const int TokenCollect = 51016;
+            public const int SpawnCoin = 60076;
+            public const int IceBlock = 60077;
+            public const int UndoCoffee = 60078;
+            public const int LevelFail = 60079;
+            public const int WillWin = 60080;
         }
     }
 }

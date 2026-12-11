@@ -18,35 +18,30 @@ namespace CasualGame.CoffeeAway
 
         public static bool IsMechanismFeature(ItemType mechanism)
         {
-            return mechanism is ItemType.Hidden
+            return mechanism
+                is ItemType.Hidden
                 or ItemType.Glass
                 or ItemType.Container
-                or ItemType.Colored;
+                or ItemType.Colored
+                or ItemType.Padlock
+                or ItemType.Ice
+                or ItemType.Tunnel;
         }
 
-        public static bool TryGetMechanismFromHolderState(int type, out ItemType mechanism)
+        public static bool TryGetMechanismFromState(int type, out ItemType mechanism)
         {
             mechanism = type switch
             {
                 (int)HolderSpecialType.Glass => ItemType.Glass,
                 (int)HolderSpecialType.Container => ItemType.Container,
                 (int)HolderSpecialType.Colored => ItemType.Colored,
+                (int)HolderSpecialType.Padlock => ItemType.Padlock,
+                (int)VehicleType.Hidden => ItemType.Hidden,
+                (int)VehicleType.Ice => ItemType.Ice,
                 _ => ItemType.None
             };
 
             return mechanism != ItemType.None;
-        }
-
-        public static bool TryGetMechanismFromVehicleState(int type, int? stateType, out ItemType mechanism)
-        {
-            if (type == (int)VehicleType.Hidden || stateType == (int)VehicleType.Hidden)
-            {
-                mechanism = ItemType.Hidden;
-                return true;
-            }
-
-            mechanism = ItemType.None;
-            return false;
         }
 
         /// <summary>
@@ -55,20 +50,12 @@ namespace CasualGame.CoffeeAway
         public static void GetNextFutureTypeFromLevel(int level, out ItemType unlockType)
         {
             unlockType = ItemType.None;
-            if (s_Config == null)
-            {
-                return;
-            }
+            if (s_Config == null) return;
 
             IReadOnlyList<CoffeeMechanismUnlockConfig.Entry> entries = s_Config.Entries;
-            for (int i = 0; i < entries.Count; i++)
+            foreach (var entry in entries)
             {
-                CoffeeMechanismUnlockConfig.Entry entry = entries[i];
-                if (!IsMechanismFeature(entry.Mechanism))
-                {
-                    continue;
-                }
-
+                if (!IsMechanismFeature(entry.Mechanism)) continue;
                 if (entry.FirstProgressLevel > level)
                 {
                     unlockType = entry.Mechanism;
@@ -82,11 +69,7 @@ namespace CasualGame.CoffeeAway
         /// </summary>
         public static int GetUnlockLevelForItem(ItemType type)
         {
-            if (s_Config != null && s_Config.TryGetFirstProgressLevel(type, out int level))
-            {
-                return level;
-            }
-
+            if (s_Config != null && s_Config.TryGetFirstProgressLevel(type, out int level)) return level;
             return 0;
         }
 
@@ -95,11 +78,7 @@ namespace CasualGame.CoffeeAway
         /// </summary>
         public static int GetPreviousUnlockLevel(int level)
         {
-            if (s_Config == null)
-            {
-                return 1;
-            }
-
+            if (s_Config == null) return 1;
             IReadOnlyList<CoffeeMechanismUnlockConfig.Entry> entries = s_Config.Entries;
             for (int i = 0; i < entries.Count - 1; i++)
             {

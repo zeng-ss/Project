@@ -214,6 +214,7 @@ namespace CasualGame.CoffeeAway
             m_Seq?.Kill(true);
             ChangeState(VehicleState.Entering);
             m_Seq = DOTween.Sequence();
+            m_Seq.InsertCallback(0.05f, () => PlaySoundManager.Instance.PlaySound(Constant.Audio.UndoCoffee));
             PlayJump(targetPos, targetRot, 0.15f);
             PlayLand();
             m_Seq.OnComplete(() =>

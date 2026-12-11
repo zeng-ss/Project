@@ -7,9 +7,7 @@ namespace CasualGame.CoffeeAway
     /// <summary>
     /// 由编辑器扫描关卡 JSON 生成的机制首次出现配置。
     /// </summary>
-    [CreateAssetMenu(
-        fileName = "CoffeeMechanismUnlockConfig",
-        menuName = "CoffeeSort/Mechanism Unlock Config")]
+    [CreateAssetMenu(fileName = "CoffeeMechanismUnlockConfig", menuName = "CoffeeSort/Mechanism Unlock Config")]
     public sealed class CoffeeMechanismUnlockConfig : ScriptableObject
     {
         [Serializable]
@@ -34,14 +32,10 @@ namespace CasualGame.CoffeeAway
 
         public bool TryGetFirstProgressLevel(ItemType mechanism, out int level)
         {
-            for (int i = 0; i < m_Entries.Count; i++)
+            foreach (var entry in m_Entries)
             {
-                if (m_Entries[i].Mechanism != mechanism)
-                {
-                    continue;
-                }
-
-                level = m_Entries[i].FirstProgressLevel;
+                if (entry.Mechanism != mechanism) continue;
+                level = entry.FirstProgressLevel;
                 return true;
             }
 

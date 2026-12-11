@@ -44,7 +44,7 @@ namespace CasualGame
         private LaunchStatus status;
         private float updatingProcess = 0f;
 
-        void Awake()
+        protected override void Awake()
         {
             background.gameObject.SetActive(true);
         }
@@ -57,10 +57,7 @@ namespace CasualGame
             m_loadingIcon.anchoredPosition = new Vector3(0f, 0f);
 
             m_DebugButton.onClick.RemoveAllListeners();
-            m_DebugButton.onClick.AddListener(() =>
-            {
-                DebugHandler.TriggerDebugger();
-            });
+            m_DebugButton.onClick.AddListener(DebugHandler.TriggerDebugger);
         }
 
         private void Update()

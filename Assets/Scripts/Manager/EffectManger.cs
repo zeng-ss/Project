@@ -171,6 +171,7 @@ public static class EffectManager
 
         int validEffectCount = 0; // 记录有效的特效数量
 
+        if (flyParams.ItemData.id == (int)ItemType.Coin) PlaySoundManager.Instance.PlaySound(Constant.Audio.SpawnCoin);
         for (int i = 0; i < effectCount; i++)
         {
             int currentIndex = i;

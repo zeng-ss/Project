@@ -4,7 +4,7 @@
     bgmhome1002 = 1002,
     Settlement2013 = 2013,
     GeneralReward2500 = 2500,
-    ClickButton2501 = 2501,
+    CFSFXButtonClick2501 = 2501,
     Loading2502 = 2502,
     LoadingComplete2503 = 2503,
     RecivedGold2504 = 2504,
@@ -65,4 +65,9 @@
     cardmove60017 = 60017,
     Meow60074 = 60074,
     wrong60075 = 60075,
+    CFSFXAnimatedCoinsSpawn60076 = 60076,
+    CFSFXFrozenPop60077 = 60077,
+    CFSFXUndo60078 = 60078,
+    CFSFXLevelFail60079 = 60079,
+    CFSFXLastSort60080 = 60080,
 }
