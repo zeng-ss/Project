@@ -22,7 +22,7 @@ namespace CasualGame.CoffeeAway
 
         private Transform _trayLine;
 
-        protected override bool CanAcceptVehicle(ColorType colorType) => false;
+        protected override bool CanAcceptColorRule(ColorType colorType, int skinType = 0) => false;
 
         public override void Init(LevelBuilder.HolderInfo info, List<ISpecialMachine> specials = null)
         {

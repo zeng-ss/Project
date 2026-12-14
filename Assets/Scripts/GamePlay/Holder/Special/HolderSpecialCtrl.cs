@@ -15,6 +15,9 @@ namespace CasualGame.CoffeeAway
 
         // 进度广播
         void UpdateProgress();
+
+        // 准入：车维度（能看颜色 + 皮肤）、颜色维度（只有颜色时的查询）
+        bool CanAcceptVehicle(Vehicle vehicle);
         bool CanAcceptVehicle(ColorType colorType = ColorType.None);
 
         bool CanPopExit();
@@ -42,6 +45,7 @@ namespace CasualGame.CoffeeAway
             Config = state;
         }
 
+        public virtual bool CanAcceptVehicle(Vehicle vehicle) => vehicle != null && CanAcceptVehicle(vehicle.ColorType);
         public virtual bool CanAcceptVehicle(ColorType colorType = ColorType.None) => true;
         public virtual bool CanPopExit() => true;
         public virtual bool CanTap() => true;

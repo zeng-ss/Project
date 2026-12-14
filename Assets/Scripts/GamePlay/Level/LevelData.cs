@@ -108,6 +108,7 @@ namespace CasualGame.CoffeeAway
     public class GameUnitIdData
     {
         [JsonProperty("Color")] public int? Color;
+        [JsonProperty("SkinType")] public int? SkinType;
     }
 
     // 单条特殊玩法状态外层数据

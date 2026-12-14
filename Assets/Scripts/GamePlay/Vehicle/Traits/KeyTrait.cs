@@ -54,6 +54,7 @@ namespace CasualGame.CoffeeAway
 
         public override void TransferTo(Vehicle other)
         {
+            base.TransferTo(other);
             var clone = new KeyTrait();
             clone.Init(other, new GameUnitStateData
             {

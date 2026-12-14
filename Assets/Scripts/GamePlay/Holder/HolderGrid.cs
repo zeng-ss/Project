@@ -191,12 +191,30 @@ namespace CasualGame.CoffeeAway
             return front.Item1.HasValue && RowBlocksEnter(front.Item1.Value);
         }
 
-        public bool CanAcceptAtFront(ColorType colorType)
+        public bool CanAcceptAtFront(ColorType colorType, int skinType = 0)
         {
             if (!HasEmptySlot()) return false;
             if (FrontRowBlocksEnter()) return false;
+
             var front = GetFrontState();
-            return (front.Item2 == null || front.Item2.Value == colorType) && !HasNeedMoveVehicle();
+            if (front.Item2 == null) return !HasNeedMoveVehicle();   // 整个容器全空：谁都能进（皮肤已在 Holder 层判）
+
+            if (front.Item2.Value != colorType) return false;
+            // 前排同色之外还要同皮肤：星星杯不能塞进普通杯的前排，普通杯也不能混进星星杯前排
+            if (GetRowSkin(front.Item1.Value) != skinType) return false;
+
+            return !HasNeedMoveVehicle();
+        }
+
+        // 某一行车子的皮肤（取该行第一辆非空车，0 = 普通杯）
+        private int? GetRowSkin(int row)
+        {
+            for (int c = Width - 1; c >= 0; c--)
+            {
+                if (Cells[c, row] != null) return Cells[c, row].SkinType;
+            }
+
+            return null;
         }
 
         private ColorType? GetRowColor(int row, out Vehicle vehicle)

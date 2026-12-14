@@ -222,7 +222,7 @@ namespace CasualGame.CoffeeAway
         // 接受 Vehicle
         public Vector3 AcceptVehicle(Vehicle vehicle, (int count, bool isHead) carState)
         {
-            if (!CanAcceptVehicle(vehicle.ColorType))
+            if (!CanAcceptVehicle(vehicle))
             {
                 ReleaseEntryCommit();
                 return Vector3.zero;
@@ -241,13 +241,21 @@ namespace CasualGame.CoffeeAway
             if (_remainEnteringCount > 0) _remainEnteringCount--;
         }
 
-        protected virtual bool CanAcceptVehicle(ColorType colorType)
+        protected virtual bool AcceptsSkin(int skinType) => skinType == 0;
+
+        public bool CanAcceptVehicle(Vehicle vehicle)
         {
-            return !AnySpecialBlocks(s => !s.CanAcceptVehicle(colorType)) && Grid.CanAcceptAtFront(colorType);
+            if (!AcceptsSkin(vehicle.SkinType)) return false;
+            if (!CanAcceptColorRule(vehicle.ColorType, vehicle.SkinType)) return false;
+            return !AnySpecialBlocks(s => !s.CanAcceptVehicle(vehicle));
         }
 
-        // 供全局规则查询容器是否可接受某颜色车辆
-        public bool CanAcceptColor(ColorType colorType) => CanAcceptVehicle(colorType);
+        protected virtual bool CanAcceptColorRule(ColorType colorType, int skinType = 0)
+        {
+            return !AnySpecialBlocks(s => !s.CanAcceptVehicle(colorType)) && Grid.CanAcceptAtFront(colorType, skinType);
+        }
+
+        public bool CanAcceptColor(ColorType colorType) => AcceptsSkin(0) && CanAcceptColorRule(colorType);
 
         #endregion
 

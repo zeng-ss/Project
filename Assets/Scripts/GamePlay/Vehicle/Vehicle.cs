@@ -21,6 +21,9 @@ namespace CasualGame.CoffeeAway
 
         // ---- 数据 ----
         public ColorType ColorType { get; private set; }
+
+        /// <summary>皮肤玩法（关卡 ID.SkinType）：0 = 普通杯，1 = 星星杯。</summary>
+        public int SkinType { get; private set; }
         public int HolderRowIndex { get; set; }
         public int HolderColIndex { get; set; }
         public VehicleState State => CurrentState;
@@ -95,8 +98,9 @@ namespace CasualGame.CoffeeAway
         public void Init(LevelBuilder.CarInfo carInfo)
         {
             ColorType = (ColorType)(carInfo.UnitData?.Id?.Color ?? 0);
+            SkinType = carInfo.UnitData?.Id?.SkinType ?? 0;
             InitInternal();
-            VehicleTraitRegistry.AttachFromStates(this, carInfo.UnitData?.States);
+            VehicleTraitRegistry.AttachFromStates(this, carInfo.UnitData);
         }
 
         // 问号杯揭开时以真实颜色预制体重新初始化

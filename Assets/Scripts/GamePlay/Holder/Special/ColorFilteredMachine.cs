@@ -40,8 +40,8 @@ namespace CasualGame.CoffeeAway
         }
 
         // 门禁：只允许指定颜色进入；该颜色车的进出/点击均放行
-        protected override bool CanAcceptVehicle(ColorType colorType)
-            => colorType == _acceptColor && Grid.CanAcceptAtFront(colorType);
+        protected override bool CanAcceptColorRule(ColorType colorType, int skinType = 0)
+            => colorType == _acceptColor && Grid.CanAcceptAtFront(colorType, skinType);
         
         public override void ManualTick()
         {

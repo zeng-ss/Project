@@ -35,11 +35,16 @@ namespace CasualGame.CoffeeAway
     // 杯子用哪套模型（具体玩法由 VehicleTrait 组合承担，不再靠类型区分）
     public enum VehicleType
     {
-        None = -1,
         Normal = 0,
         Hidden = 1, // ？车：专用问号模型，揭开时替换成真实颜色
-        Key = 5, // 历史值：玩法已迁到 KeyTrait，这里只对齐关卡 type
-        Ice = 7 // 历史值：玩法已迁到 IceTrait
+        Key = 5,
+        Ice = 7,
+        Star = -1, // Star是专门的预制体且在文件里面只有 SkinType
+    }
+
+    public enum SkinType
+    {
+        Star = 1
     }
 
     // 容器特殊玩法类型：对应关卡 JSON 里 HolderData.states 数组每个元素的 type 字段

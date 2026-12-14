@@ -180,6 +180,7 @@ namespace CasualGame.CoffeeAway
         {
             var roadCars = _vehicleMgr.Vehicles
                 .Where(v => v.State is VehicleState.OnRoad or VehicleState.Exiting or VehicleState.WaitingExit)
+                .Where(v => v.SkinType == 0) // 星星杯只供长托盘，不参与普通容器的自动补色
                 .ToList();
             if (roadCars.Count == 0) return false;
 

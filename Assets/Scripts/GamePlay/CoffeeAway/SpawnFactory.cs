@@ -35,7 +35,8 @@ namespace CasualGame.CoffeeAway
         private const int Entrance_IDX = 10;
         private const int PADLOCK_IDX = 11;
         public const int PADLOCK_KEY_IDX = 12;
-        public const int ICE_BLOCK_IDX = 13; // 单向冰块（挂在杯子下）：场景 HolderPool 第 13 项
+        public const int ICE_BLOCK_IDX = 13;
+        public const int STAR_CUP_IDX = 19; // 星星杯（唯一可换色的皮肤杯）：CoffeePool 第 19 项 = PF_StarCup // 单向冰块（挂在杯子下）：场景 HolderPool 第 13 项
 
         #endregion
 
@@ -99,8 +100,18 @@ namespace CasualGame.CoffeeAway
         public static Vehicle SpawnVehicleByType(LevelBuilder.CarInfo carInfo, float? yaw, string carName,
             Transform parent)
         {
-            int prefabIndex = VehicleTraitRegistry.GetPrefabIndex(carInfo.UnitData?.States);
-            int poolIndex = prefabIndex >= 0 ? prefabIndex : carInfo.UnitData?.Id?.Color ?? 0;
+            var unitData = carInfo.UnitData;
+            if (unitData == null) return null;
+            int poolIndex;
+            if (unitData.Id.SkinType.HasValue)
+            {
+                poolIndex = VehicleTraitRegistry.GetPrefabIdxBySkinType((int)unitData.Id.SkinType);
+            }
+            else
+            {
+                int prefabIndex = VehicleTraitRegistry.GetPrefabIndexByStates(unitData.States);
+                poolIndex = prefabIndex >= 0 ? prefabIndex : carInfo.UnitData?.Id?.Color ?? 0;
+            }
 
             Vehicle v = VehiclePool.Spawn<Vehicle>(poolIndex, parent);
             return SetupVehicle(v, carInfo, yaw, carName);
@@ -185,7 +196,7 @@ namespace CasualGame.CoffeeAway
             return info.HolderPrefabType switch
             {
                 HolderPrefabType.Standard => SpawnHolder<StandardHolder>(info, parent, STANDARD_HOLDER_IDX),
-                //HolderPrefabType.Expandable => SpawnHolder<ExpandableHolder>(info, parent, EXPANDABLE_HOLDER_IDX),
+                HolderPrefabType.Expandable => SpawnHolder<ExpandableHolder>(info, parent, EXPANDABLE_HOLDER_IDX),
                 HolderPrefabType.Extra => SpawnHolder<ExtraHolder>(info, parent, EXTRA_HOLDER_IDX),
                 HolderPrefabType.Tunnel => SpawnHolder<Tunnel>(info, parent, TUNNEL_IDX),
                 //HolderPrefabType.OpenTunnel => SpawnHolder<OpenTunnel>(info, parent, OPEN_TUNNEL_IDX),

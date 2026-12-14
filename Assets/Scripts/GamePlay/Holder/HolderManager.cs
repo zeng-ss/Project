@@ -99,7 +99,7 @@ namespace CasualGame.CoffeeAway
                 if (holder == v.OriginHolder && v.IsOriginReentryNoOp(holder)) continue;
                 // 颜色容器对应颜色只能进颜色容器，普通容器一律不算可接受
                 if (IsColorTargetOfFilteredMachine(v.ColorType) && !holder.HasColorFilteredSpecial()) continue;
-                if (holder.CanAcceptColor(v.ColorType)) return true;
+                if (holder.CanAcceptVehicle(v)) return true;
             }
 
             return false;
@@ -170,6 +170,8 @@ namespace CasualGame.CoffeeAway
             foreach (var holder in _holders)
             {
                 if (holder.Info.HolderPrefabType == HolderPrefabType.Extra) continue;
+                // 2×6 长托盘只吃星星杯，由玩家操作，不参与普通容器的自动补色
+                if (holder.Info.HolderPrefabType == HolderPrefabType.Expandable) continue;
                 if (!holder.IsEmpty())
                 {
                     if (!holder.IsFullSameColor) return false;
@@ -192,6 +194,8 @@ namespace CasualGame.CoffeeAway
             foreach (var holder in _holders)
             {
                 if (holder.Info.HolderPrefabType == HolderPrefabType.Extra) continue;
+                // 2×6 长托盘只吃星星杯，由玩家操作，不参与普通容器的自动补色
+                if (holder.Info.HolderPrefabType == HolderPrefabType.Expandable) continue;
                 if (holder.IsFullSameColor) continue;
                 if (!holder.CanTap()) return false; // 未解锁的盖子等仍需玩家操作
 
