@@ -69,6 +69,25 @@ public static class CoffeeTrayTool
                 if (mf != null && mf.sharedMesh != null) sourceMeshes[partName] = mf.sharedMesh;
             }
 
+            // 孔位中心：托盘内衬（Tray_03_B）的孔壁顶点质心，保证和网格排布无关
+            float[] holeCenters = DetectHoleCenters(sourceMeshes[TrayParts[3]], baseRows);
+            if (holeCenters == null)
+            {
+                Debug.LogError("[CoffeeTray] 孔位检测失败，退化为均分");
+                holeCenters = new float[baseRows];
+                for (int i = 0; i < baseRows; i++) holeCenters[i] = -baseRows * CarDepthSpacing * 0.5f + (i + 0.5f) * CarDepthSpacing;
+            }
+
+            // 切排边界：首尾各留半排，中间取相邻孔位中点
+            var bounds = new float[baseRows + 1];
+            bounds[0] = holeCenters[0] - CarDepthSpacing * 0.5f;
+            for (int i = 1; i < baseRows; i++) bounds[i] = (holeCenters[i - 1] + holeCenters[i]) * 0.5f;
+            bounds[baseRows] = holeCenters[baseRows - 1] + CarDepthSpacing * 0.5f;
+
+            // 目标中心：6 排居中，间距 = 2.75（和容器格子一致）
+            var dstCenters = new float[Rows];
+            for (int i = 0; i < Rows; i++) dstCenters[i] = -Rows * CarDepthSpacing * 0.5f + (i + 0.5f) * CarDepthSpacing;
+
             // 清空根节点：只留一个 Transform（避免托盘预制体带上 Holder / Collider）
             // 注意要先拍快照：边遍历边 Destroy 会漏掉一半子物体
             var oldChildren = new List<GameObject>();
@@ -86,7 +105,8 @@ public static class CoffeeTrayTool
             {
                 if (!sourceMeshes.TryGetValue(partName, out Mesh sourceMesh) || sourceMesh == null) continue;
 
-                Mesh sliced = SliceMeshToRows(sourceMesh, baseRows, order);
+                // 所有部件用同一套切排边界 + 孔位对齐偏移
+                Mesh sliced = SliceMeshToRows(sourceMesh, bounds, order, holeCenters, dstCenters);
                 if (sliced == null) continue;
 
                 sliced.name = $"{partName}_2x6";
@@ -238,8 +258,8 @@ public static class CoffeeTrayTool
 
     // ---------------------------------------------------------------- 切片
 
-    /// <summary>把 4 排的托盘网格按排切开，再按 order 重排成 6 排，烘焙成一个新网格。</summary>
-    private static Mesh SliceMeshToRows(Mesh src, int baseRows, List<int> order)
+    /// <summary>把托盘网格按“孔位边界”切开，再按 order 重排成 6 排，每排平移到目标孔位中心。</summary>
+    private static Mesh SliceMeshToRows(Mesh src, float[] bounds, List<int> order, float[] srcCenters, float[] dstCenters)
     {
         Vector3[] verts = src.vertices;
         Vector3[] normals = src.normals;
@@ -247,14 +267,11 @@ public static class CoffeeTrayTool
         int[] tris = src.triangles;
         if (verts.Length == 0 || tris.Length == 0) return null;
 
-        float cell = src.bounds.size.z / baseRows;
-        float srcZMin = src.bounds.min.z;
-        float dstZMin = -order.Count * cell * 0.5f; // 重排后整体居中（容器的 6 排也是居中排布）
-
-        var rowPos = new List<Vector3>[baseRows];
-        var rowNrm = new List<Vector3>[baseRows];
-        var rowUv = new List<Vector2>[baseRows];
-        for (int i = 0; i < baseRows; i++)
+        int rows = bounds.Length - 1;
+        var rowPos = new List<Vector3>[rows];
+        var rowNrm = new List<Vector3>[rows];
+        var rowUv = new List<Vector2>[rows];
+        for (int i = 0; i < rows; i++)
         {
             rowPos[i] = new List<Vector3>();
             rowNrm[i] = new List<Vector3>();
@@ -270,10 +287,9 @@ public static class CoffeeTrayTool
                 new Vec(verts[tris[t + 2]], SafeN(normals, tris[t + 2]), SafeUV(uvs, tris[t + 2])),
             };
 
-            for (int row = 0; row < baseRows; row++)
+            for (int row = 0; row < rows; row++)
             {
-                float a = srcZMin + row * cell;
-                List<Vec> clipped = Clip(poly, a, a + cell);
+                List<Vec> clipped = Clip(poly, bounds[row], bounds[row + 1]);
                 if (clipped == null || clipped.Count < 3) continue;
 
                 for (int i = 1; i < clipped.Count - 1; i++)
@@ -299,9 +315,7 @@ public static class CoffeeTrayTool
         for (int r = 0; r < order.Count; r++)
         {
             int srcRow = order[r];
-            float srcCenter = srcZMin + (srcRow + 0.5f) * cell;
-            float dstCenter = dstZMin + (r + 0.5f) * cell;
-            float dz = dstCenter - srcCenter;
+            float dz = dstCenters[r] - srcCenters[srcRow];
 
             int start = pos.Count;
             var srcPos = rowPos[srcRow];
@@ -328,6 +342,41 @@ public static class CoffeeTrayTool
         mesh.SetTriangles(idx, 0);
         mesh.RecalculateBounds();
         return mesh;
+    }
+
+    /// <summary>用孔壁顶点质心算出每个杯位孔的中心 z（托盘内衬网格）。</summary>
+    private static float[] DetectHoleCenters(Mesh plate, int baseRows)
+    {
+        if (plate == null) return null;
+
+        Vector3[] vs = plate.vertices;
+        if (vs.Length == 0) return null;
+
+        float minY = float.MaxValue, maxY = float.MinValue;
+        foreach (var v in vs) { minY = Mathf.Min(minY, v.y); maxY = Mathf.Max(maxY, v.y); }
+        float cutY = minY + (maxY - minY) * 0.4f; // 孔壁/孔底那一圈
+
+        var centers = new float[baseRows];
+        float step = CarDepthSpacing;
+        float z0 = -baseRows * step * 0.5f;
+
+        for (int row = 0; row < baseRows; row++)
+        {
+            float guess = z0 + (row + 0.5f) * step;
+            float sum = 0f;
+            int n = 0;
+            foreach (var v in vs)
+            {
+                if (v.y > cutY) continue;
+                if (Mathf.Abs(v.z - guess) > 1.15f) continue;
+                sum += v.z;
+                n++;
+            }
+
+            centers[row] = n > 0 ? sum / n : guess;
+        }
+
+        return centers;
     }
 
     private struct Vec

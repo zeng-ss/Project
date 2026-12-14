@@ -103,10 +103,11 @@ namespace CasualGame.CoffeeAway
             VehicleTraitRegistry.AttachFromStates(this, carInfo.UnitData);
         }
 
-        // 问号杯揭开时以真实颜色预制体重新初始化
-        public void InitAsReplacement(ColorType color)
+        // 问号杯揭开时以真实颜色预制体重新初始化（星星杯这类皮肤要一起带过来）
+        public void InitAsReplacement(ColorType color, int skinType = 0)
         {
             ColorType = color;
+            SkinType = skinType;
             InitInternal();
         }
 

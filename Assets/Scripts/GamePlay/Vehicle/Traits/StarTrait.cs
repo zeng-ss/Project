@@ -18,5 +18,11 @@ namespace CasualGame.CoffeeAway
             var tint = owner.GetComponentInChildren<StarCupTint>(true);
             if (tint != null) tint.Apply((int)owner.ColorType);
         }
+
+        public override void TransferTo(Vehicle other)
+        {
+            base.TransferTo(other);
+            
+        }
     }
 }

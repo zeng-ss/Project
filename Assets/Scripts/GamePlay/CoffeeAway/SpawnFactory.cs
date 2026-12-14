@@ -36,7 +36,9 @@ namespace CasualGame.CoffeeAway
         private const int PADLOCK_IDX = 11;
         public const int PADLOCK_KEY_IDX = 12;
         public const int ICE_BLOCK_IDX = 13;
-        public const int STAR_CUP_IDX = 19; // 星星杯（唯一可换色的皮肤杯）：CoffeePool 第 19 项 = PF_StarCup // 单向冰块（挂在杯子下）：场景 HolderPool 第 13 项
+
+        public const int
+            STAR_CUP_IDX = 19; // 星星杯（唯一可换色的皮肤杯）：CoffeePool 第 19 项 = PF_StarCup // 单向冰块（挂在杯子下）：场景 HolderPool 第 13 项
 
         #endregion
 
@@ -102,18 +104,20 @@ namespace CasualGame.CoffeeAway
         {
             var unitData = carInfo.UnitData;
             if (unitData == null) return null;
-            int poolIndex;
-            if (unitData.Id.SkinType.HasValue)
+            int prefabIndex = VehicleTraitRegistry.GetPrefabIndexByStates(unitData.States);
+            if (prefabIndex != 0) // 说明不是问号杯
             {
-                poolIndex = VehicleTraitRegistry.GetPrefabIdxBySkinType((int)unitData.Id.SkinType);
-            }
-            else
-            {
-                int prefabIndex = VehicleTraitRegistry.GetPrefabIndexByStates(unitData.States);
-                poolIndex = prefabIndex >= 0 ? prefabIndex : carInfo.UnitData?.Id?.Color ?? 0;
+                if (unitData.Id.SkinType.HasValue)
+                {
+                    prefabIndex = VehicleTraitRegistry.GetPrefabIdxBySkinType((int)unitData.Id.SkinType);
+                }
+                else
+                {
+                    prefabIndex = carInfo.UnitData?.Id?.Color ?? 0;
+                }
             }
 
-            Vehicle v = VehiclePool.Spawn<Vehicle>(poolIndex, parent);
+            Vehicle v = VehiclePool.Spawn<Vehicle>(prefabIndex, parent);
             return SetupVehicle(v, carInfo, yaw, carName);
         }
 
@@ -124,20 +128,33 @@ namespace CasualGame.CoffeeAway
             VehiclePool.DeSpawn(v);
         }
 
-        // 问号杯揭开：用真实颜色的专用预制体替换
+        // 问号杯揭开：用真实颜色的专用预制体替换（皮肤杯 = 星星杯，鞋一不可）
         public static Vehicle SpawnColorVehicleReplacement(Vehicle hidden, ColorType color, Transform parent)
         {
-            var v = VehiclePool.Spawn<NormalCoffee>((int)color, parent);
+            int skinType = hidden.SkinType;
+
+            // 皮肤杯从专用池索引取（星星杯 = STAR_CUP_IDX，一份模型换色）；普通杯按颜色索引取
+            var v = skinType != 0
+                ? VehiclePool.Spawn<Vehicle>(STAR_CUP_IDX, parent)
+                : VehiclePool.Spawn<NormalCoffee>((int)color, parent);
+
             if (v is null)
             {
-                Log.Error($"[SpawnFactory] Failed to spawn color vehicle for hidden reveal, color={color}.");
+                Log.Error($"[SpawnFactory] Failed to spawn replacement cup for hidden reveal, color={color}, skin={skinType}.");
                 return null;
             }
 
             v.name = hidden.name;
             v.transform.position = hidden.transform.position;
             v.transform.rotation = hidden.transform.rotation;
-            v.InitAsReplacement(color);
+            v.InitAsReplacement(color, skinType);
+
+            if (skinType != 0)
+            {
+                var tint = v.GetComponentInChildren<StarCupTint>(true);
+                if (tint != null) tint.Apply((int)color);
+            }
+
             return v;
         }
 

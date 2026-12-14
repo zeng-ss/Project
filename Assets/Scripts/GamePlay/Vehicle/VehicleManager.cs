@@ -62,7 +62,7 @@ namespace CasualGame.CoffeeAway
             ConveyorCapacity = capacity;
             _carRoadSpeed = carRoadSpeed;
             _isCloseConveyor = isCloseConveyor;
-            _minCarGap = roadNav.TotalLength / capacity;
+            _minCarGap = roadNav.TotalLength * 0.9f / capacity;
             _curMinCarGap = _minCarGap;
             _receiptPrinter.UpdateText($"{_showCarsOnRoad}/{ConveyorCapacity}");
             UpdateExitParams();
