@@ -1873,8 +1873,8 @@ RectTransform:
   m_GameObject: {fileID: 7255918626066843960}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5100611429595100752}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2943,6 +2943,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2201704818645657716, guid: 1ad5fa20a747fcf469a8a2ee89237436, type: 3}
       propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3831044188982105297, guid: 1ad5fa20a747fcf469a8a2ee89237436, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3831044188982105297, guid: 1ad5fa20a747fcf469a8a2ee89237436, type: 3}

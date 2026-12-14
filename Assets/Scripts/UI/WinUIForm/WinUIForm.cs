@@ -30,7 +30,7 @@ namespace CasualGame.CoffeeAway
         // "动画参数"
         private const float TitleTargetY = 403f; // 标题的移动位置
         private const float ShowDuration = 0.3f; // 每个 UI 显示时长
-        private const float StartAniDelay = 1.5f; // 开始播放动画延迟
+        private const float StartScaleDuration = 0.3f; // 开始播放动画延迟
         private const float ProgressBarMaxWidth = 361f; // 进度条最大长度
         private readonly List<Tween> _tweens = new(); // 保存所有 tween 方便统一管理和销毁
 
@@ -63,18 +63,21 @@ namespace CasualGame.CoffeeAway
             }*/
 
             RefreshUI();
-            _tweens.Add(DOVirtual.DelayedCall(StartAniDelay, StartAni));
+            StartAni();
+            //_tweens.Add(DOVirtual.DelayedCall(StartAniDelay, StartAni));
             EventManager.NotifyEvent(Constant.Event.LanguageChangeSuccess, null);
         }
 
         private void StartAni()
         {
-            lookAdBtn.gameObject.GetComponent<global::UGUIAutoShake>().enabled = false;
+            lookAdBtn.gameObject.GetComponent<UGUIAutoShake>().enabled = false;
             Sequence seq = DOTween.Sequence();
             _tweens.Add(seq);
 
+            seq.Append(titleObj.DOScale(Vector3.one, StartScaleDuration).SetEase(Ease.OutBack));
+            seq.AppendInterval(1.1f);
             seq.Append(titleObj.DOAnchorPosY(TitleTargetY, ShowDuration).SetEase(Ease.Linear));
-            seq.InsertCallback(ShowDuration, () => { fireworkParticle.GetComponent<CanvasGroup>().DOFade(0, 1f); });
+            // seq.InsertCallback(ShowDuration, () => { fireworkParticle.GetComponent<CanvasGroup>().DOFade(0, 1f); });
             if (progressObj.gameObject.activeSelf)
             {
                 seq.AppendInterval(ShowDuration);
@@ -102,7 +105,7 @@ namespace CasualGame.CoffeeAway
             seq.Join(claimBtn.transform.DOScale(1f, ShowDuration).SetEase(Ease.OutBack));
             seq.Join(lookAdBtn.transform.DOScale(1f, ShowDuration).SetEase(Ease.OutBack)).OnComplete(() =>
             {
-                lookAdBtn.gameObject.GetComponent<global::UGUIAutoShake>().enabled = true;
+                lookAdBtn.gameObject.GetComponent<UGUIAutoShake>().enabled = true;
             });
         }
 
@@ -143,11 +146,7 @@ namespace CasualGame.CoffeeAway
         // 重置 UI 状态
         private void ResetUI()
         {
-            foreach (var tween in _tweens)
-            {
-                tween.Kill();
-            }
-
+            foreach (var tween in _tweens) tween.Kill();
             _tweens.Clear();
 
             // 显示礼花和胜利背景特效
@@ -157,6 +156,7 @@ namespace CasualGame.CoffeeAway
             // 重置所有 UI
             rewardsParticle.gameObject.SetActive(false);
             titleObj.anchoredPosition = Vector2.zero;
+            titleObj.localScale = Vector3.zero;
             progressObj.GetComponent<CanvasGroup>().alpha = 0;
             foreach (var rewardCell in rewardCells)
             {
@@ -168,7 +168,6 @@ namespace CasualGame.CoffeeAway
             claimBtn.gameObject.SetActive(false);
             claimBtn.transform.localScale = Vector3.zero;
         }
-
 
         private void GetReward(int rewardCount)
         {
