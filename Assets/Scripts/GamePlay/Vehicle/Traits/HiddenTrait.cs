@@ -29,8 +29,8 @@ namespace CasualGame.CoffeeAway
             Holder holder = core?.HolderMgr?.FindHolderOf(Owner);
             if (holder == null) return false;
 
-            Vehicle colorCup = SpawnFactory.SpawnColorVehicleReplacement(Owner, Owner.ColorType,
-                Owner.transform.parent);
+            Vehicle colorCup =
+                SpawnFactory.SpawnColorVehicleReplacement(Owner, Owner.ColorType, Owner.transform.parent);
             if (colorCup == null) return false;
 
             PlaySoundManager.Instance.PlaySound(Constant.Audio.HiddenDisappear);
