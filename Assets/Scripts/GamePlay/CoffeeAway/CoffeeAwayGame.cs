@@ -62,7 +62,7 @@ namespace CasualGame.CoffeeAway
 
         private void Start()
         {
-            EnergyManager.UseEnergy(1);
+            // 体力不再在进场时扣：进场景还没动东西不扣，改动过场景后失败/重开/回主页才扣（见 EnergyManager 调用点）
             _roadView = m_SplineMesh.gameObject.GetComponent<RoadView>();
             SpawnFactory.Init(m_Pools);
             _propMgr = new PropMgr(_core);

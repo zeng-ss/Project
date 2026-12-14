@@ -80,8 +80,9 @@ namespace CasualGame.CoffeeAway
         {
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             // 挽留 UI
-            if (CoffeeAwayGame.Instance.IsBackShouldReduceEnergy && ProxyManager.UserProxy.GameLevel >=
-                Framework.GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12))
+            if (!EnergyManager.IsUnlimitedTime() &&
+                CoffeeAwayGame.Instance.IsBackShouldReduceEnergy &&
+                ProxyManager.UserProxy.GameLevel >= Framework.GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12))
             {
                 UGUIParams uiParams = UGUIParams.Create();
                 uiParams.AddValue("is_back_home", false);

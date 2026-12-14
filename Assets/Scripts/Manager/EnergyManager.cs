@@ -6,16 +6,32 @@ namespace CasualGame
 {
     public class EnergyManager
     {
+        /// 无限体力期间替换的图标：Assets/Game/Sprites/Item/life_infinity.png
+        public const string UnlimitedIconPath = AtlasLoader.SpritePath + "Item/life_infinity.png";
+
+        public const string UnlimitedBigIconPath = AtlasLoader.SpritePath + "life-infinity-icon-big";
+
+        /// <summary>无限体力剩余时间文本：≥1 小时 HH:MM:SS，否则 MM:SS。</summary>
+        public static string GetRemainUnlimitedText()
+        {
+            int remain = Mathf.Max(0, GetRemainUnlimitedTime());
+            return remain >= 3600
+                ? TimeUtils.TimeFormat(remain, TimeFormatType.HH_MM_SS, "{0}:{1}:{2}", true, false)
+                : TimeUtils.TimeFormat(remain, TimeFormatType.MM_SS, "{0}:{1}", true, false);
+        }
+
         public static void UpdateEnergyTimeStamp()
         {
             if (ProxyManager.UserProxy.userModel.energyRecoverTimeStamp > 0)
             {
-                var remainTime = GameManager.Instance.GetTimeStampOfSeconds() - ProxyManager.UserProxy.userModel.energyRecoverTimeStamp;
+                var remainTime = GameManager.Instance.GetTimeStampOfSeconds() -
+                                 ProxyManager.UserProxy.userModel.energyRecoverTimeStamp;
                 if (remainTime > Constant.GameConfig.SingleEnergyRecoverTime)
                 {
                     int count = remainTime / Constant.GameConfig.SingleEnergyRecoverTime;
                     var curCount = ProxyManager.UserProxy.ItemCount((int)ItemType.Energy);
-                    ProxyManager.UserProxy.AddItem((int)ItemType.Energy, Mathf.Min(Constant.GameConfig.MAXEnergy - curCount, count));
+                    ProxyManager.UserProxy.AddItem((int)ItemType.Energy,
+                        Mathf.Min(Constant.GameConfig.MAXEnergy - curCount, count));
                     ProxyManager.UserProxy.UpdateEnergyTimeStamp(GameManager.Instance.GetTimeStampOfSeconds());
                     ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Energy);
                 }
@@ -50,7 +66,8 @@ namespace CasualGame
             var result = 0;
             if (!showFull)
             {
-                var remainTime = GameManager.Instance.GetTimeStampOfSeconds() - ProxyManager.UserProxy.userModel.energyRecoverTimeStamp;
+                var remainTime = GameManager.Instance.GetTimeStampOfSeconds() -
+                                 ProxyManager.UserProxy.userModel.energyRecoverTimeStamp;
                 result = Constant.GameConfig.SingleEnergyRecoverTime - remainTime;
                 if (result < 0)
                     UpdateEnergyTimeStamp();
@@ -61,7 +78,6 @@ namespace CasualGame
 
         public static bool CanUseEnergy(int count = 1)
         {
-
             if (IsUnlimitedTime())
             {
                 return true;
@@ -75,6 +91,7 @@ namespace CasualGame
             // Framework.UIMgr.Instance.OpenUIForm(UIFormType.LackOfPower);
             return false;
         }
+
         public static void UseEnergy(int count)
         {
             if (IsUnlimitedTime())
@@ -107,7 +124,8 @@ namespace CasualGame
         // 无限体力
         public static bool IsUnlimitedTime()
         {
-            int unlimitedTime = ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime;
+            int unlimitedTime = ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp +
+                                Constant.GameConfig.UnlimitedEnergyTime;
             int currentTime = GameManager.Instance.GetTimeStampOfSeconds();
             return unlimitedTime > currentTime;
         }
@@ -119,7 +137,8 @@ namespace CasualGame
 
         public static int GetRemainUnlimitedTime()
         {
-            return ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime - GameManager.Instance.GetTimeStampOfSeconds();
+            return ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime -
+                   GameManager.Instance.GetTimeStampOfSeconds();
         }
 
         /// <summary>
@@ -132,9 +151,13 @@ namespace CasualGame
             if (minutes <= 0) return;
 
             int now = GameManager.Instance.GetTimeStampOfSeconds();
-            int endTime = Mathf.Max(ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime, now);
+            int endTime =
+                Mathf.Max(
+                    ProxyManager.UserProxy.userModel.energyUnlimitedTimeStamp + Constant.GameConfig.UnlimitedEnergyTime,
+                    now);
 
-            ProxyManager.UserProxy.UpdateUnlimitedTimeStamp(endTime + minutes * 60 - Constant.GameConfig.UnlimitedEnergyTime);
+            ProxyManager.UserProxy.UpdateUnlimitedTimeStamp(endTime + minutes * 60 -
+                                                            Constant.GameConfig.UnlimitedEnergyTime);
             ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Energy);
         }
 
@@ -149,7 +172,8 @@ namespace CasualGame
 
         public static void AddFullEnergy()
         {
-            ProxyManager.UserProxy.AddItem((int)ItemType.Energy, Constant.GameConfig.MAXEnergy - ProxyManager.UserProxy.ItemCount((int)ItemType.Energy));
+            ProxyManager.UserProxy.AddItem((int)ItemType.Energy,
+                Constant.GameConfig.MAXEnergy - ProxyManager.UserProxy.ItemCount((int)ItemType.Energy));
             ProxyManager.UserProxy.NotifyCurrency((int)ItemType.Energy);
         }
     }

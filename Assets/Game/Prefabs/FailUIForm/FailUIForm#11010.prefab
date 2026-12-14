@@ -622,7 +622,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: bbbf42d383ea77f947a0e3cda0e7a7ca, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c0d3efef309e2aa9333b6a35c2e732ae, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1225,6 +1225,7 @@ MonoBehaviour:
   showMask: 1
   showCurrency: 1
   m_RestartBtn: {fileID: 851705856336035103}
+  m_Icon: {fileID: 1001738693386260606}
   m_PeekListener: {fileID: 4640438428650336626}
 --- !u!1 &7972989168996468640
 GameObject:

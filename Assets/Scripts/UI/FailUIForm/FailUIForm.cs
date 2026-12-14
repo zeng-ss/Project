@@ -12,6 +12,7 @@ namespace CasualGame.CoffeeAway
     public class FailUIForm : ScaleDialog
     {
         [SerializeField] private Button m_RestartBtn;
+        [SerializeField] private Image m_Icon; // 体力图标：无限体力时换成 life_infinity
         [SerializeField] private FailUIPeekListener m_PeekListener;
         private const float PeekFadeDuration = 0.2f;
 
@@ -29,6 +30,11 @@ namespace CasualGame.CoffeeAway
             // m_BackBtn.onClick.RemoveAllListeners();
             // m_BackBtn.onClick.AddListener(BackToRevice);
             PlaySoundManager.Instance.PlaySound(Constant.Audio.LevelFail);
+
+            // 本关失败固定扣 1 点体力（前 12 关免费 / 无限体力时 UseEnergy 内部自己跳过）
+            EnergyManager.UseEnergy(1);
+
+            RefreshEnergyIcon();
             // 顶部横条活动：失败清空连赢倍率
             TopActivityRecorder.RecordLose();
 
@@ -51,6 +57,18 @@ namespace CasualGame.CoffeeAway
         {
             EndPeek();
             base.OnClose(isShutdown, userData);
+        }
+
+        // 无限体力期间失败面板的体力图标换成无限图标
+        private void RefreshEnergyIcon()
+        {
+            if (!EnergyManager.IsUnlimitedTime())
+            {
+                AtlasLoader.LoadSprite(m_Icon, new ItemData((int)ItemType.Energy).GetSpritePath());
+                return;
+            }
+
+            AtlasLoader.LoadSprite(m_Icon, EnergyManager.UnlimitedBigIconPath);
         }
 
         private void BindPeekMask()
@@ -96,9 +114,9 @@ namespace CasualGame.CoffeeAway
 
         private void RestartGame()
         {
+            // 失败时已经扣过体力，这里重开不再扣一次
             if (EnergyManager.CanUseEnergy())
             {
-                EnergyManager.UseEnergy(1);
                 TransitionForm.StartOpen(() =>
                 {
                     Close();

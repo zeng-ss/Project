@@ -65,6 +65,8 @@ namespace CasualGame
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
             if (_isBackHome)
             {
+                // 场景已经动过再退主页：扣 1 点体力
+                EnergyManager.UseEnergy(1);
                 SceneHelper.LoadHomeScene();
                 _shouldOpenSettingDialog = false;
             }

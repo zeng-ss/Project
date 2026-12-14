@@ -31,6 +31,7 @@ namespace CasualGame
         private int currentCurrencyCount = 0;
         private AtlasLoader _atlasLoader;
         private float lastParticlePlayTime = -1f;
+        private bool _showingUnlimited; // 当前图标是不是无限体力图标
         public int CurrencyType => m_type;
 
         private void Awake()
@@ -89,6 +90,27 @@ namespace CasualGame
             {
                 case (int)ItemType.Energy:
                 {
+                    // 无限体力期间：图标换 life_infinity，数字显示剩余时间，不跑恢复倒计时
+                    if (EnergyManager.IsUnlimitedTime())
+                    {
+                        m_currenty.text = EnergyManager.GetRemainUnlimitedText();
+                        m_centerTxt.text = string.Empty;
+
+                        if (!_showingUnlimited)
+                        {
+                            _showingUnlimited = true;
+                            _atlasLoader.LoadSprite(m_icon, EnergyManager.UnlimitedIconPath);
+                        }
+
+                        break;
+                    }
+
+                    if (_showingUnlimited)
+                    {
+                        _showingUnlimited = false;
+                        _atlasLoader.LoadSprite(m_icon, new ItemData(m_type).GetSpritePath());
+                    }
+
                     int timeStamp = EnergyManager.GetNextEnergyRecoverTime(out bool showFull);
                     if (timeStamp >= 0)
                         m_currenty.text = TimeUtils.TimeFormat(timeStamp, TimeFormatType.MM_SS, "{0}:{1}", true, false);
@@ -109,7 +131,10 @@ namespace CasualGame
                 m_centerTxt.text = currentCurrencyCount.ToString();
             else
                 m_currenty.text = currentCurrencyCount.ToString();
-            _atlasLoader.LoadSprite(m_icon, itemData.GetSpritePath());
+
+            // 无限体力期间直接挂无限图标，避免先闪一下普通图标
+            _showingUnlimited = m_type == (int)ItemType.Energy && EnergyManager.IsUnlimitedTime();
+            _atlasLoader.LoadSprite(m_icon, _showingUnlimited ? EnergyManager.UnlimitedIconPath : itemData.GetSpritePath());
         }
 
         private void OnCurrencyChange()

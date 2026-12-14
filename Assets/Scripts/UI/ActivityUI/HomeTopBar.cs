@@ -45,7 +45,7 @@ namespace CasualGame
         private readonly AtlasLoader _atlasLoader = new();
 
         private Sequence _sequence;
-        private bool _playing;
+        public static bool Playing { get; private set; }
         private RawImage _burst;
         private UiSpriteSheet _burstSheet;
 
@@ -85,7 +85,7 @@ namespace CasualGame
             _sequence = null;
             ReleaseBurst();
             UiMask.Hide(0f);
-            _playing = false;
+            Playing = false;
             button.interactable = true;
         }
 
@@ -95,14 +95,14 @@ namespace CasualGame
         {
             Activity?.RefreshTimeState();
 
-            if (!_playing) UiMask.Hide(0f);
+            if (!Playing) UiMask.Hide(0f);
 
             RefreshContent();
             RefreshTimeText();
 
             // 已经满了但没有待播的加头盔（比如上次运行临满就退出），直接进领奖流程，
             // 否则 CanClaim 会一直挡着「开始游戏」按钮
-            if (Activity != null && Activity.CanClaim && !TopActivity.HasPendingGain && !_playing) PlayClaimStep();
+            if (Activity != null && Activity.CanClaim && !TopActivity.HasPendingGain && !Playing) PlayClaimStep();
             else PlayPendingGain();
         }
 
@@ -112,7 +112,7 @@ namespace CasualGame
             TopActivity activity = Activity;
             if (activity == null) return;
 
-            if (_playing) return;
+            if (Playing) return;
 
             int need = activity.NeedHelmet;
             // 队列里还没播的加头盔先扣掉：从关卡回主界面时 HelmetNum 已经加过了，
@@ -196,11 +196,11 @@ namespace CasualGame
         /// 有还没播的加头盔就播一次
         public void PlayPendingGain()
         {
-            if (_playing || Activity == null) return;
+            if (Playing || Activity == null) return;
 
             int gain = TopActivity.TakePendingGain();
             if (gain <= 0) return;
-            _playing = true;
+            Playing = true;
             PlayGainAsync(gain).Forget();
         }
 
@@ -393,7 +393,7 @@ namespace CasualGame
         {
             UiMask.Hide();
             _sequence = null;
-            _playing = false;
+            Playing = false;
             button.interactable = true;
             Refresh();
         }

@@ -95,8 +95,8 @@ namespace CasualGame.CoffeeAway
         private void OnClick_HomeBtn()
         {
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
-            // 挽留 UI
-            if (CoffeeAwayGame.Instance.IsBackShouldReduceEnergy)
+            // 挽留 UI：无限体力期间直接回主页，不弹确认（不扣体力）
+            if (!EnergyManager.IsUnlimitedTime() && CoffeeAwayGame.Instance.IsBackShouldReduceEnergy)
             {
                 UGUIParams uiParams = UGUIParams.Create();
                 uiParams.AddValue("is_back_home", true);
@@ -105,7 +105,7 @@ namespace CasualGame.CoffeeAway
                 return;
             }
 
-            EnergyManager.AddEnergy(1);
+            // 没动过场景直接回主页：不扣也不加
             SceneHelper.LoadHomeScene();
             Close();
         }

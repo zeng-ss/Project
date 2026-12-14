@@ -170,10 +170,12 @@ namespace CasualGame
             {
                 if (item.Key == (int)ItemType.Energy) continue;
 
+                int itemId = item.Key;
                 EffectManager.PlayFlyEffect(
-                    new ItemData(item.Key, item.Value),
+                    new ItemData(itemId, item.Value),
                     spinRoot.position,
-                    EffectManager.GetFlyEndPosition(item.Key));
+                    EffectManager.GetFlyEndPosition(itemId),
+                    () => ProxyManager.UserProxy.NotifyCurrency(itemId));
             }
 
             // 宝箱扇区是一堆奖励，逐个念数字太乱
