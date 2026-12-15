@@ -263,42 +263,46 @@ namespace CasualGame
             _sequence.Join(_burst.rectTransform.DOScale(Vector3.one * 0.8f, 0.7f).SetEase(Ease.OutCubic));
             _sequence.Join(_burst.DOFade(1f, 0.3f));
 
-            // 2. 倍率档位条滑出来
-            _sequence.Append(strip.DOAnchorPosY(StripShowY, 0.5f).SetEase(Ease.OutCubic));
-            _sequence.Join(stripGroup.DOFade(1f, 0.3f));
-
-            _sequence.Append(frame.DOAnchorPosX(multiplierSlots[slot].anchoredPosition.x, 1f));
-            _sequence.Join(frame.DOScale(Vector3.one * 1.15f, 0.2f));
-            _sequence.Join(
-                DOTween.To(() => 0, x => frameTxt.text = "x" + x, multiplier, 1f)
-                    .SetEase(Ease.Linear)
-            );
-            _sequence.AppendCallback(() =>
+            if (multiplier != 1)
             {
-                frameTxt.text = "x" + multiplier;
-                gainText.gameObject.SetActive(true);
-            });
+                // 2. 倍率档位条滑出来
+                _sequence.Append(strip.DOAnchorPosY(StripShowY, 0.5f).SetEase(Ease.OutCubic));
+                _sequence.Join(stripGroup.DOFade(1f, 0.3f));
 
-            _sequence.Append(frame.DOScale(Vector3.one, 0.2f));
-            // 3. 档位框到位后弹一个 +N，跳到头盔下面的数字上，让玩家看到"正在加"
-            _sequence.Append(gainText.Rect.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
-            _sequence.Join(gainText.Txt.DOFade(1f, 0.2f));
-            _sequence.Append(gainText.Rect.DOJumpAnchorPos(gainTo, 45f, 1, 0.5f).SetEase(Ease.InQuad));
-            _sequence.AppendCallback(() => TopcoverForm.Instance.GainTextPool.DeSpawn(gainText));
-            _sequence.Append(effect.DoPunchScaleTxt());
-
-            // 4. 文字落进数字里之后，头盔下面的数字线性涨到这次加的数量
-            int counter = 1;
-            _sequence.Join(DOTween
-                .To(() => counter, v =>
+                _sequence.Append(frame.DOAnchorPosX(multiplierSlots[slot].anchoredPosition.x, 1f));
+                _sequence.Join(frame.DOScale(Vector3.one * 1.15f, 0.2f));
+                _sequence.Join(
+                    DOTween.To(() => 0, x => frameTxt.text = "x" + x, multiplier, 1f)
+                        .SetEase(Ease.Linear)
+                );
+                _sequence.AppendCallback(() =>
                 {
-                    counter = v;
-                    effect.SetTxt(v);
-                }, gain, 0.6f).SetEase(Ease.Linear));
+                    frameTxt.text = "x" + multiplier;
+                    gainText.gameObject.SetActive(true);
+                });
 
-            // 5. 档位条收回去，头盔飞进左边图标
-            _sequence.Append(strip.DOAnchorPosY(StripHideY, 0.3f).SetEase(Ease.InCubic));
-            _sequence.Join(stripGroup.DOFade(0f, 0.2f));
+                _sequence.Append(frame.DOScale(Vector3.one, 0.2f));
+                // 3. 档位框到位后弹一个 +N，跳到头盔下面的数字上，让玩家看到"正在加"
+                _sequence.Append(gainText.Rect.DOScale(1f, 0.3f).SetEase(Ease.OutBack));
+                _sequence.Join(gainText.Txt.DOFade(1f, 0.2f));
+                _sequence.Append(gainText.Rect.DOJumpAnchorPos(gainTo, 45f, 1, 0.5f).SetEase(Ease.InQuad));
+                _sequence.AppendCallback(() => TopcoverForm.Instance.GainTextPool.DeSpawn(gainText));
+                _sequence.Append(effect.DoPunchScaleTxt());
+
+                // 4. 文字落进数字里之后，头盔下面的数字线性涨到这次加的数量
+                int counter = 1;
+                _sequence.Join(DOTween
+                    .To(() => counter, v =>
+                    {
+                        counter = v;
+                        effect.SetTxt(v);
+                    }, gain, 0.6f).SetEase(Ease.Linear));
+
+                // 5. 档位条收回去，头盔飞进左边图标
+                _sequence.Append(strip.DOAnchorPosY(StripHideY, 0.3f).SetEase(Ease.InCubic));
+                _sequence.Join(stripGroup.DOFade(0f, 0.2f));
+            }
+
             _sequence.AppendCallback(FadeOutBurst);
             _sequence.Append(flying
                 .DOJumpAnchorPos(ToTopcoverLocal(helmetIcon, helmetIcon.rect.center), 45f, 1, 0.4f)
