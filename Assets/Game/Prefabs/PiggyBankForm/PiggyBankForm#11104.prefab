@@ -928,7 +928,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 180/4000
+  m_text: 0/4000
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 6ffb0454bd85c40fb9d4621c4e852cdc, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: caa897187fdac48e3a00a6f033f5397e, type: 2}
@@ -1237,7 +1237,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 5.950012, y: 0}
-  m_SizeDelta: {x: 550, y: 44}
+  m_SizeDelta: {x: 0, y: 44}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &6827982070029185839
 CanvasRenderer:
@@ -1329,6 +1329,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CasualGame.PiggyBankForm
   showMask: 1
   showCurrency: 1
+  explainUIForm: {fileID: 0}
+  explainBtn: {fileID: 0}
   mProgressFill: {fileID: 5381485183606246151}
   mProgressTxt: {fileID: 5112122716534580844}
   mDescTxt: {fileID: 1814497644855010144}

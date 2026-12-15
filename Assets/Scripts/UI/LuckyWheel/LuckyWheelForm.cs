@@ -9,16 +9,9 @@ using UnityEngine.UI;
 
 namespace CasualGame
 {
-    /// <summary>
-    /// 幸运转盘界面。
-    /// 盘面用同一个 Spine 骨架的四层：BG（底）→ Wheel（转）→ Nails（外圈）→ Pointer（指针），
-    /// 每层播各自的 *_Idle_Special 动画，那个动画会把不属于自己的插槽隐藏掉。
-    /// 奖励位来自 tbluckywheel.json（DRLuckyWheel），按 id 顺序顺时针排布。
-    /// </summary>
     public class LuckyWheelForm : ActivityUIFormBase<LuckyWheelActivity>
     {
-        [Header("盘面")]
-        [SerializeField] private RectTransform spinRoot;
+        [Header("盘面")] [SerializeField] private RectTransform spinRoot;
         [SerializeField] private RectTransform iconRoot;
         [SerializeField] private SkeletonGraphic bgSpine;
         [SerializeField] private SkeletonGraphic wheelSpine;
@@ -26,15 +19,13 @@ namespace CasualGame
         [SerializeField] private SkeletonGraphic pointerSpine;
         [SerializeField] private AttachParentPrefabPool sectorPool;
 
-        [Header("按钮与文本")]
-        [SerializeField] private Button spinBtn;
+        [Header("按钮与文本")] [SerializeField] private Button spinBtn;
         [SerializeField] private Button closeBtn;
         [SerializeField] private TextMeshProUGUI spinBtnTxt;
         [SerializeField] private TextMeshProUGUI tipTxt;
         [SerializeField] private TextMeshProUGUI resultTxt;
 
-        [Header("参数")]
-        [SerializeField] private float iconRadius = 212f;
+        [Header("参数")] [SerializeField] private float iconRadius = 212f;
         [SerializeField] private float spinTurns = 5f;
         [SerializeField] private float spinDuration = 4f;
 
@@ -80,7 +71,7 @@ namespace CasualGame
             }
         }
 
-        /// <summary>按配置顺序把奖励图标摆到扇区上。</summary>
+        /// 按配置顺序把奖励图标摆到扇区上
         private void BuildSectors()
         {
             _rewards.Clear();
@@ -128,16 +119,12 @@ namespace CasualGame
             if (_spinning || Activity == null) return;
 
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
-            if (!Activity.ConsumeSpin())
-            {
-                // 今天的次数用完了：收起按钮，提示明天再来
-                HideSpinButton();
-                return;
-            }
+            spinBtn.gameObject.SetActive(false);
+            tipTxt.gameObject.SetActive(true);
+            if (!Activity.ConsumeSpin()) return;
 
             _spinning = true;
             resultTxt.gameObject.SetActive(false);
-            SetSpinInteractable(false);
 
             DRLuckyWheel reward = Activity.Roll();
             int index = Mathf.Max(0, _rewards.IndexOf(reward));
@@ -171,11 +158,8 @@ namespace CasualGame
                 if (item.Key == (int)ItemType.Energy) continue;
 
                 int itemId = item.Key;
-                EffectManager.PlayFlyEffect(
-                    new ItemData(itemId, item.Value),
-                    spinRoot.position,
-                    EffectManager.GetFlyEndPosition(itemId),
-                    () => ProxyManager.UserProxy.NotifyCurrency(itemId));
+                EffectManager.PlayFlyEffect(new ItemData(itemId, item.Value), spinRoot.position,
+                    EffectManager.GetFlyEndPosition(itemId), () => ProxyManager.UserProxy.NotifyCurrency(itemId));
             }
 
             // 宝箱扇区是一堆奖励，逐个念数字太乱
@@ -192,29 +176,16 @@ namespace CasualGame
         {
             if (Activity == null) return;
 
-            int remain = Activity.RemainSpins;
-            tipTxt.text = $"Today {remain}/{Activity.MaxSpins}";
-
-            // 没次数时按钮先留着（点一下才收起并提示明天再来），所以只有转动中才不可点
-            bool canSpin = remain > 0 && !_spinning;
-            spinBtn.gameObject.SetActive(true);
-            spinBtn.interactable = !_spinning;
-            spinBtnTxt.text = canSpin ? "SPIN" : "NO SPINS";
-            // 按钮是 ColorTint，image.color 会被过渡覆盖，所以用文字颜色表示不可用
-            spinBtnTxt.color = canSpin ? Color.white : new Color(1f, 1f, 1f, 0.55f);
+            var hasSpinToday = Activity.Data.HasSpinToday;
+            bool canSpin = hasSpinToday && !_spinning;
+            spinBtn.gameObject.SetActive(canSpin);
+            tipTxt.gameObject.SetActive(!canSpin);
         }
 
-        /// <summary>收起抽奖按钮，提示明天再来。</summary>
-        private void HideSpinButton()
+        public override void Close()
         {
-            spinBtn.gameObject.SetActive(false);
-            tipTxt.text = "Come back tomorrow";
-        }
-
-        private void SetSpinInteractable(bool interactable)
-        {
-            spinBtn.interactable = interactable;
-            spinBtn.image.color = interactable ? Color.white : new Color(0.72f, 0.72f, 0.72f, 1f);
+            if (_spinning) return;
+            base.Close();
         }
 
         protected override void OnClose(bool isShutdown, object userData)
