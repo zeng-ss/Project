@@ -12,8 +12,7 @@ namespace CasualGame.CoffeeAway
 
         public static void Initialize(CoffeeMechanismUnlockConfig configs)
         {
-            CoffeeMechanismUnlockConfig config = configs;
-            s_Config = config;
+            s_Config = configs;
         }
 
         public static bool IsMechanismFeature(ItemType mechanism)
@@ -25,7 +24,8 @@ namespace CasualGame.CoffeeAway
                 or ItemType.Colored
                 or ItemType.Padlock
                 or ItemType.Ice
-                or ItemType.Tunnel;
+                or ItemType.Tunnel
+                or ItemType.Expend;
         }
 
         public static bool TryGetMechanismFromState(int type, out ItemType mechanism)
@@ -79,7 +79,7 @@ namespace CasualGame.CoffeeAway
         public static int GetPreviousUnlockLevel(int level)
         {
             if (s_Config == null) return 1;
-            IReadOnlyList<CoffeeMechanismUnlockConfig.Entry> entries = s_Config.Entries;
+            var entries = s_Config.Entries;
             for (int i = 0; i < entries.Count - 1; i++)
             {
                 int preUnlockLevel = entries[i].FirstProgressLevel;

@@ -109,7 +109,8 @@ Shader "Custom/StarCup"
                 float3 litColor = lerp(baseColor, 1.0.xxx, _HighlightAmount);
 
                 float3 color = lerp(shadowColor, baseColor, ramp);
-                color = lerp(color, litColor, smoothstep(0.72, 1.0, halfLambert) * 0.55);
+                // 顶部受光面只轻微提亮：之前 0.55 会把杯口/顶面洗成浅粉，俯视时星星对比度掉光
+                color = lerp(color, litColor, smoothstep(0.72, 1.0, halfLambert) * 0.16);
 
                 // 星星：浅一号的同色系，叠在明暗之后。
                 // 杯子网格的 UV 是 ±44 的烘焙坐标，不能用，这里按"柱面展开"算 UV：绕一圈 4 张、上下 2 张

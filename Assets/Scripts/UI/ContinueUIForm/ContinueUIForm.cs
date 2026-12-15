@@ -44,7 +44,7 @@ namespace CasualGame.CoffeeAway
 
         private void OnClick_Close()
         {
-            Framework.UIMgr.Instance.OpenUIForm(UIFormType.FailUIForm);
+            UIMgr.Instance.OpenUIForm(UIFormType.FailUIForm);
             Close();
         }
 

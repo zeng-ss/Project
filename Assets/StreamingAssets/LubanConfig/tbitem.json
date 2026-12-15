@@ -88,5 +88,11 @@
     "name": "Ice",
     "icons": "UI_Icon_Feature_FrozenCup",
     "style": 4
+  },
+  {
+    "id": 27,
+    "name": "Expend",
+    "icons": "UI_Icon_Feature_ExpandableHolder",
+    "style": 4
   }
 ]

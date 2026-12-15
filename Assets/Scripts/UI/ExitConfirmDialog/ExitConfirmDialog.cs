@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Framework;
 
 namespace CasualGame
 {
@@ -63,6 +64,7 @@ namespace CasualGame
         private void OnClick_ConfirmBtn()
         {
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
+            TopActivityRecorder.RecordLose();
             if (_isBackHome)
             {
                 // 场景已经动过再退主页：扣 1 点体力
@@ -75,17 +77,14 @@ namespace CasualGame
                 if (EnergyManager.CanUseEnergy())
                 {
                     EnergyManager.UseEnergy(1);
-                    TransitionForm.StartOpen(() =>
-                    {
-                        Close();
-                        return CoffeeAwayGame.Instance.Restart();
-                    });
+                    UIMgr.Instance.OpenUIForm(UIFormType.FailUIForm);
+                    Close();
                     return;
                 }
 
-                //体力不足
+                // 体力不足
                 UGUIParams @params = UGUIParams.Create().AddValue("fromHome", false);
-                Framework.UIMgr.Instance.OpenUIForm(UIFormType.GetLifeDialog, @params);
+                UIMgr.Instance.OpenUIForm(UIFormType.GetLifeDialog, @params);
             }
 
             Close();

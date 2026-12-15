@@ -64,7 +64,7 @@ namespace CasualGame.CoffeeAway
         {
             if (!EnergyManager.IsUnlimitedTime())
             {
-                AtlasLoader.LoadSprite(m_Icon, new ItemData((int)ItemType.Energy).GetSpritePath());
+                AtlasLoader.LoadSprite(m_Icon, EnergyManager.FailBigIconPath);
                 return;
             }
 

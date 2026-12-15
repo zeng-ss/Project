@@ -60,8 +60,8 @@ namespace CasualGame
             timeTxt.text = activity.GetRemainTimeText();
             progressTxt.text = activity.AllDone ? "All Finished!" : $"{activity.Helmet}/{activity.NeedHelmet}";
             SetProgress(activity.AllDone ? 1f : activity.Progress);
-            redTxt.text = activity.Streak <= 1 ? "x1" : $"x{activity.Streak}";
-            slotRed.anchoredPosition = multiplierSlots[HomeTopBar.MultiplierIndex(activity.Streak)].anchoredPosition;
+            redTxt.text = activity.Streak <= 1 ? "x1" : $"x{TopActivity.GetMultiplierByStreak(activity.Streak)}";
+            slotRed.anchoredPosition = multiplierSlots[TopActivity.MultiplierIndex(activity.Streak)].anchoredPosition;
 
             foreach (TopActivityStageItemData item in _items)
             {

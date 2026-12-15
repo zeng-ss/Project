@@ -23,5 +23,6 @@
         Tunnel = 24, // 隧道
         Padlock = 25,
         Ice = 26,
+        Expend = 27,
     }
 }

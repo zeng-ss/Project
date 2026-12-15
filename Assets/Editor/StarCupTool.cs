@@ -63,9 +63,14 @@ public static class StarCupTool
             {
                 m.SetColor("_BaseColor", new Color(0.72f, 0.18f, 0.62f, 1f));
                 m.SetFloat("_TintScale", 1f);
-                m.SetFloat("_StarStrength", 0.85f);
-                m.SetFloat("_StarBoost", 0.55f);
-                m.SetVector("_StarTiling", new Vector4(1f, 1f, 0f, 0f));
+                m.SetFloat("_StarStrength", 1f);
+                m.SetFloat("_StarBoost", 0.72f);
+                // 1.0 → 0.8：贴图少重复几次，星星整体放大 25%
+                m.SetVector("_StarTiling", new Vector4(0.8f, 0.8f, 0f, 0f));
+                m.SetFloat("_HighlightAmount", 0.08f);
+                // 俯视时杯身是掠射角，原来的白边（rim）会把橙色冲成浅粉；描边另有独立网格，这里只留很淡一点
+                m.SetFloat("_RimStrength", 0.08f);
+                m.SetFloat("_RimPower", 3.6f);
                 if (starTex != null) m.SetTexture("_StarTex", starTex);
             });
 
@@ -80,6 +85,9 @@ public static class StarCupTool
 
         // 描边：复制 Cup_Outline，只把白边加粗（普通杯的描边不动）
         Material outline = EnsureOutlineMaterial();
+
+        // 顶面奶泡：爱心换成星星（同风格：外圈奶泡环 + 中央星星）
+        Material foamStar = EnsureFoamStarMaterial();
 
         // 3) 造预制体
         GameObject cup = UnityEngine.Object.Instantiate(source.gameObject);
@@ -107,6 +115,10 @@ public static class StarCupTool
             {
                 r.sharedMaterial = outline;
             }
+            else if (foamStar != null && (r.name == "CoffeeCup_A_Heart" || mesh == "CoffeeCup_A_Heart"))
+            {
+                r.sharedMaterial = foamStar;
+            }
         }
 
         // 4) 换色表：从现有 19 只杯子身上取基色，按 ColorType 存档
@@ -133,6 +145,39 @@ public static class StarCupTool
         AssetDatabase.Refresh();
 
         Debug.Log($"[StarCup] 已生成 {StarPrefab}：杯身+色带用可换色星星材质，色调由 StarCupTint 的 palette 决定");
+    }
+
+    // 顶面星星奶泡材质：复制爱心奶泡材质，只换贴图
+    private static Material EnsureFoamStarMaterial()
+    {
+        const string heartMatPath = "Assets/Material/CupMaterial/MAT_MilkFoam_Heart.mat";
+        const string starMatPath = "Assets/Material/CupMaterial/MAT_MilkFoam_Star.mat";
+        const string starTexPath = "Assets/Texture2D/CupTexture/MilkFoam_Star.png";
+
+        Material heart = AssetDatabase.LoadAssetAtPath<Material>(heartMatPath);
+        Texture2D starTex = AssetDatabase.LoadAssetAtPath<Texture2D>(starTexPath);
+        if (heart == null || starTex == null)
+        {
+            Debug.LogWarning($"[StarCup] 生成星星奶泡材质失败 heart={(heart != null)} tex={(starTex != null)}");
+            return null;
+        }
+
+        Material mat = AssetDatabase.LoadAssetAtPath<Material>(starMatPath);
+        if (mat == null)
+        {
+            mat = new Material(heart) { name = "MAT_MilkFoam_Star" };
+            AssetDatabase.CreateAsset(mat, starMatPath);
+        }
+        else
+        {
+            mat.shader = heart.shader;
+            mat.CopyPropertiesFromMaterial(heart);
+        }
+
+        mat.SetTexture("_MainTex", starTex);
+        mat.SetTexture("_AlbedoMap", starTex);
+        EditorUtility.SetDirty(mat);
+        return mat;
     }
 
     private static Material EnsureMaterial(string path, Shader shader, Action<Material> setup)

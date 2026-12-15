@@ -11,6 +11,8 @@ namespace CasualGame
 
         public const string UnlimitedBigIconPath = AtlasLoader.SpritePath + "life-infinity-icon-big";
 
+        public const string FailBigIconPath = AtlasLoader.SpritePath + "popup-icon-broken-heart";
+
         /// <summary>无限体力剩余时间文本：≥1 小时 HH:MM:SS，否则 MM:SS。</summary>
         public static string GetRemainUnlimitedText()
         {

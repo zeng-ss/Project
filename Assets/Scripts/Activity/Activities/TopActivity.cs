@@ -23,7 +23,7 @@ namespace Custom.Activity
     public class TopActivity : HomeActivity<TopActivityData>
     {
         /// 连赢次数对应的头盔倍率
-        private static int GetMultiplier(int streak) => streak switch
+        public static int GetMultiplierByStreak(int streak) => streak switch
         {
             >= 5 => 100,
             4 => 50,
@@ -99,7 +99,7 @@ namespace Custom.Activity
         {
             CheckCycle();
             Data.Streak++;
-            int gain = GetMultiplier(Data.Streak);
+            int gain = GetMultiplierByStreak(Data.Streak);
             Data.HelmetNum += gain;
             PendingGains.Add(gain);
             SaveImmediately();
@@ -212,5 +212,15 @@ namespace Custom.Activity
             ResetProgress();
             Save();
         }
+
+        public static int MultiplierIndex(int multiplier) => multiplier switch
+        {
+            0 => 0,
+            1 => 0,
+            5 => 1,
+            10 => 2,
+            50 => 3,
+            _ => 4,
+        };
     }
 }

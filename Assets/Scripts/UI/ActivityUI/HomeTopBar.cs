@@ -227,7 +227,7 @@ namespace CasualGame
             flying.localScale = Vector3.one * 0.2f;
             frame.anchoredPosition = new Vector2(-41, -35.4f);
 
-            int slot = MultiplierIndex(multiplier);
+            int slot = TopActivity.MultiplierIndex(multiplier);
             // 档位框那里弹出来的 +N，会跳到头盔下面的数字上；两个位置都在这里一次算好
             Vector2 gainFrom = SlotShownPosition(slot);
             // 往下挪一点，别盖住档位条上"x5"那个字
@@ -475,15 +475,5 @@ namespace CasualGame
             Vector3 local = root.InverseTransformPoint(world);
             return new Vector2(local.x, local.y);
         }
-
-        public static int MultiplierIndex(int multiplier) => multiplier switch
-        {
-            0 => 0,
-            1 => 0,
-            5 => 1,
-            10 => 2,
-            50 => 3,
-            _ => 4,
-        };
     }
 }

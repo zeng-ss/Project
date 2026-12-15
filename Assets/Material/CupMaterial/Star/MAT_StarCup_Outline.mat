@@ -91,7 +91,7 @@ Material:
     - _OcclusionStrength: 1
     - _Offset1: 0
     - _Offset2: 0
-    - _Outline: 8
+    - _Outline: 2.2
     - _OutlineSoftness: 0.08
     - _OutlineStrength: 0.75
     - _OutlineWidth: 0.1
