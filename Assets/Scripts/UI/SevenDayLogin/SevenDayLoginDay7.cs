@@ -24,10 +24,6 @@ namespace CasualGame
             public RectTransform rect;
             public Image icon;
             public TMP_Text count;
-
-            // 上次显示的奖励，没变就不重复加载图标
-            public int itemType = int.MinValue;
-            public int itemCount;
         }
 
         private readonly List<RewardView> _rewards = new();
@@ -44,14 +40,24 @@ namespace CasualGame
             if (login == null) return;
 
             int total = SevenDayLoginActivity.TotalDays;
-            bool claimed = total <= login.ClaimedCount;
-            _claimable = login.CanClaimToday && login.NextCanClaimDay == total;
+            bool claimed = login.IsDayClaimed(total);
+            _claimable = login.CanClaimToday && login.CycleDay == total;
+            bool missed = login.IsDayMissed(total);
 
             dayTxt.text = "Day7";
             card.sprite = _day7Sprite ??= Resources.Load<Sprite>("Activity/seven_day7");
             RefreshRewards(login.GetDayRewards(total));
 
             check.SetActive(claimed);
+
+            // 漏签：Day7 也一样整张压黑
+            card.color = missed ? new Color(0.13f, 0.12f, 0.12f, 1f) : Color.white;
+            dayTxt.color = missed ? new Color(0.52f, 0.5f, 0.48f, 1f) : new Color(1f, 0.98f, 0.9f, 1f);
+            foreach (RewardView view in _rewards)
+            {
+                view.icon.color = missed ? new Color(0.4f, 0.4f, 0.43f, 0.35f) : Color.white;
+                view.count.color = missed ? new Color(0.52f, 0.5f, 0.48f, 0.75f) : Color.white;
+            }
         }
 
         public override void PlayAnimation()
@@ -64,9 +70,7 @@ namespace CasualGame
 
             if (_claimable)
             {
-                sequence.Append(transform.DOScale(1.025f, 0.9f)
-                    .SetLoops(-1, LoopType.Yoyo)
-                    .SetEase(Ease.InOutSine));
+                sequence.Append(transform.DOScale(1.025f, 0.9f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine));
             }
 
             _tween = sequence;
@@ -88,7 +92,7 @@ namespace CasualGame
                 KeyValuePair<int, int> reward = list[i];
                 view.rect.anchoredPosition = new Vector2((i - (list.Count - 1) * 0.5f) * RewardStep, 0f);
                 view.count.text = RewardUtil.Describe(reward.Key, reward.Value);
-                RefreshIcon(view, reward.Key, reward.Value);
+                _atlas.LoadSprite(view.icon, new ItemData(reward.Key, reward.Value).GetSpritePath());
             }
         }
 
@@ -105,22 +109,6 @@ namespace CasualGame
                 icon = go.transform.Find("Icon").GetComponent<Image>(),
                 count = go.transform.Find("Count").GetComponent<TMP_Text>(),
             };
-        }
-
-        private void RefreshIcon(RewardView view, int itemType, int count)
-        {
-            if (view.itemType == itemType && view.itemCount == count) return;
-
-            view.itemType = itemType;
-            view.itemCount = count;
-
-            if (itemType == (int)ItemType.Energy)
-            {
-                view.icon.sprite = Resources.Load<Sprite>("Activity/lucky_energy");
-                return;
-            }
-
-            _atlas.LoadSprite(view.icon, new ItemData(itemType, count).GetSpritePath());
         }
 
         private void OnDisable() => _tween?.Kill();

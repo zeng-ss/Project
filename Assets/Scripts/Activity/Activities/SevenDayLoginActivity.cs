@@ -7,11 +7,8 @@ namespace Custom.Activity
 {
     public class SevenDayLoginActivityData : ActivityData
     {
-        /// 已经领到第几天
-        public int ClaimedDays { get; set; }
-
-        /// 上次领取日期（yyyyMMdd），同一天只能领一天
-        public int LastClaimDay { get; set; }
+        /// <summary>已领取的天：bit0 = Day1 … bit6 = Day7（漏签的天永远是 0）。</summary>
+        public int ClaimedMask { get; set; }
 
         public SevenDayLoginActivityData(int activityId) : base(activityId)
         {
@@ -36,28 +33,86 @@ namespace Custom.Activity
 
         protected override SevenDayLoginActivityData CreateActivityData() => new((int)ActivityType.SevenDayLogin);
 
-        /// 已经领到的天数
-        public int ClaimedCount => Mathf.Clamp(Data.ClaimedDays, 0, TotalDays);
+        /// <summary>存档里的领取记录是不是本期的（换期后旧记录作废）。</summary>
+        private bool IsCurrentCycle
+        {
+            get
+            {
+                DRActivityInfo info = ActivityInfo;
+                if (info == null || info.Duration == -1) return true;
+                int cycle = info.GetCurrentCycleNumber();
+                return cycle < 0 || Data.cycleNum == cycle;
+            }
+        }
 
-        /// 接下来能领的是第几天
-        public int NextCanClaimDay => Mathf.Min(ClaimedCount + 1, TotalDays);
+        /// <summary>
+        /// 今天是本期第几天（按日历天数走，1 起；活动窗口外可能为 0 或大于 7）。
+        /// 漏签不补：没领的那天过去就过去了，第二天照样往后走。
+        /// </summary>
+        public int CycleDay => ActivityInfo?.GetCycleDayNumber() ?? 0;
 
-        /// 七天全部领完
+        /// <summary>用于展示的今天（夹在 1 ~ 7）。</summary>
+        public int TodayDay => Mathf.Clamp(CycleDay, 1, TotalDays);
+
+        public bool IsDayClaimed(int day)
+            => day >= 1 && day <= TotalDays && IsCurrentCycle && (Data.ClaimedMask & (1 << (day - 1))) != 0;
+
+        /// <summary>漏签：已经过去的、没领的天（格子变黑，不能再补领）。</summary>
+        public bool IsDayMissed(int day)
+            => day >= 1 && day <= TotalDays && day < CycleDay && !IsDayClaimed(day);
+
+        /// <summary>今天还能领：今天是活动期内且今天这份还没领。</summary>
+        public bool CanClaimToday => CycleDay >= 1 && CycleDay <= TotalDays && !IsDayClaimed(CycleDay);
+
+        /// <summary>已经领到的天数。</summary>
+        public int ClaimedCount
+        {
+            get
+            {
+                if (!IsCurrentCycle) return 0;
+
+                int mask = Data.ClaimedMask & ((1 << TotalDays) - 1);
+                int count = 0;
+                for (; mask != 0; mask &= mask - 1) count++;
+                return count;
+            }
+        }
+
+        /// <summary>七天全部领完（漏签过就不可能全领完）。</summary>
         public bool AllClaimed => ClaimedCount >= TotalDays;
 
-        /// 今天还能领
-        public bool CanClaimToday => !AllClaimed && Data.LastClaimDay != TodayKey();
+        /// <summary>今天能领的就是今天这一天。</summary>
+        public int NextCanClaimDay => TodayDay;
+
+        /// <summary>主页入口进度按天数算：Day N / 7，不再按已领数量。</summary>
+        public override float EntryProgress => Mathf.Clamp01(TodayDay / (float)TotalDays);
 
         public override int RedPointCount() => CanClaimToday ? 1 : 0;
 
-        public override void Initial() => ResetIfNewCycle();
+        public override void Initial()
+        {
+            ResetIfNewCycle();
+            MigrateClaimedDays();
+        }
 
-        /// <summary>清空领取进度，新一期从第一天重新开始。</summary>
+        public override void NewDay()
+        {
+            base.NewDay();
+            ResetIfNewCycle();
+            MigrateClaimedDays();
+            Save();
+        }
+
         public override void ResetProgress()
         {
             base.ResetProgress();
-            Data.ClaimedDays = 0;
-            Data.LastClaimDay = 0;
+            Data.ClaimedMask = 0;
+        }
+
+        private void MigrateClaimedDays()
+        {
+            if (Data.ClaimedMask != 0) return;
+            for (int i = 0; i < TotalDays; i++) Data.ClaimedMask |= 1 << i;
         }
 
         public override void ClickActivityUI()
@@ -72,7 +127,6 @@ namespace Custom.Activity
             UIMgr.Instance.OpenUIForm(UIFormType.SevenDayLoginForm);
         }
 
-        /// <summary>某一天的全部奖励，同一天多行会合并成一个字典。</summary>
         public Dictionary<int, int> GetDayRewards(int day)
         {
             var rewards = new Dictionary<int, int>();
@@ -88,26 +142,19 @@ namespace Custom.Activity
             return rewards;
         }
 
-        /// <summary>领今天的奖励，领不到返回 null。</summary>
         public Dictionary<int, int> Claim()
         {
             ResetIfNewCycle();
+            MigrateClaimedDays();
             if (!CanClaimToday) return null;
 
-            Dictionary<int, int> rewards = GetDayRewards(NextCanClaimDay);
+            int day = CycleDay;
+            Dictionary<int, int> rewards = GetDayRewards(day);
             RewardUtil.Grant(rewards);
 
-            Data.ClaimedDays = ClaimedCount + 1;
-            Data.LastClaimDay = TodayKey();
+            Data.ClaimedMask |= 1 << (day - 1);
             SaveImmediately();
             return rewards;
-        }
-
-        private static int TodayKey()
-        {
-            System.DateTime now = System.DateTimeOffset
-                .FromUnixTimeSeconds(ActivityHelper.NowSeconds).ToLocalTime().DateTime;
-            return now.Year * 10000 + now.Month * 100 + now.Day;
         }
     }
 }

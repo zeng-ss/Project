@@ -35,6 +35,7 @@ namespace CasualGame
 
             BuildList();
             Refresh();
+            loopList.ScrollTo(Activity!.MaxStage - Activity.Stage, 0.2f);
         }
 
         protected override void OnClose(bool isShutdown, object userData)

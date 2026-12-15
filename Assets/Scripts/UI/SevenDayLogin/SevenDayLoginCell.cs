@@ -19,10 +19,6 @@ namespace CasualGame
         private AtlasLoader _atlas;
         private Tween _tween;
 
-        // 上次显示的奖励，没变就不重复加载图标
-        private int _lastItemType = int.MinValue;
-        private int _lastCount;
-
         public void Setup(int day, AtlasLoader atlas)
         {
             _day = day;
@@ -35,14 +31,28 @@ namespace CasualGame
             SevenDayLoginActivity login = ActivityManager.GetActivity<SevenDayLoginActivity>();
             if (login == null) return;
 
-            bool claimed = _day <= login.ClaimedCount;
-            bool claimable = login.CanClaimToday && _day == login.NextCanClaimDay;
+            bool claimed = login.IsDayClaimed(_day);
+            bool claimable = login.CanClaimToday && _day == login.CycleDay;
+            bool missed = login.IsDayMissed(_day);
 
             bool hasReward = RewardUtil.TryGetFirst(login.GetDayRewards(_day), out KeyValuePair<int, int> reward);
             countTxt.text = hasReward ? RewardUtil.Describe(reward.Key, reward.Value) : string.Empty;
-            LoadIcon(hasReward, reward.Key, reward.Value);
+            _atlas.LoadSprite(icon, new ItemData(reward.Key, reward.Value).GetSpritePath());
 
             check.SetActive(claimed);
+            card.color = Color.white;
+
+            // 漏签：翻篇没领的那天整格压黑，不能再补
+            if (missed)
+            {
+                card.sprite = _cardSprite ??= Resources.Load<Sprite>("Activity/seven_card");
+                card.color = new Color(143 / 255f, 143 / 255f, 143 / 255f, 1f);
+                dayTxt.color = new Color(0.52f, 0.5f, 0.48f, 1f);
+                countTxt.color = new Color(0.5f, 0.48f, 0.46f, 0.75f);
+                icon.color = new Color(0.4f, 0.4f, 0.43f, 0.35f);
+                return;
+            }
+
             card.sprite = claimable
                 ? _cardActiveSprite ??= Resources.Load<Sprite>("Activity/seven_card_active")
                 : _cardSprite ??= Resources.Load<Sprite>("Activity/seven_card");
@@ -66,35 +76,12 @@ namespace CasualGame
             sequence.Append(transform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack));
 
             SevenDayLoginActivity login = ActivityManager.GetActivity<SevenDayLoginActivity>();
-            if (login.CanClaimToday && _day == login.NextCanClaimDay)
+            if (login.CanClaimToday && _day == login.CycleDay)
             {
                 sequence.Append(transform.DOScale(1.1f, 0.5f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine));
             }
 
             _tween = sequence;
-        }
-
-        private void LoadIcon(bool hasReward, int itemType, int count)
-        {
-            if (!hasReward)
-            {
-                if (icon.enabled) icon.enabled = false;
-                return;
-            }
-
-            if (_lastItemType == itemType && _lastCount == count) return;
-
-            _lastItemType = itemType;
-            _lastCount = count;
-
-            icon.enabled = true;
-            if (itemType == (int)ItemType.Energy)
-            {
-                icon.sprite = Resources.Load<Sprite>("Activity/lucky_energy");
-                return;
-            }
-
-            _atlas.LoadSprite(icon, new ItemData(itemType, count).GetSpritePath());
         }
 
         private void OnDisable() => _tween?.Kill();

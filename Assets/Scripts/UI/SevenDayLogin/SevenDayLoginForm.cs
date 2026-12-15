@@ -123,15 +123,18 @@ namespace CasualGame
             _day7.Refresh();
 
             bool canClaim = Activity.CanClaimToday;
+            bool ended = Activity.CycleDay > SevenDayLoginActivity.TotalDays;
             claimBtn.gameObject.SetActive(canClaim);
             claimBtn.image.color = canClaim ? Color.white : new Color(0.7f, 0.7f, 0.7f, 1f);
-            claimTxt.text = Activity.AllClaimed ? "All Claimed" : canClaim ? "Claim" : "Claimed";
+            claimTxt.text = Activity.AllClaimed ? "All Claimed" : canClaim ? "Claim" : ended ? "Ended" : "Claimed";
 
             descTxt.text = Activity.AllClaimed
                 ? "All 7 days claimed. Thanks for playing!"
                 : canClaim
-                    ? $"Day {Activity.NextCanClaimDay} reward is ready!"
-                    : "Already claimed today. Come back tomorrow!";
+                    ? $"Day {Activity.TodayDay} reward is ready!"
+                    : ended
+                        ? "The event has ended. See you next round!"
+                        : "Already claimed today. Come back tomorrow!";
         }
 
         private void PlayIntro()

@@ -166,6 +166,35 @@ namespace Custom.Activity
         }
 
         /// <summary>
+        /// 本期周期起点（Unix 秒）= EpochStart + 当前周期号 × 周期长度；永久开启（Duration = -1）返回 -1。
+        /// </summary>
+        public static long GetCurrentStartTimestamp(this DRActivityInfo dRActivityInfo)
+        {
+            if (dRActivityInfo == null || dRActivityInfo.Duration == -1) return -1;
+
+            long l = dRActivityInfo.GetCycleLengthSeconds();
+            if (l <= 0) return -1;
+
+            long t = GetCurrentTimestamp() - EpochStartTimestamp;
+            if (t < 0) return EpochStartTimestamp;
+            return EpochStartTimestamp + t / l * l;
+        }
+
+        /// <summary>
+        /// 今天是本期第几天（1 起，按本地日历的日期差算，不是按 24 小时整点）。
+        /// 用于按天走的活动（七日登录）：周期起点那天是 Day1，过一天 +1；不在周期内/永久活动返回 0。
+        /// </summary>
+        public static int GetCycleDayNumber(this DRActivityInfo dRActivityInfo)
+        {
+            long start = dRActivityInfo.GetCurrentStartTimestamp();
+            if (start < 0) return 0;
+
+            DateTime startDay = DateTimeOffset.FromUnixTimeSeconds(start).ToLocalTime().Date;
+            DateTime today = DateTimeOffset.FromUnixTimeSeconds(GetCurrentTimestamp()).ToLocalTime().Date;
+            return (int)(today - startDay).TotalDays + 1;
+        }
+
+        /// <summary>
         /// 本轮活动的时间进度 0~1（0 = 刚开启，1 = 要结束）；永久开启或不在开启窗口内返回 0。
         /// 主页入口图标底下的 Fill 默认用它。
         /// </summary>
