@@ -28,7 +28,6 @@ namespace CasualGame
 
         private readonly List<RewardView> _rewards = new();
         private AtlasLoader _atlas;
-        private Tween _tween;
         private bool _claimable;
         private static Sprite _day7Sprite;
 
@@ -62,18 +61,16 @@ namespace CasualGame
 
         public override void PlayAnimation()
         {
-            _tween?.Kill(true);
+            transform.DOKill(true);
             transform.localScale = Vector3.zero;
 
-            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetDelay(0.5f);
-            sequence.Append(transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack));
-
-            if (_claimable)
+            transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack).SetDelay(0.5f).OnComplete(() =>
             {
-                sequence.Append(transform.DOScale(1.025f, 0.9f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine));
-            }
-
-            _tween = sequence;
+                if (_claimable)
+                {
+                    transform.DOScale(1.025f, 0.9f).SetLoops(-1, LoopType.Yoyo).SetEase(Ease.InOutSine);
+                }
+            });
         }
 
         /// <summary>数量不够才补建，多余的隐藏，永远不销毁。</summary>
@@ -111,6 +108,6 @@ namespace CasualGame
             };
         }
 
-        private void OnDisable() => _tween?.Kill();
+        private void OnDisable() => transform.DOKill();
     }
 }
