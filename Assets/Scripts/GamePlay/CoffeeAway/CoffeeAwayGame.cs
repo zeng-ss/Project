@@ -3,6 +3,7 @@ using Dreamteck.Splines;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using Custom.Activity;
 
 namespace CasualGame.CoffeeAway
 {
@@ -74,6 +75,7 @@ namespace CasualGame.CoffeeAway
         {
             // 顶部横条活动：通关记一次连赢
             TopActivityRecorder.RecordWin();
+            CupActivity.AddCup();
             Framework.UIMgr.Instance.OpenUIForm(UIFormType.WinUIForm);
             ProxyManager.UserProxy.AddGameLevel();
         }

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Custom.Activity;
+using DG.Tweening;
 using Framework;
 using UnityEngine;
 
@@ -18,6 +19,9 @@ namespace CasualGame
         // Addressables 地址 = 资源文件名
         private const string ButtonPrefabPath = "ActivityButton";
         private const string TopBarPrefabPath = "HomeTopBar";
+
+        /// Cup 加杯特效的尺寸
+        private const float CupEffectSize = 140f;
 
         private readonly List<ActivityButton> _buttons = new();
         private readonly List<IHomeActivity> _builtActivities = new();
@@ -127,6 +131,54 @@ namespace CasualGame
 
         /// <summary>有还没播的加头盔动画就播一下（主界面拦截开始游戏时用）。</summary>
         public void PlayTopBarGain() => _topBar?.PlayPendingGain();
+
+        /// <summary>
+        /// 顶部活动横条动画播完后：在 Cup 活动按钮旁边 DOScale 弹出 Cup 特效（EffectPool#31005），
+        /// 生成动画结束后跳到按钮上，按钮再弹大一下，表现"赢了 +3 Cup"。
+        /// </summary>
+        public void PlayCupGainEffect()
+        {
+            if (TopcoverForm.Instance == null) return;
+
+            foreach (ActivityButton button in _buttons)
+            {
+                if (button is CupRankActivityButton cup)
+                {
+                    PlayCupGainEffectAsync(cup).Forget();
+                    return;
+                }
+            }
+        }
+
+        private static async UniTaskVoid PlayCupGainEffectAsync(ActivityButton cup)
+        {
+            EffectPool effect =
+                await EffectManager.SpawnEffect(new ItemData((int)ItemType.Cup, CupActivity.WinCupsPerLevel), true);
+            if (effect == null) return;
+            effect.ChangeSize(CupEffectSize);
+
+            RectTransform flying = (RectTransform)effect.transform;
+            // 按钮中心换算到 Topcover（特效父节点）的本地坐标
+            Vector2 target = EffectManager.UIWorldPosToUiLocalPos(cup.transform.position);
+            Vector2 start = target + new Vector2(-170f, 120f);
+
+            flying.anchoredPosition = start;
+            flying.localScale = Vector3.zero;
+
+            DOTween.Sequence()
+                .SetUpdate(true)
+                .Append(flying.DOScale(1f, 0.3f).SetEase(Ease.OutBack))
+                .AppendInterval(0.1f)
+                .Append(flying.DOJumpAnchorPos(target, 70f, 1, 0.45f).SetEase(Ease.InOutQuad))
+                .Join(flying.DOScale(0.55f, 0.45f).SetEase(Ease.InQuad))
+                .OnComplete(() =>
+                {
+                    PrefabPool.Instance.DeSpawn(effect);
+                    if (cup == null) return;
+                    cup.transform.DOKill();
+                    cup.transform.DOPunchScale(Vector3.one * 0.3f, 0.35f, 6, 0.55f);
+                });
+        }
 
         public void RefreshActivityBtn()
         {

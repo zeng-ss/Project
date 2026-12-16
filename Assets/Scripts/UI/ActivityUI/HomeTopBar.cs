@@ -400,6 +400,11 @@ namespace CasualGame
             Playing = false;
             button.interactable = true;
             Refresh();
+
+            // 整段顶部活动动画播完（没有下一条加头盔队列、也没有待领奖）→ 播 Cup 活动按钮旁的加 Cup 动画
+            TopActivity activity = Activity;
+            bool moreToPlay = Playing || (activity != null && activity.HasPendingReward);
+            if (!moreToPlay) GetComponentInParent<HomeActivityBar>()?.PlayCupGainEffect();
         }
 
         // ---------------- +N 文字 ----------------

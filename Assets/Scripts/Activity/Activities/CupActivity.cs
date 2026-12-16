@@ -26,14 +26,10 @@ namespace Custom.Activity
         public List<ItemData> Rewards;
     }
 
-    /// <summary>
-    /// Cup 排行榜：49 个机器人 + 玩家自己，共 50 条。
-    /// 活动 48 小时 + 休赛 24 小时，三天一轮；机器人 Cup 按本期已过小时数增长，
-    /// 同一期内机器人数据稳定（用期号做随机种子），换期重新生成。
-    /// </summary>
     public class CupActivity : HomeActivity<CupActivityData>
     {
         private const int RankCount = 50;
+        public const int WinCupsPerLevel = 3;
         private const int BotCount = RankCount - 1;
 
         private static readonly string[] BotPrefixes =
@@ -56,7 +52,6 @@ namespace Custom.Activity
 
         protected override CupActivityData CreateActivityData() => new((int)ActivityType);
 
-        /// <summary>清空本期的杯数与名次。</summary>
         public override void ResetProgress()
         {
             base.ResetProgress();
@@ -68,7 +63,7 @@ namespace Custom.Activity
 
         public override int RedPointCount() => 0;
 
-        public void AddCup(int count)
+        private void AddCup(int count)
         {
             if (count <= 0) return;
 
@@ -76,6 +71,9 @@ namespace Custom.Activity
             Data.CurrentCupNum += count;
             SaveImmediately();
         }
+
+        public static void AddCup()
+            => ActivityManager.GetActivity<CupActivity>().AddCup(WinCupsPerLevel);
 
         // 当前期号，用来判断是否换期
         private int CurrentCycle => ActivityInfo?.GetCurrentCycleNumber() ?? 0;
@@ -117,15 +115,26 @@ namespace Custom.Activity
             AvatarCatalog catalog = AvatarCatalog.Instance;
             int avatarCount = catalog != null ? catalog.Avatars.Count : 0;
 
+            // 机器人两天（ActivityInfo.Duration）模拟下来的 Cup：一赢 +3，所以都按 3 的倍数取。
+            // 第一名结算 180~210，后面每名递减 3 或 6（随机），越往后越低；中途按已进行时间等比例涨。
+            int durationHours = ActivityInfo != null && ActivityInfo.Duration > 0 ? ActivityInfo.Duration : 48;
+            float progress = Mathf.Clamp01(hours / durationHours);
+
+            int finalCup = 3 * random.Next(60, 71); // 3×60=180 ~ 3×70=210
             for (int i = 0; i < BotCount; i++)
             {
-                int baseCup = random.Next(80, 600);
-                int rate = random.Next(6, 30);
+                if (i > 0)
+                {
+                    int step = random.NextDouble() < 0.3 ? 6 : 3;
+                    finalCup = Mathf.Max(0, finalCup - step);
+                }
+
                 list.Add(new CupRankItemData
                 {
                     Name = $"{BotPrefixes[i % BotPrefixes.Length]}{i + 1:00}",
                     AvatarId = avatarCount > 0 ? catalog.Avatars[random.Next(0, avatarCount)].id : 1,
-                    CupNum = baseCup + Mathf.RoundToInt(rate * hours),
+                    // 当前时刻的 Cup = 最终值 × 进度，向下取整到 3 的倍数（一局 +3）
+                    CupNum = 3 * Mathf.FloorToInt(finalCup * progress / 3f + 0.0001f),
                 });
             }
 

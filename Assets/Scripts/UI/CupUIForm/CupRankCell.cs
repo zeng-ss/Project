@@ -7,15 +7,14 @@ namespace CasualGame
 {
     public class CupRankCell : LoopListItemBase
     {
-        [SerializeField] private Image background, avatar;
+        [SerializeField] private Image background, avatar, rankIcon;
         [SerializeField] private TMP_Text rankTxt, nameTxt, cupTxt;
         [SerializeField] private RewardCell rewardCell;
+        private readonly AtlasLoader _loader = new();
 
         [SerializeField] private Color playerColor = new(1f, 0.94f, 0.62f, 1f);
-        [SerializeField] private Color topRankColor = new(0.86f, 0.55f, 0.08f, 1f);
+        [SerializeField] private Color topRankColor = new(255 / 255f, 250 / 155f, 173 / 255f, 1f);
         [SerializeField] private Color normalRankColor = new(0.45f, 0.3f, 0.15f, 1f);
-
-        private int _lastAvatarId;
 
         protected override void Awake()
         {
@@ -28,27 +27,27 @@ namespace CasualGame
         {
             if (data is not CupRankItemData item) return;
 
-            rankTxt.text = item.Rank.ToString();
-            rankTxt.color = item.Rank <= 3 ? topRankColor : normalRankColor;
+            var rank = item.Rank;
+            rankTxt.text = rank.ToString();
+            rankTxt.color = rank <= 3 ? topRankColor : normalRankColor;
             nameTxt.text = item.Name;
             cupTxt.text = $"{item.CupNum} Cup";
             background.color = item.IsPlayer ? playerColor : Color.white;
-            if (_lastAvatarId != item.AvatarId)
+            Sprite sprite = AvatarCatalog.Instance.GetAvatarSprite(item.AvatarId);
+            avatar.sprite = sprite;
+            if (item.Rank <= 3)
             {
-                _lastAvatarId = item.AvatarId;
-                Sprite sprite = AvatarCatalog.Instance.GetAvatarSprite(item.AvatarId);
-                avatar.sprite = sprite;
+                rankIcon.enabled = true;
+                _loader.LoadSprite(rankIcon, $"Assets/Game/Sprites/Rank0{rank}");
             }
+            else rankIcon.enabled = false;
 
-            if (item.Rank <= 10)
+            if (rank <= 10)
             {
                 rewardCell.gameObject.SetActive(true);
-                rewardCell.SetMultipleData(item.Rewards, item.Rank).Forget();
+                rewardCell.SetMultipleData(item.Rewards, rank).Forget();
             }
-            else
-            {
-                rewardCell.gameObject.SetActive(false);
-            }
+            else rewardCell.gameObject.SetActive(false);
         }
 
         public override void OnRecycleBase()
