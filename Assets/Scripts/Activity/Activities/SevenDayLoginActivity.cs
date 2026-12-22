@@ -92,14 +92,14 @@ namespace Custom.Activity
         public override void Initial()
         {
             ResetIfNewCycle();
-            MigrateClaimedDays();
+            SanitizeClaimedMask();
         }
 
         public override void NewDay()
         {
             base.NewDay();
             ResetIfNewCycle();
-            MigrateClaimedDays();
+            SanitizeClaimedMask();
             Save();
         }
 
@@ -109,21 +109,23 @@ namespace Custom.Activity
             Data.ClaimedMask = 0;
         }
 
-        private void MigrateClaimedDays()
+        /// <summary>
+        /// 清掉不可能存在的"未来天"领取记录：只能领今天这一天，所以 bit 只该落在 1~CycleDay。
+        /// 之前的 bug 会把空记录写成全 1（127），下次打开面板就全显示已领取；这里自动把这种脏数据清空。
+        /// </summary>
+        private void SanitizeClaimedMask()
         {
-            if (Data.ClaimedMask != 0) return;
-            for (int i = 0; i < TotalDays; i++) Data.ClaimedMask |= 1 << i;
+            int validDays = Mathf.Clamp(CycleDay, 0, TotalDays);
+            int futureMask = ((1 << TotalDays) - 1) & ~((1 << validDays) - 1);
+            if ((Data.ClaimedMask & futureMask) == 0) return;
+
+            Data.ClaimedMask = 0;
+            Save();
         }
 
         public override void ClickActivityUI()
         {
-            int unlockLv = ActivityInfo?.UnlockLv ?? 0;
-            if (ProxyManager.UserProxy.GameLevel < unlockLv)
-            {
-                UIManager.Toast($"Level {unlockLv} unlocks Login Pass");
-                return;
-            }
-
+            if (BlockClickIfUnavailable()) return;
             UIMgr.Instance.OpenUIForm(UIFormType.SevenDayLoginForm);
         }
 
@@ -145,7 +147,7 @@ namespace Custom.Activity
         public Dictionary<int, int> Claim()
         {
             ResetIfNewCycle();
-            MigrateClaimedDays();
+            SanitizeClaimedMask();
             if (!CanClaimToday) return null;
 
             int day = CycleDay;

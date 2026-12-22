@@ -15,6 +15,11 @@ namespace Custom.Activity
         bool ShowEntry { get; }
 
         /// <summary>
+        /// 活动当前是否已开启（等级、时间条件都满足且没到期）
+        /// </summary>
+        bool IsActivated { get; }
+
+        /// <summary>
         /// 排序位置
         /// </summary>
         ActivityPos ActivityPos { get; }

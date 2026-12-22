@@ -71,22 +71,39 @@ namespace Custom.Activity
         /// </summary>
         public virtual void ClickActivityUI()
         {
+            if (BlockClickIfUnavailable()) return;
+
+            UIFormType form = HomeClickForm;
+            if (form != UIFormType.Undefined) Framework.UIMgr.Instance.OpenUIForm(form);
+        }
+
+        /// <summary>
+        /// 未解锁 / 没到开启时间就弹对应提示并返回 true，调用方直接 return。
+        /// 没开启时提示"距离下一轮开启还有多久"（GetNextRoundRemainTimeText），
+        /// 之前用的 GetRemainTimeText 在活动窗口外会返回 -1，弹出来是 0H0M 这种默认文案。
+        /// </summary>
+        protected bool BlockClickIfUnavailable()
+        {
             if (!ActivityInfo.IsLevelCondition(ProxyManager.UserProxy.GameLevel + 1))
             {
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast,
                     UGUIParams.Create().AddValue("Toast",
                         LocalizationMgr.Instance.GetString("655", ActivityInfo.UnlockLv)));
+                return true;
             }
 
             if (!IsActivated)
             {
+                string remain = ActivityInfo.Duration > 0 ? GetNextRoundRemainTimeText() : string.Empty;
+                string toast = string.IsNullOrEmpty(remain)
+                    ? "The event is not open yet."
+                    : $"The event will start in {remain}.";
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.GlobalToast,
-                    UGUIParams.Create().AddValue("Toast", $"The event will start in {GetRemainTimeText()}."));
-                return;
+                    UGUIParams.Create().AddValue("Toast", toast));
+                return true;
             }
 
-            UIFormType form = HomeClickForm;
-            if (form != UIFormType.Undefined) Framework.UIMgr.Instance.OpenUIForm(form);
+            return false;
         }
 
         /// <summary>

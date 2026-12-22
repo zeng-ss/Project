@@ -61,11 +61,18 @@ namespace CasualGame
         {
             RedDot.SetActive(Activity.RedPointCount() > 0);
             BgFill.fillAmount = Mathf.Clamp01(Activity.EntryProgress);
-            int unlockLv = Activity.ActivityInfo.UnlockLv;
-            bool locked = ProxyManager.UserProxy.GameLevel < unlockLv;
 
-            LockMask.SetActive(locked);
-            if (locked) LockLvTxt.text = $"Lv.{unlockLv}";
+            DRActivityInfo info = Activity.ActivityInfo;
+            int unlockLv = info.UnlockLv;
+            bool levelLocked = ProxyManager.UserProxy.GameLevel + 1 < unlockLv;
+            // 按时间开的活动还没到开启窗口：也盖遮罩，文案显示距离下次开启的时间
+            bool timeLocked = !levelLocked && !Activity.IsActivated && info.Duration > 0 && !info.IsTimeCondition();
+
+            LockMask.SetActive(levelLocked || timeLocked);
+            if (levelLocked) LockLvTxt.text = $"Lv.{unlockLv}";
+            else if (timeLocked) LockLvTxt.text = Activity.GetEntranceName();
+
+            NameTxt.text = Activity.GetEntranceName();
             LoadIconSpineAsync().Forget();
             PlayIdle();
         }

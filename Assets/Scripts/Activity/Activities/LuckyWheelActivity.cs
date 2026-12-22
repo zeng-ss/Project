@@ -34,9 +34,17 @@ namespace Custom.Activity
 
         protected override LuckyWheelActivityData CreateActivityData() => new((int)ActivityType.LuckyWheel);
 
-        public override int RedPointCount() => Data.HasSpinToday ? 1 : 0;
+        // 今天还能转才亮红点
+        public override int RedPointCount() => Data.HasSpinToday ? 0 : 1;
 
         public override void Initial() => ResetIfNewDay();
+
+        // 跨天（含后台挂机过零点）时立刻恢复今日次数，不用等重开游戏
+        public override void NewDay()
+        {
+            base.NewDay();
+            ResetIfNewDay();
+        }
 
         /// 清空当日抽取次数和日期标记，下次进来又是一次新的
         public override void ResetProgress()
@@ -48,13 +56,7 @@ namespace Custom.Activity
 
         public override void ClickActivityUI()
         {
-            int unlockLv = ActivityInfo?.UnlockLv ?? 0;
-            if (ProxyManager.UserProxy.GameLevel < unlockLv)
-            {
-                UIManager.Toast($"Level {unlockLv} unlocks Lucky Wheel");
-                return;
-            }
-
+            if (BlockClickIfUnavailable()) return;
             UIMgr.Instance.OpenUIForm(UIFormType.LuckyWheelForm);
         }
 

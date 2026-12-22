@@ -140,6 +140,9 @@ namespace Custom.Activity
                     UnityEngine.Debug.LogError($"新的一天 {activity.ActivityType} 失败: {e.Message}");
                 }
             }
+
+            // 跨天后红点/进度/倒计时都要重刷，不然主界面入口还停在昨天的状态
+            EventManager.NotifyEvent(Constant.Event.UpdateBtnActive);
         }
 
         /// <summary>

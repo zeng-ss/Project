@@ -228,7 +228,7 @@ public static class EffectManager
                         .Join(effectCell.Icon.DOFade(0.3f, 0.3f).SetEase(Ease.InSine))
                         .AppendInterval(0.5f);
 
-                    effectSequence.OnComplete(() => { PrefabPool.Instance.DeSpawn(effectCell); });
+                    effectSequence.OnComplete(() => PrefabPool.Instance.DeSpawn(effectCell));
                     break;
                 }
                 case FlyEffectType.Up:
@@ -365,7 +365,7 @@ public static class EffectManager
     {
         switch ((ItemType)id)
         {
-            case ItemType.Energy:
+            // case ItemType.Energy:
             case ItemType.Coin:
                 PlaySoundManager.Instance.PlaySound(Constant.Audio.RecivedGold);
                 break;

@@ -119,12 +119,17 @@ namespace CasualGame
             if (_spinning || Activity == null) return;
 
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
-            spinBtn.gameObject.SetActive(false);
-            tipTxt.gameObject.SetActive(true);
-            if (!Activity.ConsumeSpin()) return;
+            if (!Activity.ConsumeSpin())
+            {
+                Refresh();
+                return;
+            }
 
             _spinning = true;
             resultTxt.gameObject.SetActive(false);
+            // 转盘转动中按钮和"明天再来"提示都先藏起来，转完 Refresh 再决定显示哪个
+            spinBtn.gameObject.SetActive(false);
+            tipTxt.gameObject.SetActive(false);
 
             DRLuckyWheel reward = Activity.Roll();
             int index = Mathf.Max(0, _rewards.IndexOf(reward));
@@ -177,9 +182,9 @@ namespace CasualGame
             if (Activity == null) return;
 
             var hasSpinToday = Activity.Data.HasSpinToday;
-            bool canSpin = hasSpinToday && !_spinning;
+            bool canSpin = !hasSpinToday && !_spinning;
             spinBtn.gameObject.SetActive(canSpin);
-            tipTxt.gameObject.SetActive(!canSpin);
+            tipTxt.gameObject.SetActive(!canSpin && !_spinning);
         }
 
         public override void Close()

@@ -107,7 +107,7 @@ namespace CasualGame
             else
             {
                 TreasureClaimForm.Show(2, GameRoot.Config.GetTable<DRSevenDayLogin>().GetDataById(7).ItemDatas,
-                    UIMgr.Instance.GetGroupRoot("Dialog"));
+                    UIMgr.Instance.GetGroupRoot()).Forget();
             }
 
             Refresh();
