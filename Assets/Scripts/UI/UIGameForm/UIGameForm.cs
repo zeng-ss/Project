@@ -79,28 +79,25 @@ namespace CasualGame.CoffeeAway
         private void OnClick_RestartBtn()
         {
             PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
-            // 挽留 UI
-            if (!EnergyManager.IsUnlimitedTime() &&
-                CoffeeAwayGame.Instance.IsBackShouldReduceEnergy &&
-                ProxyManager.UserProxy.GameLevel >= Framework.GameRoot.Config.GetGlobalInt("EntraceHomeLevel", 12))
+            if (CoffeeAwayGame.Instance.IsBackShouldReduceEnergy)
             {
+                if (EnergyManager.IsUnlimitedTime())
+                {
+                    TopActivityRecorder.RecordLose();
+                    TransitionForm.StartOpen(() => CoffeeAwayGame.Instance.Restart());
+                    return;
+                }
+
                 UGUIParams uiParams = UGUIParams.Create();
                 uiParams.AddValue("is_back_home", false);
                 Framework.UIMgr.Instance.OpenUIForm(UIFormType.ExitConfirmDialog, uiParams);
             }
-            else
-            {
-                TransitionForm.StartOpen(() => CoffeeAwayGame.Instance.Restart());
-            }
+            else TransitionForm.StartOpen(() => CoffeeAwayGame.Instance.Restart());
         }
 
         private void ClearPropBtns()
         {
-            foreach (var propBtn in m_PropBtns)
-            {
-                m_Pool.DeSpawn(propBtn);
-            }
-
+            foreach (var propBtn in m_PropBtns) m_Pool.DeSpawn(propBtn);
             m_PropBtns.Clear();
         }
 

@@ -58,7 +58,7 @@ public abstract class ScaleDialog : UGuiForm
     public override void Close()
     {
         if (HasClickedClose) return;
-        PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
+        if (UIType != UIFormType.WinUIForm) PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
         HasClickedClose = true;
         if (Panel && MCanvasGroup)
         {

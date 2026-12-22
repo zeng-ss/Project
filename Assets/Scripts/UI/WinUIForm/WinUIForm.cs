@@ -64,8 +64,7 @@ namespace CasualGame.CoffeeAway
 
             RefreshUI();
             StartAni();
-            //_tweens.Add(DOVirtual.DelayedCall(StartAniDelay, StartAni));
-            EventManager.NotifyEvent(Constant.Event.LanguageChangeSuccess, null);
+            EventManager.NotifyEvent(Constant.Event.LanguageChangeSuccess);
         }
 
         private void StartAni()
@@ -173,6 +172,7 @@ namespace CasualGame.CoffeeAway
         {
             if (_mIsRewarding) return;
             _mIsRewarding = true;
+            PlaySoundManager.Instance.PlaySound(Constant.Audio.ClickButton);
 
             ProxyManager.UserProxy.AddItem((int)ItemType.Coin, rewardCount);
             Custom.Activity.ActivityManager.GetActivity<Custom.Activity.PiggyBankActivity>()?.AddCoin(rewardCount);
